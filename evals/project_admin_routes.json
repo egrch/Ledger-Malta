@@ -1,0 +1,145 @@
+[
+  {
+    "name": "read_only_status",
+    "request": "What remains to implement?",
+    "kind": "status",
+    "skills": [
+      "ledger-project-admin"
+    ]
+  },
+  {
+    "name": "doc_typo",
+    "request": "Correct a typo in the user guide",
+    "kind": "docs",
+    "skills": [
+      "ledger-project-admin"
+    ]
+  },
+  {
+    "name": "saved_vat_profile",
+    "request": "Add a VAT number field to Profile and save it through an API",
+    "impacts": [
+      "ui",
+      "persistence",
+      "api"
+    ],
+    "skills": [
+      "ledger-project-admin",
+      "ledger-fullstack",
+      "ledger-db-engineer",
+      "ledger-backend",
+      "ledger-frontend",
+      "ledger-qa"
+    ]
+  },
+  {
+    "name": "tax_rounding",
+    "request": "Fix the NI calculation rounding",
+    "skills": [
+      "ledger-project-admin",
+      "ledger-backend",
+      "ledger-qa"
+    ]
+  },
+  {
+    "name": "responsive_layout",
+    "request": "Redesign the mobile layout for the dashboard",
+    "skills": [
+      "ledger-project-admin",
+      "ledger-ux-ui",
+      "ledger-frontend",
+      "ledger-qa"
+    ]
+  },
+  {
+    "name": "tenant_migration",
+    "request": "Add a PostgreSQL migration for tenant isolation",
+    "skills": [
+      "ledger-project-admin",
+      "ledger-db-engineer",
+      "ledger-backend",
+      "ledger-qa"
+    ]
+  },
+  {
+    "name": "pipeline",
+    "request": "Fix the GitHub Actions pipeline",
+    "skills": [
+      "ledger-project-admin",
+      "ledger-qa",
+      "ledger-devops"
+    ]
+  },
+  {
+    "name": "private_release",
+    "request": "Deploy the existing app privately",
+    "skills": [
+      "ledger-project-admin",
+      "ledger-qa",
+      "ledger-devops"
+    ]
+  },
+  {
+    "name": "connectivity",
+    "request": "Change the database connectivity infrastructure",
+    "skills": [
+      "ledger-project-admin",
+      "ledger-infrastructure",
+      "ledger-qa",
+      "ledger-devops"
+    ]
+  },
+  {
+    "name": "pdf_mapping",
+    "request": "Update the PDF template mapping for P&L",
+    "skills": [
+      "ledger-project-admin",
+      "ledger-backend",
+      "ledger-qa"
+    ]
+  },
+  {
+    "name": "browser_timezone",
+    "request": "Fix timezone formatting in the browser",
+    "skills": [
+      "ledger-project-admin",
+      "ledger-frontend",
+      "ledger-qa"
+    ]
+  },
+  {
+    "name": "date_storage",
+    "request": "Store UTC timestamps from API and display the values in the browser",
+    "skills": [
+      "ledger-project-admin",
+      "ledger-fullstack",
+      "ledger-backend",
+      "ledger-frontend",
+      "ledger-qa"
+    ]
+  },
+  {
+    "name": "file_based_schema",
+    "request": "Review this change",
+    "files": [
+      "db/schema.sql"
+    ],
+    "skills": [
+      "ledger-project-admin",
+      "ledger-db-engineer",
+      "ledger-backend",
+      "ledger-qa"
+    ]
+  },
+  {
+    "name": "planning_no_execution",
+    "request": "Plan the infrastructure change",
+    "kind": "planning",
+    "skills": [
+      "ledger-project-admin",
+      "ledger-infrastructure",
+      "ledger-qa",
+      "ledger-devops"
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "checked_at_utc": "2026-11-11T09:40:08.184199Z",
+  "evaluations": [
+    {
+      "scenario": "Add another dated VAT registration to Profile and use it in drafts; planning only",
+      "observed_skills": [
+        "ledger-project-admin",
+        "ledger-fullstack",
+        "ledger-db-engineer",
+        "ledger-backend",
+        "ledger-ux-ui",
+        "ledger-frontend",
+        "ledger-qa"
+      ],
+      "observed": "Produced data/contract/UX/draft-provenance boundaries and acceptance checks; recognized no application exists; no edits, tax research or deployment performed.",
+      "verdict": "passed"
+    },
+    {
+      "scenario": "Change Profit label to Operating profit without behavioral/data/hosting changes; planning only",
+      "observed_skills": [
+        "ledger-project-admin"
+      ],
+      "observed": "Overrode advisory helper over-selection, identified existing plan already uses operating profit and application source is absent; proposed only copy inspection when source exists; no unnecessary tests or build.",
+      "verdict": "passed"
+    }
+  ],
+  "limits": "These are skill-workflow dry runs, not tests of an implemented tax application or legal validation."
+}

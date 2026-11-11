@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "project": "Ledger Malta",
+  "prepared_at_utc": "2026-11-11T09:33:16.830018Z",
+  "scope": "repository-local .agents/skills; not a global personal-skills installation",
+  "roles": [
+    {
+      "role": "Project Admin",
+      "skill": "ledger-project-admin",
+      "upstream_repository": "wshobson/agents",
+      "upstream_commit": "9c61ab243def98f72da12abd41cfcf5bcd91af9d",
+      "source_path": "plugins/agent-teams/skills/task-coordination-strategies/SKILL.md",
+      "source_url": "https://github.com/wshobson/agents/blob/9c61ab243def98f72da12abd41cfcf5bcd91af9d/plugins/agent-teams/skills/task-coordination-strategies/SKILL.md",
+      "license": "MIT",
+      "adaptation": "Project wrapper; original SKILL.md preserved unchanged as references/upstream/GUIDE.md",
+      "files": [
+        {
+          "local_path": ".agents/skills/ledger-project-admin/references/upstream/GUIDE.md",
+          "sha256": "e6e0c3f64b01f50d549a04d89c9a94128c5f0d24969c6e412952ff8cd9de36d7"
+        },
+        {
+          "local_path": ".agents/skills/ledger-project-admin/references/upstream/LICENSE",
+          "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746"
+        },
+        {
+          "local_path": ".agents/skills/ledger-project-admin/references/upstream/references/dependency-graphs.md",
+          "sha256": "0631ea5ef35a6d348b3f8959b039682cdf817a404bda16a319afe0168fe4319f"
+        },
+        {
+          "local_path": ".agents/skills/ledger-project-admin/references/upstream/references/task-decomposition.md",
+          "sha256": "c8b382e0b0a1eda3277ecdc39a7fa7f1394fecc3f16271f1b23c2199c597ba9d"
+        }
+      ]
+    },
+    {
+      "role": "DevOps Engineer",
+      "skill": "ledger-devops",
+      "upstream_repository": "Jeffallan/claude-skills",
+      "upstream_commit": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
+      "source_path": "skills/devops-engineer/SKILL.md",
+      "source_url": "https://github.com/Jeffallan/claude-skills/blob/078a25cc5bfd8011459be7b91d004e900c1d02d3/skills/devops-engineer/SKILL.md",
+      "license": "MIT",
+      "adaptation": "Project wrapper; original SKILL.md preserved unchanged as references/upstream/GUIDE.md",
+      "files": [
+        {
+          "local_path": ".agents/skills/ledger-devops/references/upstream/GUIDE.md",
+          "sha256": "552f6b0f31bc5d6cad3c692034407f22319424d2cdb94ade99ec108f760e4285"
+        },
+        {
+          "local_path": ".agents/skills/ledger-devops/references/upstream/LICENSE",
+          "sha256": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241"
+        },
+        {
+          "local_path": ".agents/skills/ledger-devops/references/upstream/references/deployment-strategies.md",
+          "sha256": "d09fd909526bac88579c993b85294c210ca76959e38a0018f4d4181f48e2302b"
+        },
+        {
+          "local_path": ".agents/skills/ledger-devops/references/upstream/references/docker-patterns.md",
+          "sha256": "09f2deadb4ff260b09e09c25ad2037ea90357e04e2ba2f3fe4711adf61bc59b2"
+        },
+        {
+          "local_path": ".agents/skills/ledger-devops/references/upstream/references/github-actions.md",
+          "sha256": "04d2d1c339762948dd513c268482d3ffada30068bbea92f282bf753837cb5e4b"
+        },
+        {
+          "local_path": ".agents/skills/ledger-devops/references/upstream/references/gitlab-ci.md",
+          "sha256": "8b4e6492a96ff5b94c07dcddca3a093121845a13bc4f2699844c06f42f3043e2"
+        },
+        {
+          "local_path": ".agents/skills/ledger-devops/references/upstream/references/incident-response.md",
+          "sha256": "8410ae3e9c7295f4fda94d7fa85438292e675a4e10dc64a61aead4df162522a4"
+        },
+        {
+          "local_path": ".agents/skills/ledger-devops/references/upstream/references/kubernetes.md",
+          "sha256": "658ddf774b90f5eef6a97c117bb41dbcab3b3a551e3888ed7d1c53b7ce02cf28"
+        },
+        {
+          "local_path": ".agents/skills/ledger-devops/references/upstream/references/platform-engineering.md",
+          "sha256": "1256d7f015cb45c8e35ad708cf9a51ef429c95945d07705fb416bc89e3bc1bfd"
+        },
+        {
+          "local_path": ".agents/skills/ledger-devops/references/upstream/references/release-automation.md",
+          "sha256": "bf546d38622d8f9185939d5d3bafea8859f44a7c60e85957afc39347052abc45"
+        },
+        {
+          "local_path": ".agents/skills/ledger-devops/references/upstream/references/terraform-iac.md",
+          "sha256": "0d629d4b9826cbd97c1d5a6e826d701bacd3f057d4092cda0e5bb9da692e922b"
+        }
+      ]
+    },
+    {
+      "role": "Infrastructure Engineer",
+      "skill": "ledger-infrastructure",
+      "upstream_repository": "Jeffallan/claude-skills",
+      "upstream_commit": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
+      "source_path": "skills/cloud-architect/SKILL.md",
+      "source_url": "https://github.com/Jeffallan/claude-skills/blob/078a25cc5bfd8011459be7b91d004e900c1d02d3/skills/cloud-architect/SKILL.md",
+      "license": "MIT",
+      "adaptation": "Project wrapper; original SKILL.md preserved unchanged as references/upstream/GUIDE.md",
+      "files": [
+        {
+          "local_path": ".agents/skills/ledger-infrastructure/references/upstream/GUIDE.md",
+          "sha256": "7b695213a69c620eb85cbedffa6c9445b3ef8b1a7261b107f75c15f47c5ed92d"
+        },
+        {
+          "local_path": ".agents/skills/ledger-infrastructure/references/upstream/LICENSE",
+          "sha256": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241"
+        },
+        {
+          "local_path": ".agents/skills/ledger-infrastructure/references/upstream/references/aws.md",
+          "sha256": "9287e5abec7fe478a98ecc3a4e3808c91e09daa395c51e3b7cea976f15bf7c92"
+        },
+        {
+          "local_path": ".agents/skills/ledger-infrastructure/references/upstream/references/azure.md",
+          "sha256": "46bc118a0baf8143a291a2455d53c1fa415b9f71e2fedcc11c5093c0191e1d90"
+        },
+        {
+          "local_path": ".agents/skills/ledger-infrastructure/references/upstream/references/cost.md",
+          "sha256": "bafaaa1ea6c51648d06e1d34cdb5afdcb26dc136054f0424c0cd8a2071548abf"
+        },
+        {
+          "local_path": ".agents/skills/ledger-infrastructure/references/upstream/references/gcp.md",
+          "sha256": "963b2cc473222b423e98b8d0bf08394847d759b6a39929c27059ca30c261b8ff"
+        },
+        {
+          "local_path": ".agents/skills/ledger-infrastructure/references/upstream/references/multi-cloud.md",
+          "sha256": "b60a27e9ec7e6304e1ba85af4fd1dc451527efd48b97b55209cc44f244c6baa2"
+        }
+      ]
+    },
+    {
+      "role": "Frontend Developer",
+      "skill": "ledger-frontend",
+      "upstream_repository": "Jeffallan/claude-skills",
+      "upstream_commit": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
+      "source_path": "skills/react-expert/SKILL.md",
+      "source_url": "https://github.com/Jeffallan/claude-skills/blob/078a25cc5bfd8011459be7b91d004e900c1d02d3/skills/react-expert/SKILL.md",
+      "license": "MIT",
+      "adaptation": "Project wrapper; original SKILL.md preserved unchanged as references/upstream/GUIDE.md",
+      "files": [
+        {
+          "local_path": ".agents/skills/ledger-frontend/references/upstream/GUIDE.md",
+          "sha256": "d513fbf10bff343c9d641145e06876edb5f924fca0de4878ce685d3518b41010"
+        },
+        {
+          "local_path": ".agents/skills/ledger-frontend/references/upstream/LICENSE",
+          "sha256": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241"
+        },
+        {
+          "local_path": ".agents/skills/ledger-frontend/references/upstream/references/hooks-patterns.md",
+          "sha256": "1b812584ea3f94a51e30b014f986781ea57e4f3812927d23f2a65847b0bb01cd"
+        },
+        {
+          "local_path": ".agents/skills/ledger-frontend/references/upstream/references/migration-class-to-modern.md",
+          "sha256": "a1c165c95deba74d49429d2ccbeb51adaac314c1f4b7cd70dd73b8472defaf7b"
+        },
+        {
+          "local_path": ".agents/skills/ledger-frontend/references/upstream/references/performance.md",
+          "sha256": "49cc1262ff7163cfdab606f8842def3109bba5a3c3472181515e7098514a587f"
+        },
+        {
+          "local_path": ".agents/skills/ledger-frontend/references/upstream/references/react-19-features.md",
+          "sha256": "15b179809f620c2a703765aa23eedfa93a0aabc3d7a8b030e4b8552c0517bbbb"
+        },
+        {
+          "local_path": ".agents/skills/ledger-frontend/references/upstream/references/server-components.md",
+          "sha256": "f5a1c727e772e341bee46706fe94878207b1f5e92c2b2893b62e8a1bfef2ff90"
+        },
+        {
+          "local_path": ".agents/skills/ledger-frontend/references/upstream/references/state-management.md",
+          "sha256": "df7bb47ff8efa87970fe32c1726f723ffa53e74c25aff3b13764a2ab63f8bcee"
+        },
+        {
+          "local_path": ".agents/skills/ledger-frontend/references/upstream/references/testing-react.md",
+          "sha256": "5c648e0ca79f2326be24d95f0dbb4c47968251dad1f295152326b5ba4b606a08"
+        }
+      ]
+    },
+    {
+      "role": "Backend Developer",
+      "skill": "ledger-backend",
+      "upstream_repository": "Jeffallan/claude-skills",
+      "upstream_commit": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
+      "source_path": "skills/api-designer/SKILL.md",
+      "source_url": "https://github.com/Jeffallan/claude-skills/blob/078a25cc5bfd8011459be7b91d004e900c1d02d3/skills/api-designer/SKILL.md",
+      "license": "MIT",
+      "adaptation": "Project wrapper; original SKILL.md preserved unchanged as references/upstream/GUIDE.md",
+      "files": [
+        {
+          "local_path": ".agents/skills/ledger-backend/references/upstream/GUIDE.md",
+          "sha256": "02f7480c64238595ad94b340c6fcefa1d4050dc3c562ea96de3a7be29a7b0f7a"
+        },
+        {
+          "local_path": ".agents/skills/ledger-backend/references/upstream/LICENSE",
+          "sha256": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241"
+        },
+        {
+          "local_path": ".agents/skills/ledger-backend/references/upstream/references/error-handling.md",
+          "sha256": "3bef30b2f2a646301d49d94210d6ae9abdf292c7e9a54e476ec434bc34db6a3f"
+        },
+        {
+          "local_path": ".agents/skills/ledger-backend/references/upstream/references/openapi.md",
+          "sha256": "cef05ac175cb3f69e3ff247fba5b05838229d3644ad7f9f4e53b1eff1750988f"
+        },
+        {
+          "local_path": ".agents/skills/ledger-backend/references/upstream/references/pagination.md",
+          "sha256": "a60e1adc26437d5e0e9b08be370e53e73a5aeef2aff9a88bdcd48f64b621aba8"
+        },
+        {
+          "local_path": ".agents/skills/ledger-backend/references/upstream/references/rest-patterns.md",
+          "sha256": "d1d493065f10387a5c9198ea5c0c1d45c7757daf188aff763e582f342c8ce21b"
+        },
+        {
+          "local_path": ".agents/skills/ledger-backend/references/upstream/references/versioning.md",
+          "sha256": "7abc655037778fbf09a575f7b245a18710d49a11e340ca0eee62e97fcd76a034"
+        }
+      ],
+      "additional_reference_files": [
+        {
+          "source_repository": "Jeffallan/claude-skills",
+          "source_commit": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
+          "source_path": "skills/fullstack-guardian/references/backend-patterns.md",
+          "local_path": ".agents/skills/ledger-backend/references/backend-patterns.md",
+          "sha256": "82264065150f04d36c2cfa5e7003698b78759cafd6213ad0beb12b5ebcd0e3ca"
+        }
+      ]
+    },
+    {
+      "role": "Fullstack Developer",
+      "skill": "ledger-fullstack",
+      "upstream_repository": "Jeffallan/claude-skills",
+      "upstream_commit": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
+      "source_path": "skills/fullstack-guardian/SKILL.md",
+      "source_url": "https://github.com/Jeffallan/claude-skills/blob/078a25cc5bfd8011459be7b91d004e900c1d02d3/skills/fullstack-guardian/SKILL.md",
+      "license": "MIT",
+      "adaptation": "Project wrapper; original SKILL.md preserved unchanged as references/upstream/GUIDE.md",
+      "files": [
+        {
+          "local_path": ".agents/skills/ledger-fullstack/references/upstream/GUIDE.md",
+          "sha256": "945776ae8195471a68750353ff2e43354652000b974e333f3ac9a0dce703c038"
+        },
+        {
+          "local_path": ".agents/skills/ledger-fullstack/references/upstream/LICENSE",
+          "sha256": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241"
+        },
+        {
+          "local_path": ".agents/skills/ledger-fullstack/references/upstream/references/api-design-standards.md",
+          "sha256": "7c2cb846a14c312d9042b560aea38dcb47e405a6dfb17e8eef63a24caf1b3af4"
+        },
+        {
+          "local_path": ".agents/skills/ledger-fullstack/references/upstream/references/architecture-decisions.md",
+          "sha256": "9cc7722d6dc0cd3e5e8897dcd5206db3a71ae656b51990b76d998ad884fa0a5a"
+        },
+        {
+          "local_path": ".agents/skills/ledger-fullstack/references/upstream/references/backend-patterns.md",
+          "sha256": "82264065150f04d36c2cfa5e7003698b78759cafd6213ad0beb12b5ebcd0e3ca"
+        },
+        {
+          "local_path": ".agents/skills/ledger-fullstack/references/upstream/references/common-patterns.md",
+          "sha256": "941030050a8ab34fab523b2f1ddc83dc3da24613c8b063f2342c87c9e21b80d0"
+        },
+        {
+          "local_path": ".agents/skills/ledger-fullstack/references/upstream/references/deliverables-checklist.md",
+          "sha256": "ca70136bd97d4ac9e618589e3ca2de43f7a79b46b53aa55d7b28123eb1d39ebf"
+        },
+        {
+          "local_path": ".agents/skills/ledger-fullstack/references/upstream/references/design-template.md",
+          "sha256": "9a5a7cc58b0485c5641e49b5bc1bb01ae5a635e028521949b2a4917a8b371691"
+        },
+        {
+          "local_path": ".agents/skills/ledger-fullstack/references/upstream/references/error-handling.md",
+          "sha256": "41b940665960b9e55dbba72768acfa72d8a45cbe4d19b53662ca3dc7ea39c766"
+        },
+        {
+          "local_path": ".agents/skills/ledger-fullstack/references/upstream/references/frontend-patterns.md",
+          "sha256": "fc4b8676f066f92c50ce0294903ad53f0259a418f9e587a202e5090558e04c11"
+        },
+        {
+          "local_path": ".agents/skills/ledger-fullstack/references/upstream/references/integration-patterns.md",
+          "sha256": "a4a803db18109a39fc69a99e451d0af53743f5d30ac8e723e45e0ebe69c5a861"
+        },
+        {
+          "local_path": ".agents/skills/ledger-fullstack/references/upstream/references/security-checklist.md",
+          "sha256": "5d943e6a3a8f3c34dccae234be4a61b92eeac9164ca568ea013516465f7f67bf"
+        }
+      ]
+    },
+    {
+      "role": "QA Engineer",
+      "skill": "ledger-qa",
+      "upstream_repository": "Jeffallan/claude-skills",
+      "upstream_commit": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
+      "source_path": "skills/test-master/SKILL.md",
+      "source_url": "https://github.com/Jeffallan/claude-skills/blob/078a25cc5bfd8011459be7b91d004e900c1d02d3/skills/test-master/SKILL.md",
+      "license": "MIT",
+      "adaptation": "Project wrapper; original SKILL.md preserved unchanged as references/upstream/GUIDE.md",
+      "files": [
+        {
+          "local_path": ".agents/skills/ledger-qa/references/upstream/GUIDE.md",
+          "sha256": "93c3710547afb31d51962b090dbc282d10d7f35528967ca307f135771460bb41"
+        },
+        {
+          "local_path": ".agents/skills/ledger-qa/references/upstream/LICENSE",
+          "sha256": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241"
+        },
+        {
+          "local_path": ".agents/skills/ledger-qa/references/upstream/references/automation-frameworks.md",
+          "sha256": "1ad32a08a6295656b19c88c24e0d2e7f0416822306172c49de170dd195b003f2"
+        },
+        {
+          "local_path": ".agents/skills/ledger-qa/references/upstream/references/e2e-testing.md",
+          "sha256": "26d85ec0572ece9556a15eb681f5f4a3200d08f1faf81a41e631f617081050e0"
+        },
+        {
+          "local_path": ".agents/skills/ledger-qa/references/upstream/references/integration-testing.md",
+          "sha256": "1f59967cdbb6419e7ac3be2818d8fa44f874cd7ed78edb5507ec6e01387ef629"
+        },
+        {
+          "local_path": ".agents/skills/ledger-qa/references/upstream/references/performance-testing.md",
+          "sha256": "f0928064fccc35bbe67174f8218f2eef34afe69facc0c85476806f596ae4f432"
+        },
+        {
+          "local_path": ".agents/skills/ledger-qa/references/upstream/references/qa-methodology.md",
+          "sha256": "9277588309c80929241df3302150cae1c966cb83dd1dc2be3125a943fa4d4477"
+        },
+        {
+          "local_path": ".agents/skills/ledger-qa/references/upstream/references/security-testing.md",
+          "sha256": "e899eedc05127c7bd7081ccbdf3067167b4308b783181923f30749dab18217ce"
+        },
+        {
+          "local_path": ".agents/skills/ledger-qa/references/upstream/references/tdd-iron-laws.md",
+          "sha256": "1f719ea75af92dac32762b9e27d7f1bd6dfd7be9d71c8b8db7b1c8842b34bed1"
+        },
+        {
+          "local_path": ".agents/skills/ledger-qa/references/upstream/references/test-reports.md",
+          "sha256": "9202c94244a2da9981fec66042634244478bf8d762061856f71d202e0e4744cf"
+        },
+        {
+          "local_path": ".agents/skills/ledger-qa/references/upstream/references/testing-anti-patterns.md",
+          "sha256": "ae653194178f04a7fe7662d256e2d11da763d6d2e04fcd091f7b374d70b28945"
+        },
+        {
+          "local_path": ".agents/skills/ledger-qa/references/upstream/references/unit-testing.md",
+          "sha256": "6165c82a10c79295ce45329fa16895128888ffd874269ee509af56061291c43a"
+        }
+      ]
+    },
+    {
+      "role": "Database Engineer",
+      "skill": "ledger-db-engineer",
+      "upstream_repository": "Jeffallan/claude-skills",
+      "upstream_commit": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
+      "source_path": "skills/postgres-pro/SKILL.md",
+      "source_url": "https://github.com/Jeffallan/claude-skills/blob/078a25cc5bfd8011459be7b91d004e900c1d02d3/skills/postgres-pro/SKILL.md",
+      "license": "MIT",
+      "adaptation": "Project wrapper; original SKILL.md preserved unchanged as references/upstream/GUIDE.md",
+      "files": [
+        {
+          "local_path": ".agents/skills/ledger-db-engineer/references/upstream/GUIDE.md",
+          "sha256": "aa3bf7c9a5a7af779095ef7e1a1afd0939880edfb7853719bfd54fe80fc74bbe"
+        },
+        {
+          "local_path": ".agents/skills/ledger-db-engineer/references/upstream/LICENSE",
+          "sha256": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241"
+        },
+        {
+          "local_path": ".agents/skills/ledger-db-engineer/references/upstream/references/extensions.md",
+          "sha256": "a5e67a41cd616629322203dc64932c4151109bbeb1e836589746a628b9fd19f1"
+        },
+        {
+          "local_path": ".agents/skills/ledger-db-engineer/references/upstream/references/jsonb.md",
+          "sha256": "8ad7086e676f86f23305a5127714566898e4c500593e1a4679194a32c7f530f2"
+        },
+        {
+          "local_path": ".agents/skills/ledger-db-engineer/references/upstream/references/maintenance.md",
+          "sha256": "a9915cf08759fb92ccfbcfd2b811f36ac7c02ad0bffff2dc7f59aca9e670203c"
+        },
+        {
+          "local_path": ".agents/skills/ledger-db-engineer/references/upstream/references/performance.md",
+          "sha256": "b137e04782ab4c5387184862cb689d7657d5cbb13c3c41d61980a2edf7c2c8d4"
+        },
+        {
+          "local_path": ".agents/skills/ledger-db-engineer/references/upstream/references/replication.md",
+          "sha256": "1a42f7cb39aae4c3afc42addfc37ba3fff31b473d1eb82878adecb1e2390cfd5"
+        }
+      ]
+    },
+    {
+      "role": "UX/UI Designer",
+      "skill": "ledger-ux-ui",
+      "upstream_repository": "anthropics/skills",
+      "upstream_commit": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+      "source_path": "skills/frontend-design/SKILL.md",
+      "source_url": "https://github.com/anthropics/skills/blob/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/frontend-design/SKILL.md",
+      "license": "Apache-2.0",
+      "adaptation": "Project wrapper; original SKILL.md preserved unchanged as references/upstream/GUIDE.md",
+      "files": [
+        {
+          "local_path": ".agents/skills/ledger-ux-ui/references/upstream/GUIDE.md",
+          "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+        },
+        {
+          "local_path": ".agents/skills/ledger-ux-ui/references/upstream/LICENSE.txt",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        }
+      ]
+    }
+  ],
+  "additional_licenses": [
+    {
+      "source_url": "https://raw.githubusercontent.com/obra/superpowers/main/LICENSE",
+      "local_path": "third_party_licenses/obra-superpowers_LICENSE",
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+      "reason": "Upstream QA references identify MIT material adapted from obra/superpowers"
+    }
+  ]
+}

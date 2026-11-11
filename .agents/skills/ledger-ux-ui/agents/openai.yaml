@@ -1,0 +1,7 @@
+interface:
+  display_name: "UX/UI Designer"
+  short_description: "Design clear, accessible finance and form workflows"
+  default_prompt: "Use $ledger-ux-ui to handle the relevant Ledger Malta project work."
+
+policy:
+  allow_implicit_invocation: false

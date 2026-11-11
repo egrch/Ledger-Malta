@@ -1,0 +1,7 @@
+interface:
+  display_name: "DevOps Engineer"
+  short_description: "Build, release and operate the private application"
+  default_prompt: "Use $ledger-devops to handle the relevant Ledger Malta project work."
+
+policy:
+  allow_implicit_invocation: false

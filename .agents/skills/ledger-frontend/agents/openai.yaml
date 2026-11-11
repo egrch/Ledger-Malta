@@ -1,0 +1,7 @@
+interface:
+  display_name: "Frontend Developer"
+  short_description: "Implement accessible React and TypeScript interfaces"
+  default_prompt: "Use $ledger-frontend to handle the relevant Ledger Malta project work."
+
+policy:
+  allow_implicit_invocation: false

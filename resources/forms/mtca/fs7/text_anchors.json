@@ -1,0 +1,20 @@
+{
+  "units": "PDF points",
+  "coordinate_system": "top-left for word top/bottom; convert to PDF bottom-left when overlaying",
+  "pages": [
+    {
+      "page": 1,
+      "width": 595.32001,
+      "height": 841.92004,
+      "rotation": 0,
+      "words": []
+    },
+    {
+      "page": 2,
+      "width": 595.32001,
+      "height": 841.92004,
+      "rotation": 0,
+      "words": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Database Engineer"
+  short_description: "Design PostgreSQL schemas, migrations and isolation"
+  default_prompt: "Use $ledger-db-engineer to handle the relevant Ledger Malta project work."
+
+policy:
+  allow_implicit_invocation: false

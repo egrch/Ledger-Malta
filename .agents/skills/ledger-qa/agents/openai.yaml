@@ -1,0 +1,7 @@
+interface:
+  display_name: "QA Engineer"
+  short_description: "Verify financial behavior, forms and user interactions"
+  default_prompt: "Use $ledger-qa to handle the relevant Ledger Malta project work."
+
+policy:
+  allow_implicit_invocation: false

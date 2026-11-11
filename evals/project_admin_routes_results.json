@@ -1,0 +1,149 @@
+{
+  "skill_folders_valid": [
+    "ledger-backend",
+    "ledger-db-engineer",
+    "ledger-devops",
+    "ledger-frontend",
+    "ledger-fullstack",
+    "ledger-infrastructure",
+    "ledger-project-admin",
+    "ledger-qa",
+    "ledger-ux-ui"
+  ],
+  "routing_cases": [
+    {
+      "case": "read_only_status",
+      "passed": true,
+      "skills": [
+        "ledger-project-admin"
+      ]
+    },
+    {
+      "case": "doc_typo",
+      "passed": true,
+      "skills": [
+        "ledger-project-admin"
+      ]
+    },
+    {
+      "case": "saved_vat_profile",
+      "passed": true,
+      "skills": [
+        "ledger-project-admin",
+        "ledger-fullstack",
+        "ledger-db-engineer",
+        "ledger-backend",
+        "ledger-frontend",
+        "ledger-qa"
+      ]
+    },
+    {
+      "case": "tax_rounding",
+      "passed": true,
+      "skills": [
+        "ledger-project-admin",
+        "ledger-backend",
+        "ledger-qa"
+      ]
+    },
+    {
+      "case": "responsive_layout",
+      "passed": true,
+      "skills": [
+        "ledger-project-admin",
+        "ledger-ux-ui",
+        "ledger-frontend",
+        "ledger-qa"
+      ]
+    },
+    {
+      "case": "tenant_migration",
+      "passed": true,
+      "skills": [
+        "ledger-project-admin",
+        "ledger-db-engineer",
+        "ledger-backend",
+        "ledger-qa"
+      ]
+    },
+    {
+      "case": "pipeline",
+      "passed": true,
+      "skills": [
+        "ledger-project-admin",
+        "ledger-qa",
+        "ledger-devops"
+      ]
+    },
+    {
+      "case": "private_release",
+      "passed": true,
+      "skills": [
+        "ledger-project-admin",
+        "ledger-qa",
+        "ledger-devops"
+      ]
+    },
+    {
+      "case": "connectivity",
+      "passed": true,
+      "skills": [
+        "ledger-project-admin",
+        "ledger-infrastructure",
+        "ledger-qa",
+        "ledger-devops"
+      ]
+    },
+    {
+      "case": "pdf_mapping",
+      "passed": true,
+      "skills": [
+        "ledger-project-admin",
+        "ledger-backend",
+        "ledger-qa"
+      ]
+    },
+    {
+      "case": "browser_timezone",
+      "passed": true,
+      "skills": [
+        "ledger-project-admin",
+        "ledger-frontend",
+        "ledger-qa"
+      ]
+    },
+    {
+      "case": "date_storage",
+      "passed": true,
+      "skills": [
+        "ledger-project-admin",
+        "ledger-fullstack",
+        "ledger-backend",
+        "ledger-frontend",
+        "ledger-qa"
+      ]
+    },
+    {
+      "case": "file_based_schema",
+      "passed": true,
+      "skills": [
+        "ledger-project-admin",
+        "ledger-db-engineer",
+        "ledger-backend",
+        "ledger-qa"
+      ]
+    },
+    {
+      "case": "planning_no_execution",
+      "passed": true,
+      "skills": [
+        "ledger-project-admin",
+        "ledger-infrastructure",
+        "ledger-qa",
+        "ledger-devops"
+      ]
+    }
+  ],
+  "upstream_integrity": "passed",
+  "original_forms_integrity": "passed"
+}
