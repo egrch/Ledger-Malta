@@ -1,0 +1,29 @@
+# Changelog
+
+Record material user-facing, behavior, architecture, security and test-suite changes here. Keep new work under Unreleased until a real release is made. No application release has occurred.
+
+## Unreleased
+
+### Added — 12 November 2026
+
+- Required Material UI with Emotion, a shared theme and Core/Community components across the planned application.
+- Shared Material UI capability backed by pinned official styling, theming and Next.js integration guides, with automatic selection for UI work.
+- Code Reviewer role and automatic review routing for material code changes.
+- Required Unit, Integration, System, UAT, E2E, Regression, Smoke & Sanity, Performance, Security, Usability and Compatibility suites, including maintenance and delivery evidence.
+- Seven SDLC stages with role ownership, test mapping, exit criteria and a delivery/feedback diagram.
+- Git handoff/history instructions and a restorable Git history bundle in the downloadable package.
+
+### Updated — 12 November 2026
+
+- Project Admin, Frontend, Fullstack, UX/UI and QA instructions for MUI, test ownership and review gates.
+- Plan, routing acceptance cases and package validation; preserved all original official PDF assets.
+
+## 11 November 2026 — Planning package
+
+- Added Project Admin and eight specialist role skills, pinned references/licenses and automatic routing.
+- Added planning-only workflow checks and retained private access and later-build scope.
+
+## 10 November 2026 — Initial plan and form assets
+
+- Documented dashboard, records, balance sheet, detailed Profile, UTC/browser display and PostgreSQL schema-per-user architecture.
+- Included official form PDFs, download provenance and form-population requirements for later implementation.

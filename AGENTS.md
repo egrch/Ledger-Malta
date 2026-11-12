@@ -8,6 +8,12 @@ Use the smallest sufficient specialist set. Delegate independent work only when 
 
 Preserve owner-only hosting, data isolation, exact financial arithmetic, UTC timestamps/browser-local presentation and date-only accounting periods. Do not publish publicly, create unapproved costs, perform destructive data operations, sign forms, submit tax returns or make payments without applicable user authorization. Existing authorization persists; do not ask again for a reversible action already covered by the request.
 
+Material UI (`@mui/material` with Emotion) is required for all application UI. For Frontend, UX/UI or any UI integration/review work, Project Admin must also load `.agents/skills/ledger-material-ui/SKILL.md`. It is a shared capability for the ten roles, not another role. Follow `docs/MATERIAL_UI.md`; use free Core/Community components by default and verify SSR integration in the actual Sites starter.
+
+For material code, test, schema, security, build or infrastructure changes, Project Admin must load `.agents/skills/ledger-code-reviewer/SKILL.md` for a review before completion. Resolve blocking findings and run affected checks; pure status/copy/planning requests need no invented application review. Create and maintain the eleven test categories in `docs/TEST_STRATEGY.md` during the relevant implementation milestones, and update impacted suites with changes. Preserve Git history and update `CHANGELOG.md` for material changes; see `docs/GIT.md` for the source/history handoff.
+
+Follow the seven SDLC stages and proportional exit criteria in `docs/SDLC.md`. Plan tests during requirements/design, create them with implementation and maintain them after release; the testing stage verifies the assembled evidence. Keep human UAT and qualified tax validation distinct from automated checks.
+
 ## Skill selection
 
 | Role | Skill path |
@@ -21,5 +27,7 @@ Preserve owner-only hosting, data isolation, exact financial arithmetic, UTC tim
 | QA Engineer | `.agents/skills/ledger-qa/SKILL.md` |
 | Database Engineer | `.agents/skills/ledger-db-engineer/SKILL.md` |
 | UX/UI Designer | `.agents/skills/ledger-ux-ui/SKILL.md` |
+| Code Reviewer | `.agents/skills/ledger-code-reviewer/SKILL.md` |
+| Shared Material UI capability | `.agents/skills/ledger-material-ui/SKILL.md` |
 
 Project Admin decides the route using `.agents/skills/ledger-project-admin/references/routing.md`. It owns integration, completion evidence and the user-facing result. Do not load every upstream guide automatically.

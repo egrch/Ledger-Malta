@@ -7,3 +7,4 @@ __pycache__/
 node_modules/
 dist/
 .sites-runtime/
+ledger-malta-history.bundle

@@ -2,8 +2,8 @@
 
 Prepared: 10 November 2026  
 Deliverable: a private, usable Malta sole-trader finance prototype  
-Updated: 11 November 2026 — Project Admin and eight automatically selected specialist skills added.  
-This document is a plan for a later Codex session. It includes eight Mermaid diagrams. Official PDFs and a download manifest accompany it in the project package.
+Updated: 12 November 2026 — Material UI required; project skills, testing, Git and review workflow expanded.
+This document is a plan for a later Codex session. It includes nine Mermaid diagrams. Official PDFs and a download manifest accompany it in the project package.
 
 ## 1. Brief to give Codex
 
@@ -11,6 +11,12 @@ This document is a plan for a later Codex session. It includes eight Mermaid dia
 Build Ledger Malta according to this plan. Start with AGENTS.md and the
 ledger-project-admin skill, which selects the specialists for each change. Implement the working prototype,
 validate its main interactions, and deploy it privately through Sites.
+
+Keep this a Git project with focused commits and CHANGELOG.md. Create and
+maintain all eleven required test suites in section 12, updating affected
+suites with each change. Have ledger-code-reviewer inspect material code
+and tests; resolve blocking findings and report actual validation evidence.
+Manage the work through the SDLC stages and quality gates in section 16.
 
 Create an interactive dashboard for income tax, National Insurance (NI),
 profit and loss (P&L), and a balance sheet. Include Expenses, Deductions,
@@ -33,7 +39,13 @@ instants using the user's browser timezone. Preserve invoice, accounting,
 birth and tax-period dates as date-only calendar values without timezone
 shifts. Follow the detailed time contract in this plan.
 
-Use React and TypeScript, a calculation engine independent of the UI, and a
+Use React, TypeScript and Material UI (@mui/material with Emotion) for every
+page. Use one shared theme, ThemeProvider and CssBaseline, with free
+Core/Community components by default. Follow docs/MATERIAL_UI.md and load
+ledger-material-ui automatically for UI work. Verify MUI styling/SSR in the
+actual Sites starter before relying on a Next.js adapter.
+
+Use a calculation engine independent of the UI and a
 repository interface that supports a browser demo adapter and a later
 PostgreSQL adapter. Design PostgreSQL with one separate schema per user.
 Deliver the schema migrations and tenant-isolation design with the prototype.
@@ -74,7 +86,7 @@ Form preparation, including conditional VAT drafts, is now in scope. Automatic g
 
 Use a persistent desktop sidebar and a compact mobile navigation menu. Show the active page, selected income year, currency EUR, sample-data status, and persistence status. Account identifiers should be fictional in seeded data and masked outside editing.
 
-The dashboard should feel like a finance workspace: neutral background, readable cards, a restrained indigo accent, clear charts, and amber labels beside estimates needing review. Include useful empty states, inline validation, keyboard access, and visible save feedback.
+The dashboard should feel like a finance workspace built from Material UI components: neutral background, readable cards, a restrained indigo accent, clear charts, and amber labels beside estimates needing review. Include useful empty states, inline validation, keyboard access, and visible save feedback. Use the shared theme and component map in `docs/MATERIAL_UI.md` for every route.
 
 ### Profile requirements
 
@@ -103,13 +115,21 @@ A foreign national can be a Malta tax resident: nationality, residence country, 
 
 ## 3. Application architecture
 
-Use the current Sites-supported React/TypeScript starter, normally Vinext. Keep components, application services, calculations, rule data, and persistence adapters separate. Use the existing repository's test tools where possible.
+Use the current Sites-supported React/TypeScript starter, normally Vinext, with Material UI (`@mui/material`) and Emotion. Keep components, application services, calculations, rule data, and persistence adapters separate. Use the existing repository's test tools where possible.
+
+### Required Material UI foundation
+
+Use one shared typed `createTheme`, root `ThemeProvider` and `CssBaseline`. Centralize palette, typography, spacing, breakpoints, shape and component defaults; compose reusable domain controls from MUI components. Use MUI Drawer/AppBar/List navigation, Cards, TextFields/FormControls, Tables, Dialogs, Alerts and progress states across all routes. Community Charts/Data Grid/Date Pickers are optional; preserve accessible alternatives and exact money/date semantics. Use `sx` for local styles, `styled()` for repeated wrappers and theme components for global defaults. See `docs/MATERIAL_UI.md` for the full component map and acceptance criteria.
+
+As verified on 12 November 2026, [MUI lists v9 as its stable supported major](https://mui.com/material-ui/getting-started/support/). Recheck support/peer dependencies when the later build starts, choose a compatible supported stable release and lock resolved versions. Core/Community packages are MIT; [Pro/Premium components require commercial licensing](https://mui.com/x/introduction/licensing/). Default to free components. Do not introduce paid packages/templates or another component library without applicable user authorization.
+
+Validate MUI/Emotion SSR cache, streaming/style order and hydration in the actual Sites/Vinext starter before building all pages. The official Next.js integration guide provides patterns; a versioned adapter import does not prove compatibility with Vinext. Test direct reload, client navigation and production build. Keep browser timezone/date-only behavior correct and do not suppress general hydration defects. Record any real runtime blocker rather than silently changing the chosen architecture. This plan update adds no application dependencies or implemented UI.
 
 ### Diagram 1 — prototype and live-data architecture
 
 ```mermaid
 flowchart TB
-    UI["React pages and forms"] --> APP["Application services"]
+    UI["React and Material UI pages"] --> APP["Application services"]
     APP --> CALC["Pure calculation engine"]
     RULES["Versioned Malta rules"] --> CALC
     APP --> REPO["Finance repository interface"]
@@ -123,7 +143,7 @@ Solid links show the first release. The dotted link introduces the later live-da
 
 | Layer | Responsibility |
 | --- | --- |
-| UI | Forms, navigation, chart presentation, loading/error states, accessible dialogs |
+| UI | Material UI components/shared theme, forms, navigation, chart presentation, loading/error states, accessible dialogs |
 | Application services | Validate commands, save records, post/reverse balanced entries, recalculate, assess form applicability, automatically populate drafts and export |
 | Calculation engine | Deterministic financial calculations with inputs, outputs, warnings, and rule versions |
 | Rule repository | Effective-year tax bands, NI parameters, sources, eligibility notes, review status |
@@ -539,19 +559,39 @@ Store each rule's ID, version, effective year, source URL, checked date, review 
 
 | Step | Work package | Completion evidence |
 | --- | --- | --- |
-| 1 | Inspect repo and Sites workflow; confirm domain, profile/time contract and official sources | Scope/module boundaries and private access preserved |
+| 1 | Inspect repo and Sites workflow; confirm domain, profile/time contract and official sources; validate MUI/Emotion/theme/SSR integration | Scope/private access preserved; compatible locked UI dependencies, direct reload/navigation and production build verified |
 | 2 | Implement calculations, posting rules and fixtures | Independent numerical and balancing tests pass |
-| 3 | Implement repositories, schema upgrades, seed/reset and all eight routes | Edits survive reload; failure states work |
+| 3 | Implement repositories, schema upgrades, seed/reset and all eight routes using shared MUI components/theme | Edits survive reload; navigation, responsive UI and failure states work |
 | 4 | Build Balance Sheet, linked accounting P&L and tax-basis bridge | Ledger balances and report drill-downs reconcile |
 | 5 | Integrate downloaded templates/manifest, field mappings and automatic filling | Populated PDFs/drafts preview and export; missing/stale data handled |
 | 6 | Add scenarios, filters, Profile validation, UTC/browser display and exports | Basis, dates and source values stay consistent |
 | 7 | Deliver PostgreSQL migrations, isolation and adapter contract | Connection status is honest; migration artifacts reviewed |
-| 8 | Run calculation, posting, form, interaction and responsive checks | Passed/failed/unrun checks reported |
+| 8 | Complete required suites, Code Reviewer review and human UAT evidence; run applicable release checks | All eleven categories accounted for; findings resolved; passed/failed/skipped/unrun and actual acceptance reported |
 | 9 | Build and deploy owner-only through Sites | Successful private URL and confirmed audience |
 
 If PostgreSQL/identity configuration is supplied, implement the live adapter after step 7 and test database isolation before enabling it. Otherwise finish the usable demo and document that connection milestone.
 
 ## 12. Test plan
+
+### Required suites to create and maintain
+
+Create all eleven suite categories below during relevant application milestones and keep them updated whenever behavior, rules, mappings, contracts or runtime change. Empty/placeholder/skipped tests do not count as implemented suites. Use fictional fixtures and independently derived expected results. Detailed ownership, execution gates and evidence requirements are in `docs/TEST_STRATEGY.md`.
+
+| Required suite | Ledger Malta coverage |
+| --- | --- |
+| Unit Testing | Pure tax/NI and exact-money boundaries, ledger validation, form transformations and calendar/instant helpers |
+| Integration Testing | Services/repositories/adapters, APIs, PDF pipeline, migrations and actual live-PostgreSQL tenant isolation |
+| System Testing | Assembled app in the intended runtime; cross-module record/report/form lifecycles, persistence and recovery |
+| Acceptance Testing (UAT) | Human-reviewed sole-trader workflows; accepted/rejected/unresolved evidence separate from legal/tax validation |
+| End-to-End (E2E) Testing | Browser journeys across routes, editing/recalculation, payment/reversal, Profile save, draft review/export and reload |
+| Regression Testing | Stable critical cases and meaningful cases for fixed defects; use tags/reuse rather than duplicating suites |
+| Smoke & Sanity Testing | Fast build/start/routes/assets/private-access checks plus focused verification of a fix |
+| Performance Testing | Large fictional datasets, reports/filters/queries/PDFs and concurrency; recorded workloads and measurable budgets |
+| Security Testing | Auth/authz, cross-user access/export, schema/SQL injection/leakage, XSS/CSRF where applicable, secrets/PII, imports/exports and dependencies |
+| Usability Testing | Realistic tasks, comprehensible finance/residency/form language, keyboard/screen-reader/focus behavior and observed issues |
+| Compatibility Testing | Supported browser/device/runtime matrix, mobile/zoom, locale/timezone/DST, date-only values, PDFs and MUI SSR/hydration |
+
+Project Admin identifies impacted suites in change briefs. QA owns the inventory/results; implementation specialists maintain their cases, DevOps wires CI and Code Reviewer checks requirements/test quality. Run fast affected suites per change and broader system/E2E/security/performance/compatibility/usability checks at appropriate release/change gates. Record human UAT rather than inventing acceptance. Update tests and `CHANGELOG.md` with material changes, resolve blocking findings and report passed/failed/skipped/unrun separately. Never run destructive tests against real data or submit tax forms as a test.
 
 ### Independent numerical fixture
 
@@ -610,6 +650,7 @@ Cash-planning profit remains €38,000; the €6,000 unpaid earned revenue expla
 | Validation | Missing client/date; duplicate invoice number; invalid money; percentages outside 0–100%; unsupported tax year/profile; corrupt saved data |
 | Persistence | Save and reload every record type; profile persists; storage failure visible; demo reset requires confirmation |
 | Navigation and layout | Every requested route; back/forward navigation; desktop and mobile; keyboard dialogs, focus, labels and readable chart alternatives |
+| Material UI integration | Shared theme/providers on all eight routes; MUI Drawer/Dialog focus and validation; readable responsive tables; direct reload/navigation retains CSS without general hydration warnings; optional color-scheme initialization; compatible locked dependencies and production build |
 | Export | CSV records and JSON calculation snapshot match on-screen totals, year, rule versions and scenario status; spreadsheet formula-like text is escaped |
 | Live backend, when enabled | User A cannot list/read/edit/delete/export user B's data; forged owner/schema input rejected; pooled requests do not leak schema state; failed transaction rolls back |
 | Hosting | Successful production build; confirmed owner-only Sites deployment; unauthorized visit denied where testable; no secrets in browser assets |
@@ -619,6 +660,7 @@ Run browser interaction tests when the environment supports them. Otherwise repo
 ## 13. Definition of done and handover
 
 - All eight pages work with editable fictional data, including Profile, Balance Sheet and Tax Forms.
+- All application UI uses Material UI and the shared theme; MUI/Emotion runtime, responsive, accessibility and hydration checks pass. Free Core/Community components are the default.
 - The balance sheet balances exactly and reconciles to the accounting P&L; tax-basis and cash differences are explicit.
 - Downloaded official templates, their manifest and versioned mappings are integrated; supported forms are automatically populated, previewable and exportable with missing data flagged.
 - UTC and browser-timezone behavior follows the time contract and passes boundary tests.
@@ -626,6 +668,8 @@ Run browser interaction tests when the environment supports them. Otherwise repo
 - The app exposes sources, rule versions, assumptions and unsupported circumstances beside the relevant results.
 - The PostgreSQL schema-per-user design, migrations and repository contract are included with clear connection status.
 - The main interactions and numerical fixture pass, with a concise record of any checks that could not run.
+- All eleven test categories are created/maintained, applicable gates pass, real UAT evidence is recorded and blocking Code Reviewer findings are resolved.
+- The source is a Git repository with focused history, a maintained `CHANGELOG.md` and reproducible handoff instructions.
 - The deployment is private and owner-only. Never change the audience merely to make deployment succeed.
 - Handover includes the private URL, source location, run/build/test instructions, demo-storage limits, export instructions, and the remaining rule-validation items.
 
@@ -636,19 +680,21 @@ The application must describe itself as a planning prototype until its legal ass
 
 ## 14. Project skills and automatic coordination
 
-The project now includes nine repository-local Codex skill wrappers in `.agents/skills/`. The root `AGENTS.md` makes Project Admin the entry point for project requests; it selects the smallest sufficient set of specialists, reads their skills and coordinates the change. Users request the outcome without selecting roles manually.
+The project includes ten role skills plus one shared Material UI capability in `.agents/skills/` (eleven skill folders total). The root `AGENTS.md` makes Project Admin the entry point for project requests; it selects the smallest sufficient set of specialists, reads their skills and coordinates the change. Admin also loads `ledger-material-ui` for Frontend, UX/UI and any UI integration/review. Users request the outcome without selecting roles manually.
 
 | Role | Project skill | Main responsibility |
 | --- | --- | --- |
 | Project Admin | `ledger-project-admin` | Scope, specialist selection, task dependencies, integration and completion evidence |
 | DevOps | `ledger-devops` | CI/CD, builds, authorized private release, rollback and observability |
 | Infrastructure | `ledger-infrastructure` | Hosting, connectivity, environments, secrets, recovery and cost impact |
-| Frontend | `ledger-frontend` | React/TypeScript UI, state, accessible forms and browser-time display |
+| Frontend | `ledger-frontend` | React/TypeScript and Material UI pages, state, accessible forms and browser-time display |
 | Backend | `ledger-backend` | API/domain services, calculations, ledger posting, authorization and form population |
 | Fullstack | `ledger-fullstack` | Shared contracts, UI/API/data integration and cross-layer failures |
 | QA | `ledger-qa` | Proportional acceptance/regression checks and honest evidence |
 | DB Engineer | `ledger-db-engineer` | PostgreSQL schemas, tenant isolation, migrations, constraints and performance |
 | UX/UI Designer | `ledger-ux-ui` | User flows, hierarchy, visual consistency, responsive design and accessibility |
+| Code Reviewer | `ledger-code-reviewer` | Requirements, defects, security, maintainability and code/test quality before completion |
+| Shared capability | `ledger-material-ui` | Official MUI styling, theming and SSR guidance; used by UI-related roles automatically |
 
 ### Diagram 8 — Project Admin routing and review
 
@@ -656,13 +702,15 @@ The project now includes nine repository-local Codex skill wrappers in `.agents/
 flowchart TB
     REQUEST["User change request"] --> ADMIN["Project Admin: scope and impact"]
     ADMIN --> SELECT{"Which surfaces change?"}
-    SELECT --> PRODUCT["UX/UI, Frontend, Backend, Fullstack"]
+    SELECT --> PRODUCT["Product roles and required MUI guidance"]
     SELECT --> DATA["DB Engineer"]
     SELECT --> OPERATIONS["Infrastructure and DevOps"]
     PRODUCT --> INTEGRATE["Admin reconciles contracts and results"]
     DATA --> INTEGRATE
     OPERATIONS --> INTEGRATE
-    INTEGRATE --> QA["Proportional QA and defect feedback"]
+    INTEGRATE --> REVIEW["Code review for source changes"]
+    REVIEW -->|Fix needed| ADMIN
+    REVIEW --> QA["Affected test suites and QA"]
     QA -->|Fix needed| ADMIN
     QA -->|Verified| DELIVER["Complete the authorized request"]
 ```
@@ -671,6 +719,46 @@ Admin can run independent work in parallel when supported, with explicit file ow
 
 For material changes, record scope, role ownership, contracts, acceptance criteria and actual results in a short `docs/changes/` brief. Trivial/read-only work should not create a bureaucracy or trigger all specialists. QA does not require tests that merely mirror implementation, and it cannot certify Maltese tax law.
 
-Online sources are pinned in `skills_sources.lock.json`: seven specialist foundations from Jeffallan/claude-skills, UX/UI guidance from anthropics/skills, and coordination guidance from wshobson/agents. Original guides, references and licenses are retained. `docs/SKILLS.md` gives exact links, usage, limitations and routing examples.
+Admin selects Code Reviewer for material code/test/schema/security/build/infrastructure changes and explicit code-review requests. Review the actual diff and evidence, resolve blocking findings and verify affected checks. QA maintains all eleven required categories with the implementation owners; human UAT remains separate. Maintain `CHANGELOG.md` and focused Git commits with material changes. Planning-only requests do not create an application build or fictional test results.
 
-The nine skill folders, fourteen routing scenarios and two actual plan-only Admin scenarios were checked. All existing official PDF assets retain their original hashes. Adding these skills does not build the application; a later implementation request activates the relevant plan milestones. Public access, new spending, destructive migrations, signatures, filings and payments still require applicable user authorization.
+Online sources are pinned in `skills_sources.lock.json`: eight specialist foundations from Jeffallan/claude-skills, UX/UI guidance from anthropics/skills, coordination guidance from wshobson/agents, and official styling/theming/Next.js integration guides from mui/material-ui. Original guides, references and licenses are retained; imported MUI instruction filenames are renamed as reference material to avoid nested instructions/duplicate skills. `docs/SKILLS.md` gives exact links, usage, limitations and routing examples.
+
+Validation results for the eleven skill folders, advisory routing cases and actual plan-only Admin scenarios are recorded in `docs/PACKAGE_VALIDATION.md` and `evals/`. All existing official PDF assets retain their original hashes. Adding these skills does not build the application; a later implementation request activates the relevant plan milestones. Public access, new spending, destructive migrations, signatures, filings and payments still require applicable user authorization.
+
+## 15. Git project and changelog
+
+Keep the source in Git with focused commits, preserved history and a maintained `CHANGELOG.md`. Inspect status/diffs before editing, retain unrelated user work, update affected tests and record meaningful changes. Do not rewrite shared history or force-push as routine cleanup. A source commit/push is independent of an application deployment or public release.
+
+The maintained project source is already a Git repository. The downloadable handoff includes a verified `ledger-malta-history.bundle` and `scripts/restore-git.sh`, allowing a fresh extracted folder to recover `main` and history without overwriting working files or carrying host-specific configuration/credentials. Existing repositories integrate the package while keeping their own history. Follow `docs/GIT.md`; configure the user's private remote when continuing development.
+
+## 16. SDLC stages and test mapping
+
+Project Admin manages the full software development lifecycle using the stages below. Testing begins during planning and requirements, continues through development and validates the assembled release before deployment. Keep all eleven suites from section 12; their design, creation, execution and maintenance span the lifecycle. `docs/SDLC.md` gives role ownership and exit evidence.
+
+| SDLC stage | Deliverables / exit criteria | Test work |
+| --- | --- | --- |
+| 1. Planning | Scope, risks, milestones, owners and acceptance approach | Suite inventory, test environments and fictional-data strategy |
+| 2. Requirements and analysis | Observable behavior, supported cases, assumptions and contracts | UAT criteria, system/E2E journeys, security threats, usability tasks, performance budgets and compatibility matrix |
+| 3. Design | MUI flows/theme, architecture, API/data/isolation and runtime design | Testable boundaries, independent numerical fixtures, integration/security/date cases and compatibility plan |
+| 4. Implementation | Code, updated tests/docs, focused Git commits/changelog and resolved blocking Code Reviewer findings | Unit/integration tests and regression cases maintained with features/fixes; affected checks run |
+| 5. Testing and validation | Assembled behavior verified; real UAT recorded; defects fixed or unresolved limits stated | Applicable Unit, Integration, System, UAT, E2E, Regression, Smoke & Sanity, Performance, Security, Usability and Compatibility results |
+| 6. Private deployment | Authorized owner-only release, private URL, correct audience and applicable recovery readiness | Build/release checks, safe smoke and access checks; failures return to the responsible role |
+| 7. Maintenance | Changes triaged, rules/templates/dependencies reviewed, tests and changelog/history maintained | Defect regressions and affected security/performance/compatibility checks; new requirements re-enter the lifecycle |
+
+### Diagram 9 — SDLC delivery and feedback
+
+```mermaid
+flowchart TB
+    PLAN["Planning"] --> REQUIRE["Requirements and analysis"]
+    REQUIRE --> DESIGN["Design"]
+    DESIGN --> BUILD["Implementation and code review"]
+    BUILD --> TEST{"Testing evidence complete?"}
+    TEST -->|Fix needed| BUILD
+    TEST -->|Verified| DEPLOY["Authorized private deployment"]
+    DEPLOY --> CHECK{"Smoke and access pass?"}
+    CHECK -->|Fix needed| BUILD
+    CHECK -->|Verified| MAINTAIN["Maintenance"]
+    MAINTAIN --> REQUIRE
+```
+
+For material changes, the change brief identifies the current stage, selected roles, affected suites and exit criteria. A small fix can use a short scoped cycle; a planning-only request stays within its authorized scope. Human UAT, qualified Malta tax-rule validation and deployment/public-access authorization are distinct evidence; no workflow or skill can invent them. The demo and later live-PostgreSQL milestones must each state which configuration has been validated.

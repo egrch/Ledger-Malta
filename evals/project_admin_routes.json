@@ -27,8 +27,10 @@
       "ledger-project-admin",
       "ledger-fullstack",
       "ledger-db-engineer",
+      "ledger-material-ui",
       "ledger-backend",
       "ledger-frontend",
+      "ledger-code-reviewer",
       "ledger-qa"
     ]
   },
@@ -38,6 +40,7 @@
     "skills": [
       "ledger-project-admin",
       "ledger-backend",
+      "ledger-code-reviewer",
       "ledger-qa"
     ]
   },
@@ -47,7 +50,9 @@
     "skills": [
       "ledger-project-admin",
       "ledger-ux-ui",
+      "ledger-material-ui",
       "ledger-frontend",
+      "ledger-code-reviewer",
       "ledger-qa"
     ]
   },
@@ -58,6 +63,7 @@
       "ledger-project-admin",
       "ledger-db-engineer",
       "ledger-backend",
+      "ledger-code-reviewer",
       "ledger-qa"
     ]
   },
@@ -66,6 +72,7 @@
     "request": "Fix the GitHub Actions pipeline",
     "skills": [
       "ledger-project-admin",
+      "ledger-code-reviewer",
       "ledger-qa",
       "ledger-devops"
     ]
@@ -85,6 +92,7 @@
     "skills": [
       "ledger-project-admin",
       "ledger-infrastructure",
+      "ledger-code-reviewer",
       "ledger-qa",
       "ledger-devops"
     ]
@@ -95,6 +103,7 @@
     "skills": [
       "ledger-project-admin",
       "ledger-backend",
+      "ledger-code-reviewer",
       "ledger-qa"
     ]
   },
@@ -103,7 +112,9 @@
     "request": "Fix timezone formatting in the browser",
     "skills": [
       "ledger-project-admin",
+      "ledger-material-ui",
       "ledger-frontend",
+      "ledger-code-reviewer",
       "ledger-qa"
     ]
   },
@@ -113,8 +124,10 @@
     "skills": [
       "ledger-project-admin",
       "ledger-fullstack",
+      "ledger-material-ui",
       "ledger-backend",
       "ledger-frontend",
+      "ledger-code-reviewer",
       "ledger-qa"
     ]
   },
@@ -128,6 +141,7 @@
       "ledger-project-admin",
       "ledger-db-engineer",
       "ledger-backend",
+      "ledger-code-reviewer",
       "ledger-qa"
     ]
   },
@@ -140,6 +154,125 @@
       "ledger-infrastructure",
       "ledger-qa",
       "ledger-devops"
+    ]
+  },
+  {
+    "name": "mui_component_styling",
+    "request": "Update Material UI TextField styling",
+    "skills": [
+      "ledger-project-admin",
+      "ledger-material-ui",
+      "ledger-frontend",
+      "ledger-code-reviewer",
+      "ledger-qa"
+    ]
+  },
+  {
+    "name": "theme_file_impact",
+    "request": "Review the design tokens",
+    "files": [
+      "src/theme/index.ts"
+    ],
+    "skills": [
+      "ledger-project-admin",
+      "ledger-material-ui",
+      "ledger-frontend",
+      "ledger-code-reviewer",
+      "ledger-qa"
+    ]
+  },
+  {
+    "name": "explicit_mui_impact",
+    "request": "Align the shared controls",
+    "impacts": [
+      "mui"
+    ],
+    "skills": [
+      "ledger-project-admin",
+      "ledger-material-ui",
+      "ledger-frontend",
+      "ledger-code-reviewer",
+      "ledger-qa"
+    ]
+  },
+  {
+    "name": "mui_planning_only",
+    "request": "Plan Material UI components for the account page",
+    "kind": "planning",
+    "skills": [
+      "ledger-project-admin",
+      "ledger-material-ui",
+      "ledger-frontend",
+      "ledger-qa"
+    ]
+  },
+  {
+    "name": "mui_createtheme_keyword",
+    "request": "Adjust createTheme defaults",
+    "skills": [
+      "ledger-project-admin",
+      "ledger-material-ui",
+      "ledger-frontend",
+      "ledger-code-reviewer",
+      "ledger-qa"
+    ]
+  },
+  {
+    "name": "mui_profile_sidebar_product_name",
+    "request": "Plan the Material UI implementation of the Profile form and responsive sidebar for Ledger Malta; preserve the current planning-only scope.",
+    "kind": "planning",
+    "skills": [
+      "ledger-project-admin",
+      "ledger-ux-ui",
+      "ledger-material-ui",
+      "ledger-frontend",
+      "ledger-qa"
+    ]
+  },
+  {
+    "name": "explicit_code_review",
+    "request": "Review code quality",
+    "kind": "review",
+    "skills": [
+      "ledger-project-admin",
+      "ledger-code-reviewer",
+      "ledger-qa"
+    ]
+  },
+  {
+    "name": "material_ui_code_review",
+    "request": "Review this UI change",
+    "kind": "review",
+    "files": [
+      "src/components/ProfileForm.tsx"
+    ],
+    "skills": [
+      "ledger-project-admin",
+      "ledger-material-ui",
+      "ledger-frontend",
+      "ledger-code-reviewer",
+      "ledger-qa"
+    ]
+  },
+  {
+    "name": "test_suite_update",
+    "request": "Update the regression test suite",
+    "files": [
+      "tests/regression/profile.test.ts"
+    ],
+    "skills": [
+      "ledger-project-admin",
+      "ledger-code-reviewer",
+      "ledger-qa"
+    ]
+  },
+  {
+    "name": "test_strategy_planning",
+    "request": "Plan the test strategy",
+    "kind": "planning",
+    "skills": [
+      "ledger-project-admin",
+      "ledger-qa"
     ]
   }
 ]

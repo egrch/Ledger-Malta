@@ -2,7 +2,7 @@
 
 This is the implementation handoff and official-form asset package for the planned private Malta sole-trader app. It is not a deployed application.
 
-Start with `Ledger_Malta_Codex_Plan.md`. It contains seven Mermaid diagrams, the balance sheet/ledger requirements, detailed Profile fields, UTC processing/browser-local display rules, tax and NI assumptions, form applicability, automatic population requirements, and acceptance tests.
+Start with `Ledger_Malta_Codex_Plan.md`. It contains nine Mermaid diagrams, balance sheet/ledger requirements, detailed Profile fields, UTC/browser display, tax/NI assumptions, form applicability/population, Material UI requirements, test suites and SDLC stages.
 
 ## Included
 
@@ -27,4 +27,14 @@ Run financial calculations and timestamp processing in UTC. Format timestamp ins
 
 ## Project Admin and specialist skills
 
-The project now includes `AGENTS.md` and nine project-local skills under `.agents/skills/`. Open this folder in Codex and describe the change you want; Project Admin selects the relevant roles. See `docs/SKILLS.md` for sources, license/revision details, routing examples and the sequential fallback when subagents are unavailable. Preserve these files when merging the handoff into an existing repository.
+The project includes `AGENTS.md`, ten role skills and the shared `ledger-material-ui` capability under `.agents/skills/` (eleven folders). Open this folder in Codex and describe the change you want; Project Admin selects the relevant roles and automatically loads MUI guidance for UI work. See `docs/SKILLS.md` for sources, license/revision details, routing and the sequential fallback when subagents are unavailable. Preserve these files when merging the handoff into an existing repository.
+
+Material UI (`@mui/material` with Emotion) is required for the later application UI, with one shared theme and free Core/Community components by default. `docs/MATERIAL_UI.md` maps components to all eight routes and defines styling, accessibility and Sites/Vinext runtime checks. This package update does not build or deploy the application.
+
+## Tests, reviews and Git
+
+The plan requires all eleven test categories requested by the user, with coverage and maintenance in `docs/TEST_STRATEGY.md`. Project Admin automatically selects `ledger-code-reviewer` for material source changes; QA maintains the relevant suites/evidence. These requirements are for the later build; the tax application and its suites are not implemented yet.
+
+`docs/SDLC.md` maps planning, requirements, design, implementation, testing, private deployment and maintenance to owners, tests and exit criteria. Project Admin applies this lifecycle proportionally to each change.
+
+The maintained source is a committed Git project with `CHANGELOG.md`. The downloadable package includes `ledger-malta-history.bundle`; run `bash scripts/restore-git.sh` in a fresh extracted folder to restore `main` and history while preserving working files. Existing repositories keep their own history. See `docs/GIT.md`; configure a private remote when continuing development.

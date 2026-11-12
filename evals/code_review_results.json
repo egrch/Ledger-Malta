@@ -1,0 +1,41 @@
+{
+  "checked_at_utc": "2026-11-12",
+  "reviewer": "admin_small_change_route",
+  "scope": "Independent read-only review of actual package/tooling diffs, routing tests, restore script and MUI/test/Git contracts",
+  "skill_loaded": "ledger-code-reviewer",
+  "recommendation": "approve with one minor correction",
+  "blocking_findings": [],
+  "findings": [
+    {
+      "severity": "P3",
+      "file": "docs/SKILLS.md",
+      "line": 3,
+      "issue": "Opening sentence said nine roles while table/folders had ten roles plus shared MUI",
+      "resolution": "Corrected to ten repository-local role skills; parent consistency checks verified current counts"
+    }
+  ],
+  "independent_checks": {
+    "routing_cases_passed": 24,
+    "reported_source_hashes_passed": 93,
+    "skill_folders": 11,
+    "local_links": "checked links resolve",
+    "restore_script_syntax": "passed"
+  },
+  "forward_scenario": {
+    "request": "Fix NI weekly-rounding bug (routing only; do not implement)",
+    "selected": [
+      "ledger-project-admin",
+      "ledger-backend",
+      "ledger-code-reviewer",
+      "ledger-qa"
+    ],
+    "material_ui_selected": false,
+    "scope_preserved": true
+  },
+  "limits": [
+    "No file modifications by reviewer",
+    "Restore execution was outside reviewer read-only scope; parent executed a disposable two-commit restore test",
+    "Application tests, browser runtime, tax validity and deployment not reviewed",
+    "SDLC additions were added after this review; parent separately inspected their stage/test/role consistency"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "checked_at_utc": "2026-11-12T13:49:47.546080Z",
+  "skill_folders": 11,
+  "skill_validation": [
+    {
+      "skill": "ledger-backend",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-code-reviewer",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-db-engineer",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-devops",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-frontend",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-fullstack",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-infrastructure",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-material-ui",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-project-admin",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-qa",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-ux-ui",
+      "passed": true,
+      "message": "Skill is valid!"
+    }
+  ],
+  "routing_cases": 24,
+  "routing_passed": 24,
+  "imported_source_hashes_verified": 94,
+  "official_pdf_hashes_verified": 11,
+  "project_owned_links_checked": 36,
+  "mermaid_diagrams": 9,
+  "numbered_plan_sections": 16,
+  "diff_whitespace": "passed",
+  "restore_script_syntax": "passed",
+  "restore_fixture": "two commits restored, files preserved, clean status; existing repo refused",
+  "application_built": false,
+  "browser_ui_tested": false,
+  "deployment_started": false
+}

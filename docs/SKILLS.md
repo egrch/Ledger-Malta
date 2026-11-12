@@ -1,6 +1,6 @@
 # Project skills and automatic coordination
 
-Prepared 11 November 2026. These are repository-local Codex skills for Ledger Malta. They are adaptations of the online sources below, with original guides, supporting references, licenses and immutable source revisions retained. They are not a global personal-skills installation.
+Updated 12 November 2026. These are ten repository-local role skills plus a shared Material UI capability for Ledger Malta (eleven skill folders). They adapt the online sources below, retaining original guides, supporting references, licenses and immutable source revisions. They are not a global personal-skills installation.
 
 ## Roles and online sources
 
@@ -15,24 +15,31 @@ Prepared 11 November 2026. These are repository-local Codex skills for Ledger Ma
 | QA Engineer | `ledger-qa` | [test-master](https://github.com/Jeffallan/claude-skills/blob/078a25cc5bfd8011459be7b91d004e900c1d02d3/skills/test-master/SKILL.md) | MIT |
 | Database Engineer | `ledger-db-engineer` | [postgres-pro](https://github.com/Jeffallan/claude-skills/blob/078a25cc5bfd8011459be7b91d004e900c1d02d3/skills/postgres-pro/SKILL.md) | MIT |
 | UX/UI Designer | `ledger-ux-ui` | [frontend-design](https://github.com/anthropics/skills/blob/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/frontend-design/SKILL.md) | Apache-2.0 |
+| Code Reviewer | `ledger-code-reviewer` | [code-reviewer](https://github.com/Jeffallan/claude-skills/blob/078a25cc5bfd8011459be7b91d004e900c1d02d3/skills/code-reviewer/SKILL.md) | MIT |
+| Shared Material UI capability | `ledger-material-ui` | Official [styling](https://github.com/mui/material-ui/blob/4c499c5a4c00dcece4ae60e5d33ec810def4f2ba/skills/material-ui-styling/AGENTS.md), [theming](https://github.com/mui/material-ui/blob/4c499c5a4c00dcece4ae60e5d33ec810def4f2ba/skills/material-ui-theming/AGENTS.md) and [Next.js integration](https://github.com/mui/material-ui/blob/4c499c5a4c00dcece4ae60e5d33ec810def4f2ba/skills/material-ui-nextjs/AGENTS.md) | MIT |
 
 `skills_sources.lock.json` records exact revisions, source paths and SHA-256 hashes. Original upstream `SKILL.md` files are unchanged but renamed `references/upstream/GUIDE.md` so they are not discovered as duplicate active skills. Project wrappers adapt the generic guidance to the chosen runtime, financial domain, privacy and authorization constraints. Backend also includes the upstream Fullstack Guardian backend patterns. Upstream QA material mentions obra/superpowers; its MIT license is included under `third_party_licenses/`.
+
+For the official MUI sources, upstream `AGENTS.md` is retained as `FULL_GUIDE.md` and `SKILL.md` as `ENTRYPOINT_GUIDE.md`; the wrapper indexes the renamed paths. They remain reference material instead of becoming nested project instructions. Material UI is required for application UI, with free Core/Community components by default. See `docs/MATERIAL_UI.md` for component mapping, official support/installation links, licensing and actual Sites/Vinext integration checks. Imported guides target v9; recheck APIs when choosing another major.
 
 ## Automatic entry point
 
 Open the **Ledger_Malta project folder** in Codex. Keep the root `AGENTS.md`, `.agents/project-context.md` and `.agents/skills/` when copying into another repository. Respect the host's normal project-trust settings.
 
-For a request such as “Add another saved VAT registration with effective dates”, AGENTS.md instructs Codex to read Project Admin first. It examines the actual change and then loads the relevant specialist skills, without requiring the user to name them. Admin decides the scope, role responsibilities, dependencies, handoffs and checks. It does not load all nine guides for every request.
+For a request such as “Add another saved VAT registration with effective dates”, AGENTS.md instructs Codex to read Project Admin first. It examines the change and loads relevant specialist skills without requiring the user to name them. Admin decides scope, role responsibilities, dependencies, handoffs and checks. It also loads `ledger-material-ui` whenever Frontend/UX/UI or a UI integration/review is involved. Pure API/DB/finance work omits that guidance unless UI changes. It does not load every guide for every request.
 
 | Request | Typical route |
 | --- | --- |
-| Saved Profile field with UI/API/schema changes | Admin → Fullstack, DB, Backend, Frontend, QA; UX/UI if the flow changes |
+| Saved Profile field with UI/API/schema changes | Admin → Fullstack, DB, Backend, Frontend, QA + shared MUI; UX/UI if the flow changes |
 | Tax/NI rounding fix | Admin → Backend → QA |
-| New screen/layout | Admin → UX/UI → Frontend → QA |
+| New screen/layout | Admin → UX/UI → Frontend → QA, using shared MUI guidance |
+| MUI styling/theme/runtime integration | Admin → Frontend + shared MUI → QA; UX/UI or Fullstack when affected |
 | User-schema isolation issue | Admin → DB + Backend → QA |
 | CI/build fix | Admin → DevOps → QA |
 | Infrastructure/connectivity change | Admin → Infrastructure + DevOps; DB/Backend when affected → QA |
 | Status or simple documentation question | Admin only, unless a specialist consultation adds value |
+
+Admin selects Code Reviewer for material code/test/schema/security/build/infrastructure changes and explicit code reviews. Review checks requirements, defects, security, maintainability and meaningful test coverage; QA verifies behavior and keeps all eleven categories in `docs/TEST_STRATEGY.md` current. A pure plan/status/copy request does not trigger a fictional application review. Update `CHANGELOG.md` for material changes and preserve Git history under `docs/GIT.md`.
 
 When the host provides subagents, Admin can delegate independent work with explicit file ownership. When it does not, the same Codex session applies the selected skills in sequential role passes. Skills are instructions/workflows, not independent background processes. Merely storing a ZIP in ChatGPT does not activate its repo instructions; use the extracted folder in Codex.
 
@@ -46,9 +53,10 @@ A proportional QA pass can be manual for a copy-only change. Material calculatio
 
 ## Checks included
 
-- Nine skill folders pass the creator's metadata/name validation.
-- Fourteen independent routing scenarios pass; results are in `evals/project_admin_routes_results.json`.
-- Two fresh-agent, plan-only scenarios exercised Admin's actual workflow. The saved-VAT-registration feature selected the relevant UI/API/DB/integration/QA roles; the trivial label change stayed within current planning scope and did not build an absent application.
+- Eleven skill folders are covered by metadata/name validation.
+- Twenty-four independent routing scenarios cover automatic MUI selection, UI planning scope and unaffected API/DB/finance routes; run `PYTHONDONTWRITEBYTECODE=1 python3 evals/run_project_admin_routes.py`. Results are in `evals/project_admin_routes_results.json`.
+- Two earlier fresh-agent, plan-only scenarios exercised Admin's workflow before the MUI update; a further read-only scenario checks current MUI planning and role selection. See the `evals/` results and `docs/PACKAGE_VALIDATION.md` for actual outcomes.
+- An independent Code Reviewer pass found no blocking defect; its minor role-count finding was corrected. Its NI-rounding forward scenario selected Backend, Code Reviewer and QA without MUI.
 - Imported reference hashes and all eleven existing PDF hashes match their recorded values.
 - No application, production database, form filing or deployment was executed as part of adding these skills.
 

@@ -404,6 +404,58 @@
           "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
         }
       ]
+    },
+    {
+      "role": "Code Reviewer",
+      "skill": "ledger-code-reviewer",
+      "upstream_repository": "Jeffallan/claude-skills",
+      "upstream_commit": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
+      "source_path": "skills/code-reviewer/SKILL.md",
+      "source_url": "https://github.com/Jeffallan/claude-skills/blob/078a25cc5bfd8011459be7b91d004e900c1d02d3/skills/code-reviewer/SKILL.md",
+      "license": "MIT",
+      "adaptation": "Project wrapper; original SKILL.md preserved unchanged as references/upstream/GUIDE.md",
+      "files": [
+        {
+          "source_path": "skills/code-reviewer/SKILL.md",
+          "local_path": ".agents/skills/ledger-code-reviewer/references/upstream/GUIDE.md",
+          "sha256": "80ccd79a840d40ac8332de9e7705ef4751fea4fbb1cfa3190d94224eacaad2b9"
+        },
+        {
+          "source_path": "LICENSE",
+          "local_path": ".agents/skills/ledger-code-reviewer/references/upstream/LICENSE",
+          "sha256": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241"
+        },
+        {
+          "source_path": "skills/code-reviewer/references/common-issues.md",
+          "local_path": ".agents/skills/ledger-code-reviewer/references/upstream/references/common-issues.md",
+          "sha256": "19de3ccd5611e82d1c94636aaf4b0a11a68a09799459285a3ab250a24c04265c"
+        },
+        {
+          "source_path": "skills/code-reviewer/references/feedback-examples.md",
+          "local_path": ".agents/skills/ledger-code-reviewer/references/upstream/references/feedback-examples.md",
+          "sha256": "e87d7a255efaa04a8ee6acfa53f642974c4b2919658671418e670d0db7d038f6"
+        },
+        {
+          "source_path": "skills/code-reviewer/references/receiving-feedback.md",
+          "local_path": ".agents/skills/ledger-code-reviewer/references/upstream/references/receiving-feedback.md",
+          "sha256": "62f3958b0be7f3d03cde7bbf00d3f6051a6d98081be3e97d2e7cca5501749c04"
+        },
+        {
+          "source_path": "skills/code-reviewer/references/report-template.md",
+          "local_path": ".agents/skills/ledger-code-reviewer/references/upstream/references/report-template.md",
+          "sha256": "2f2b63c8543b510d4dceffb9336627d02aa5f6f722a805d6fa93572d7673a885"
+        },
+        {
+          "source_path": "skills/code-reviewer/references/review-checklist.md",
+          "local_path": ".agents/skills/ledger-code-reviewer/references/upstream/references/review-checklist.md",
+          "sha256": "c0e348f3896a274c407da7bf52570377dd9b7d0d3284d8f582559d890c3dfbcc"
+        },
+        {
+          "source_path": "skills/code-reviewer/references/spec-compliance-review.md",
+          "local_path": ".agents/skills/ledger-code-reviewer/references/upstream/references/spec-compliance-review.md",
+          "sha256": "a5fcb93e7058b4c089b871ae954d8ab5cf45702e91c54242b06cf7af455f57df"
+        }
+      ]
     }
   ],
   "additional_licenses": [
@@ -412,6 +464,104 @@
       "local_path": "third_party_licenses/obra-superpowers_LICENSE",
       "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
       "reason": "Upstream QA references identify MIT material adapted from obra/superpowers"
+    }
+  ],
+  "updated_at_utc": "2026-11-12T13:36:44.145193Z",
+  "capabilities": [
+    {
+      "capability": "Shared Material UI",
+      "skill": "ledger-material-ui",
+      "upstream_repository": "mui/material-ui",
+      "upstream_commit": "4c499c5a4c00dcece4ae60e5d33ec810def4f2ba",
+      "source_paths": [
+        "skills/material-ui-styling",
+        "skills/material-ui-theming",
+        "skills/material-ui-nextjs"
+      ],
+      "source_url": "https://github.com/mui/material-ui/tree/4c499c5a4c00dcece4ae60e5d33ec810def4f2ba/skills",
+      "license": "MIT",
+      "guide_target_major": 9,
+      "adaptation": "Project wrapper; unchanged upstream AGENTS.md renamed FULL_GUIDE.md and SKILL.md renamed ENTRYPOINT_GUIDE.md to keep imported references inert.",
+      "files": [
+        {
+          "source_path": "LICENSE",
+          "local_path": ".agents/skills/ledger-material-ui/references/upstream/LICENSE",
+          "sha256": "4c57cedbef546270e5648786682f633b2e6ae62c8862a45797bcb6d0bffda98d",
+          "bytes": 1068
+        },
+        {
+          "source_path": "skills/material-ui-styling/SKILL.md",
+          "local_path": ".agents/skills/ledger-material-ui/references/upstream/material-ui-styling/ENTRYPOINT_GUIDE.md",
+          "sha256": "d7d46b3b0a33f6a125702c65261302136dd68a1ca7b12ad1b43912bc37ddc686",
+          "bytes": 1589
+        },
+        {
+          "source_path": "skills/material-ui-styling/AGENTS.md",
+          "local_path": ".agents/skills/ledger-material-ui/references/upstream/material-ui-styling/FULL_GUIDE.md",
+          "sha256": "a06c266b5f59945b083921d71c8b9591d9ad47afc9f3f828c7c9aa3e88dfc600",
+          "bytes": 8090
+        },
+        {
+          "source_path": "skills/material-ui-styling/reference.md",
+          "local_path": ".agents/skills/ledger-material-ui/references/upstream/material-ui-styling/reference.md",
+          "sha256": "4c3c621c966d2e88fe547e96ef1d32467201242f6e2db9d750ebf6c693300b1e",
+          "bytes": 1321
+        },
+        {
+          "source_path": "skills/material-ui-styling/metadata.json",
+          "local_path": ".agents/skills/ledger-material-ui/references/upstream/material-ui-styling/metadata.json",
+          "sha256": "8dee702ca6aa5f7fb6ce36c722fcd6f8ce1e5b516c3021731e867da42920747b",
+          "bytes": 572
+        },
+        {
+          "source_path": "skills/material-ui-theming/SKILL.md",
+          "local_path": ".agents/skills/ledger-material-ui/references/upstream/material-ui-theming/ENTRYPOINT_GUIDE.md",
+          "sha256": "5271fe75c064768ff35a647a498e26d0c8ede6fd0cb3e47cf885506afca61e41",
+          "bytes": 1722
+        },
+        {
+          "source_path": "skills/material-ui-theming/AGENTS.md",
+          "local_path": ".agents/skills/ledger-material-ui/references/upstream/material-ui-theming/FULL_GUIDE.md",
+          "sha256": "c2474cff305b2814ec77f7816ce422d6161b6b5d3f62be6c8caf9c2f5307109b",
+          "bytes": 11992
+        },
+        {
+          "source_path": "skills/material-ui-theming/reference.md",
+          "local_path": ".agents/skills/ledger-material-ui/references/upstream/material-ui-theming/reference.md",
+          "sha256": "e58285710877aec1946d21d5b8afcc8cbfc63c4256460cde41084ca1c4ec169e",
+          "bytes": 1154
+        },
+        {
+          "source_path": "skills/material-ui-theming/metadata.json",
+          "local_path": ".agents/skills/ledger-material-ui/references/upstream/material-ui-theming/metadata.json",
+          "sha256": "5c669c43b86880affbb3390a963a2f3120f3e01a1d7a735ec7ffb328bbd8d7ab",
+          "bytes": 626
+        },
+        {
+          "source_path": "skills/material-ui-nextjs/SKILL.md",
+          "local_path": ".agents/skills/ledger-material-ui/references/upstream/material-ui-nextjs/ENTRYPOINT_GUIDE.md",
+          "sha256": "068273d6e445d2dce65fce6b0e75840f294903a7003ac8c62305a73f4d6c011e",
+          "bytes": 2046
+        },
+        {
+          "source_path": "skills/material-ui-nextjs/AGENTS.md",
+          "local_path": ".agents/skills/ledger-material-ui/references/upstream/material-ui-nextjs/FULL_GUIDE.md",
+          "sha256": "0a69f7338aaf444e57f92f160a004b1881a2175b312779de04674652fdcb2216",
+          "bytes": 9513
+        },
+        {
+          "source_path": "skills/material-ui-nextjs/reference.md",
+          "local_path": ".agents/skills/ledger-material-ui/references/upstream/material-ui-nextjs/reference.md",
+          "sha256": "63442a7db883e13a346572a4d078ae6d95aea11f96a0984f4cdba85929488e79",
+          "bytes": 1118
+        },
+        {
+          "source_path": "skills/material-ui-nextjs/metadata.json",
+          "local_path": ".agents/skills/ledger-material-ui/references/upstream/material-ui-nextjs/metadata.json",
+          "sha256": "88a47e0574c2b839d507e8a96f0b0d651c47611f336382010e905cbf3041eb7a",
+          "bytes": 652
+        }
+      ]
     }
   ]
 }

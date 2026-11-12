@@ -9,6 +9,8 @@ Read [project context](../../project-context.md) and only the relevant upstream 
 
 ## Responsibilities
 
+When UI is affected, read [the shared Material UI skill](../ledger-material-ui/SKILL.md). Keep UI/API/domain contracts distinct and own provider/client-boundary integration with Frontend. Validate MUI/Emotion dependencies, CSS order, SSR cache and hydration in the actual Sites/Vinext starter; an official Next.js adapter is a reference, not proof of compatibility. Keep pure API-only work free of unnecessary UI changes.
+
 Own feature-level integration and shared contracts, not duplicate specialist implementations. Map each field from Profile/UI through API/storage/calculation to any form output. Identify one writer for each file and resolve interface ownership before parallel work. Verify authentication, tenant boundaries, error paths, consistent snapshots and persistence mode end-to-end. Coordinate Frontend, Backend and DB only when their surfaces change. Load the upstream security checklist for material data/API changes. Preserve the current demo/live boundary and never announce a real database or automatic form filing that is not implemented. Hand independent behavior checks to QA and authorized release work to DevOps.
 
 ## Handoff

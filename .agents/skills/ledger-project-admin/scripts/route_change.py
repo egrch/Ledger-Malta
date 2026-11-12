@@ -4,7 +4,7 @@ import argparse
 import json
 import re
 
-ORDER = ['ledger-project-admin', 'ledger-fullstack', 'ledger-infrastructure', 'ledger-db-engineer', 'ledger-ux-ui', 'ledger-backend', 'ledger-frontend', 'ledger-qa', 'ledger-devops']
+ORDER = ['ledger-project-admin', 'ledger-fullstack', 'ledger-infrastructure', 'ledger-db-engineer', 'ledger-ux-ui', 'ledger-material-ui', 'ledger-backend', 'ledger-frontend', 'ledger-code-reviewer', 'ledger-qa', 'ledger-devops']
 
 def recommend(request, kind='change', files=(), impacts=()):
     selected = {'ledger-project-admin'}
@@ -21,11 +21,12 @@ def recommend(request, kind='change', files=(), impacts=()):
         return result(selected, reasons, domains, kind)
     rules = [
         ('ui', r'\b(screen|component|react|frontend|form field|dashboard|browser|profile field)\b'),
-        ('ux', r'\b(layout|redesign|navigation|usability|accessibility|mobile layout|user flow)\b'),
+        ('ux', r'\b(layout|redesign|navigation|sidebar|usability|accessibility|mobile layout|user flow)\b'),
+        ('mui', r'\b(mui|material[ -]ui|themeprovider|cssbaseline|emotion cache|createtheme|theme tokens)\b'),
         ('api', r'\b(api|endpoint|backend|server validation|business logic|serialize)\b'),
         ('persistence', r'\b(persist|persisted|persistence|saved field|save.*field|store.*field)\b'),
         ('schema', r'\b(schema|migration|postgresql|index|indexes|foreign key|tenant isolation)\b'),
-        ('finance', r'\b(tax|ni|national insurance|rounding|ledger|balance sheet|calculation|taxable|deduction)\b'),
+        ('finance', r'\b(tax|ni|national insurance|rounding|ledger(?!\s+malta\b)|balance sheet|calculation|taxable|deduction)\b'),
         ('forms', r'\b(pdf|template|autofill|auto.fill|form population|form mapping)\b'),
         ('time', r'\b(timezone|time zone|dst|timestamp display|date.only)\b'),
         ('api', r'\b(store.*timestamp|utc timestamp|timestamptz|timestamp serialization)\b'),
@@ -33,18 +34,23 @@ def recommend(request, kind='change', files=(), impacts=()):
         ('infrastructure', r'\b(infrastructure|terraform|network|database connectivity|hosting configuration|storage binding|recovery topology)\b'),
         ('devops', r'\b(ci/cd|pipeline|build failure|github actions|release automation|rollback|observability)\b'),
         ('deployment', r'\b(deploy|deployment|publish|private release)\b'),
+        ('review', r'\b(code review|review code|pull request|pr review|code quality)\b'),
+        ('testing', r'\b(test suites?|unit test(?:s|ing)?|integration test(?:s|ing)?|regression test(?:s|ing)?|test failure|test strategy)\b'),
     ]
     for domain, pattern in rules:
         if match(pattern): domains.add(domain)
     for file in files:
         p = file.replace('\\', '/').casefold().lstrip('./')
         if p.endswith(('.tsx', '.jsx', '.css')): domains.add('ui')
+        if p.startswith(('src/theme/', 'theme/', 'src/components/', 'components/')): domains.add('ui')
+        if p.startswith(('tests/', 'evals/')): domains.add('testing')
+        if p.endswith(('.py', '.sh', '.js', '.ts')) and not p.endswith('.d.ts'): domains.add('code')
         if '/api/' in '/'+p or p.startswith(('lib/calculations/', 'lib/services/')): domains.add('api')
         if p.endswith('.sql') or p.startswith(('db/', 'migrations/')): domains.add('schema')
         if p.startswith('.github/workflows/') or p.startswith('github/workflows/'): domains.add('devops')
         if p.endswith('.tf') or p.startswith(('infra/', 'infrastructure/')) or p.endswith('openai/hosting.json'): domains.add('infrastructure')
         if p.startswith('resources/forms/') or p.endswith('forms_manifest.json'): domains.add('forms')
-    if 'ux' in domains: domains.add('ui')
+    if domains & {'ux', 'mui'}: domains.add('ui')
     if domains & {'schema', 'persistence'}:
         add('ledger-db-engineer', 'Stored shape, migration, constraints or isolation impact')
         domains.add('api')
@@ -54,6 +60,8 @@ def recommend(request, kind='change', files=(), impacts=()):
         add('ledger-frontend', 'Client behavior or browser presentation impact')
     if 'ux' in domains:
         add('ledger-ux-ui', 'Interaction, hierarchy, accessibility or layout impact')
+    if 'ledger-frontend' in selected or 'ledger-ux-ui' in selected:
+        add('ledger-material-ui', 'Required shared MUI component, theme and UI integration guidance')
     if 'ledger-frontend' in selected and 'ledger-backend' in selected:
         add('ledger-fullstack', 'Cross-layer contract and integration ownership')
     if 'infrastructure' in domains:
@@ -61,6 +69,16 @@ def recommend(request, kind='change', files=(), impacts=()):
         add('ledger-devops', 'Infrastructure rollout and operational verification')
     if domains & {'devops', 'deployment'}:
         add('ledger-devops', 'Build, CI, release or deployment impact')
+    if 'testing' in domains:
+        add('ledger-qa', 'Test-suite creation, maintenance or test behavior impact')
+    if kind == 'review' or 'review' in domains:
+        add('ledger-code-reviewer', 'Explicit code review or quality inspection')
+    code_surfaces = {'ui', 'ux', 'mui', 'api', 'persistence', 'schema', 'finance', 'forms', 'time', 'security', 'infrastructure', 'devops', 'testing', 'code'}
+    if kind == 'change' and domains & code_surfaces:
+        add('ledger-code-reviewer', 'Material source or test changes require code/test quality review')
+    implementation_roles = {'ledger-fullstack', 'ledger-infrastructure', 'ledger-db-engineer', 'ledger-backend', 'ledger-frontend', 'ledger-devops'}
+    if 'code' in domains and kind == 'change' and not selected & implementation_roles and 'testing' not in domains:
+        add('ledger-fullstack', 'Inspect the unspecified source-code surface before implementation')
     if len(selected) == 1 and kind in ('change', 'review'):
         add('ledger-fullstack', 'Inspect the unspecified change surface before implementation')
     if len(selected) > 1:
@@ -87,7 +105,7 @@ def main():
     p.add_argument('--request', required=True)
     p.add_argument('--kind', choices=['change', 'review', 'planning', 'docs', 'status'], default='change')
     p.add_argument('--file', dest='files', action='append', default=[])
-    p.add_argument('--impact', action='append', default=[], choices=['ui','ux','api','persistence','schema','finance','forms','time','security','infrastructure','devops','deployment'])
+    p.add_argument('--impact', action='append', default=[], choices=['ui','ux','mui','api','persistence','schema','finance','forms','time','security','infrastructure','devops','deployment','review','testing','code'])
     a = p.parse_args()
     print(json.dumps(recommend(a.request, a.kind, a.files, a.impact), indent=2))
 

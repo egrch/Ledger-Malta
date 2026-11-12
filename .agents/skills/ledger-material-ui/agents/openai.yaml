@@ -1,0 +1,7 @@
+interface:
+  display_name: "Material UI"
+  short_description: "Build consistent Material UI finance interfaces"
+  default_prompt: "Use $ledger-material-ui for Ledger Malta components, theming and SSR integration."
+
+policy:
+  allow_implicit_invocation: false

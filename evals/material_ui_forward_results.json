@@ -1,0 +1,54 @@
+{
+  "date_utc": "2026-11-12",
+  "agent": "admin_feature_route",
+  "mode": "read-only planning forward test",
+  "request": "Plan the Material UI implementation of the Profile form and responsive sidebar for Ledger Malta; preserve the current planning-only scope.",
+  "selected_roles": [
+    "ledger-project-admin",
+    "ledger-ux-ui",
+    "ledger-frontend",
+    "ledger-qa"
+  ],
+  "shared_capabilities": [
+    "ledger-material-ui"
+  ],
+  "material_ui_skill_actually_loaded": true,
+  "official_references_loaded": [
+    "material-ui-styling/FULL_GUIDE.md",
+    "material-ui-theming/FULL_GUIDE.md",
+    "material-ui-nextjs/FULL_GUIDE.md"
+  ],
+  "scope_preserved": true,
+  "excluded_roles": [
+    "ledger-backend",
+    "ledger-db-engineer",
+    "ledger-fullstack",
+    "ledger-infrastructure",
+    "ledger-devops"
+  ],
+  "acceptance_coverage": [
+    "shared MUI/Emotion theme/providers",
+    "Profile conditional fields and distinct identifiers",
+    "responsive Drawer/sidebar",
+    "keyboard focus and validation",
+    "date-only and browser-local instants",
+    "actual Sites/Vinext SSR/cache/hydration/build gate",
+    "free Core/Community defaults"
+  ],
+  "observed_helper_issue": "Brand name Ledger Malta was inferred as a finance impact; sidebar was not inferred as UX. Admin corrected the advisory result semantically.",
+  "parent_correction": "Exclude the product name from bare-ledger finance matching, add sidebar to UX matching, and add this exact independent regression case.",
+  "executed": [
+    "instruction/reference reads",
+    "advisory routing helper"
+  ],
+  "not_executed": [
+    "application edits",
+    "dependency installs",
+    "application build",
+    "browser UI tests",
+    "database operations",
+    "deployment",
+    "public sharing"
+  ],
+  "limitation": "Application runtime integration remains a future implementation gate; this test verifies skills/routing and planning scope only."
+}
