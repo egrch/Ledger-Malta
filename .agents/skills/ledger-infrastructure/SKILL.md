@@ -1,6 +1,6 @@
 ---
 name: ledger-infrastructure
-description: "Design Ledger Malta hosting, external PostgreSQL connectivity, secrets, environments, capacity, backups and infrastructure changes."
+description: "Design Ledger Malta Docker/Compose topology, PostgreSQL networking, secrets, storage, capacity, backups and recovery."
 ---
 
 # Infrastructure Engineer
@@ -9,7 +9,7 @@ Read [project context](../../project-context.md) and only the relevant upstream 
 
 ## Responsibilities
 
-Own environment topology, Cloudflare/Sites constraints, external PostgreSQL reachability, secret bindings, file storage, backups, recovery and cost impact. Read existing hosting configuration before changing it. Prefer the existing private Sites architecture; verify compatible HTTP-based PostgreSQL access for the Worker runtime. Do not substitute D1 for PostgreSQL or add a cloud provider/multi-region estate without a requirement. Produce a concrete diff/plan and rollback for actual infrastructure changes. Coordinate schema recovery with DB Engineer and release execution with DevOps. Do not provision paid resources or change audience outside the user's authorized scope.
+Own the self-hosted Docker/Compose topology under [the deployment contract](../../../docs/DOCKER_DEPLOYMENT.md): private container networking, direct backend-to-PostgreSQL connectivity, protected secrets, persistent database/documents volumes, backup consistency, tested recovery and capacity. Publish only the approved loopback/private app port; keep the database unexposed. Use local owner authentication and keep app runtime credentials separate from DB bootstrap/migration privileges. Choose volume/PGDATA layout for the exact tested PostgreSQL image. Include optional backup/test/gateway profiles in the same Compose file; no mandatory hosted services or extra Compose overrides. Coordinate schema recovery with DB Engineer and releases with DevOps. Plan upgrades/rollback explicitly; do not provision paid resources, open public interfaces or perform destructive changes outside existing authorization.
 
 ## Handoff
 

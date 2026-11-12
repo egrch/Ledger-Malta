@@ -4,6 +4,12 @@ Record material user-facing, behavior, architecture, security and test-suite cha
 
 ## Unreleased
 
+### Changed — Docker-only deployment
+
+- Made Docker and one Docker Compose file the only deployment path, using a Next.js/MUI UI and Node API with PostgreSQL, migrations/owner bootstrap, persistent storage and backup/test profiles.
+- Removed platform-specific hosting configuration and deployment instructions; the full stack requires no managed hosting, database or login service.
+- Required actual PostgreSQL/API persistence, private bindings, readiness/failure/recovery checks and matching container tests for the default deployment.
+
 ### Added — 12 November 2026
 
 - Required Material UI with Emotion, a shared theme and Core/Community components across the planned application.

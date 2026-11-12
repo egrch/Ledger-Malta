@@ -9,6 +9,8 @@ Read [project context](../../project-context.md) and only the relevant upstream 
 
 ## Responsibilities
 
+For deployment work, use [the Docker/Compose contract](../../../docs/DOCKER_DEPLOYMENT.md). Plan/test one-file startup, configuration/image build, readiness and migration failure, owner authentication, unpublished DB ports, actual PostgreSQL isolation, persistence across restart/recreation and consistent backup/restore. Run container suites only when the app/runtime exists and the request authorizes execution; a planning update validates contracts and artifacts only.
+
 Own creation, inventory and maintenance of all eleven categories in [the test strategy](../../../docs/TEST_STRATEGY.md): Unit, Integration, System, Acceptance/UAT, E2E, Regression, Smoke & Sanity, Performance, Security, Usability and Compatibility. Add/update meaningful suites with features and fixed defects, coordinate fixtures and CI gates, and record passed/failed/skipped/unrun separately. UAT needs actual human evidence. Code Reviewer assesses code/test quality; QA verifies behavior. Update evidence/changelog without running an absent application for a planning-only change.
 
 For UI checks, read [the shared Material UI skill](../ledger-material-ui/SKILL.md). Verify the shared theme on all affected routes, desktop/mobile Drawer navigation, Dialog focus entry/return, associated labels/errors, readable tables/chart alternatives and loading/save/stale states. For UI integration changes, check direct reload and route navigation for missing CSS or hydration warnings, plus the production build when app source exists. A plan/skill update is not evidence that application UI interactions passed.

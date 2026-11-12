@@ -274,5 +274,55 @@
       "ledger-project-admin",
       "ledger-qa"
     ]
+  },
+  {
+    "name": "compose_planning",
+    "request": "Plan Docker Compose deployment",
+    "kind": "planning",
+    "skills": [
+      "ledger-project-admin",
+      "ledger-infrastructure",
+      "ledger-qa",
+      "ledger-devops"
+    ]
+  },
+  {
+    "name": "compose_material_change",
+    "request": "Update Docker Compose startup and volumes",
+    "skills": [
+      "ledger-project-admin",
+      "ledger-infrastructure",
+      "ledger-code-reviewer",
+      "ledger-qa",
+      "ledger-devops"
+    ]
+  },
+  {
+    "name": "dockerfile_file_impact",
+    "request": "Fix the container build",
+    "files": [
+      "Dockerfile"
+    ],
+    "skills": [
+      "ledger-project-admin",
+      "ledger-code-reviewer",
+      "ledger-qa",
+      "ledger-devops"
+    ]
+  },
+  {
+    "name": "compose_file_review",
+    "request": "Review container configuration",
+    "kind": "review",
+    "files": [
+      "compose.yaml"
+    ],
+    "skills": [
+      "ledger-project-admin",
+      "ledger-infrastructure",
+      "ledger-code-reviewer",
+      "ledger-qa",
+      "ledger-devops"
+    ]
   }
 ]

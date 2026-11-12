@@ -11,7 +11,7 @@ Read [project context](../../project-context.md) and only the relevant upstream 
 
 Own runtime-compatible TypeScript services, API handlers/contracts, server validation/authorization, deterministic calculations and document generation. Use API Designer for contracts and the bundled fullstack backend reference when implementing. Keep exact money/rounding policies, prior-year NI basis, accounting/cash/tax separation, balanced atomic ledger entries and dated rule sources. Never claim a tax rule is legally validated merely because arithmetic tests pass. Resolve schema ownership from verified identity, never client input. Preserve template hashes, field provenance, missing-data states, original PDF/barcodes and stale-draft behavior. Use actual supported templates/portal fields; no invented filing APIs. Delegate migrations to DB Engineer and integrated UI/API contracts to Fullstack.
 
-Use [backend implementation patterns](references/backend-patterns.md) selectively; adapt Node/container examples to the actual Sites runtime.
+Use [backend implementation patterns](references/backend-patterns.md) selectively; follow the Next.js/Node container runtime, authenticated same-origin API and server-side PostgreSQL connection contract.
 
 ## Handoff
 

@@ -2,15 +2,15 @@
 
 Prepared: 10 November 2026  
 Deliverable: a private, usable Malta sole-trader finance prototype  
-Updated: 12 November 2026 — Material UI required; project skills, testing, Git and review workflow expanded.
-This document is a plan for a later Codex session. It includes nine Mermaid diagrams. Official PDFs and a download manifest accompany it in the project package.
+Updated: 12 November 2026 — Docker/Compose-only deployment; Material UI, SDLC testing, Git and code review required.
+This document is a plan for a later Codex session. It includes ten Mermaid diagrams. Official PDFs and a download manifest accompany it in the project package.
 
 ## 1. Brief to give Codex
 
 ```text
 Build Ledger Malta according to this plan. Start with AGENTS.md and the
 ledger-project-admin skill, which selects the specialists for each change. Implement the working prototype,
-validate its main interactions, and deploy it privately through Sites.
+validate its main interactions, and deliver a private Docker/Compose deployment.
 
 Keep this a Git project with focused commits and CHANGELOG.md. Create and
 maintain all eleven required test suites in section 12, updating affected
@@ -43,11 +43,11 @@ Use React, TypeScript and Material UI (@mui/material with Emotion) for every
 page. Use one shared theme, ThemeProvider and CssBaseline, with free
 Core/Community components by default. Follow docs/MATERIAL_UI.md and load
 ledger-material-ui automatically for UI work. Verify MUI styling/SSR in the
-actual Sites starter before relying on a Next.js adapter.
+actual Next.js/Node container runtime with matching router/cache adapters.
 
 Use a calculation engine independent of the UI and a
-repository interface that supports a browser demo adapter and a later
-PostgreSQL adapter. Design PostgreSQL with one separate schema per user.
+repository interface backed by PostgreSQL in the Compose deployment, plus
+an optional explicitly selected browser demo adapter. Design PostgreSQL with one separate schema per user.
 Deliver the schema migrations and tenant-isolation design with the prototype.
 Do not claim PostgreSQL is connected when the app uses browser storage.
 
@@ -56,18 +56,20 @@ for the selected year before implementing them. Clearly label assumptions,
 unsupported circumstances, and user overrides. Never apply another year's
 rules or a resident tax treatment silently.
 
-Use Sites' current supported starter and private deployment workflow. Keep
-the site owner-only. Do not make it public or invite others without my
-explicit approval. Return the deployed private URL, a short usage guide,
-test results, and remaining limitations. If deployment is blocked, report
-the actual blocker and do not substitute public hosting.
+Use Docker and Docker Compose as the only deployment path. Deliver one
+compose.yaml for the app/API, PostgreSQL, migration/bootstrap job and
+backup/test profiles, as specified in section 17. After one-time local
+configuration, docker compose up --build -d starts the stack. Default to
+loopback-only access and owner authentication; do not expose it publicly
+or invite others without explicit approval. Return the working local or
+private address, run/backup/restore instructions and actual test results.
 ```
 
 ## 2. Scope and delivery boundary
 
-**First release:** an owner-only prototype with fictional data, working record editing, linked calculations, a balanced ledger and balance sheet, a detailed profile, automatic form-draft population, and browser persistence. PostgreSQL-oriented domain models, migrations, and a repository contract are part of this release; a live PostgreSQL connection is a separate, explicit integration milestone.
+**First release:** an owner-only Docker/Compose prototype with fictional data, working record editing, linked calculations, a balanced ledger and balance sheet, Profile, automatically populated form drafts and actual PostgreSQL persistence. The single Compose file includes the app/API, database, migration/owner-bootstrap job and backup/test profiles. Server-verified identity and tested user-to-schema isolation are required for this database-backed mode.
 
-**Later live-data milestone:** add server-verified identity, an authenticated API, an external PostgreSQL connection, and tested user-to-schema isolation. Enable this mode only when its connection and identity configuration are available. Browser storage is a demo implementation, not evidence that multi-user isolation has been delivered.
+**Optional browser demo:** retain a clearly selected demo adapter for isolated fictional scenarios if useful. It is not the default Compose persistence mode, does not prove server/database isolation and must never be an automatic fallback after database failure. Production tax-rule validation and further hardening remain later work.
 
 Form preparation, including conditional VAT drafts, is now in scope. Automatic government submission/payment, a payroll calculation engine, bank integrations, email delivery, receipt OCR and invoice PDF generation remain later extensions. Employer and specialist forms must be identified when applicable, with preparation support stated explicitly.
 
@@ -115,7 +117,7 @@ A foreign national can be a Malta tax resident: nationality, residence country, 
 
 ## 3. Application architecture
 
-Use the current Sites-supported React/TypeScript starter, normally Vinext, with Material UI (`@mui/material`) and Emotion. Keep components, application services, calculations, rule data, and persistence adapters separate. Use the existing repository's test tools where possible.
+Use Next.js with React/TypeScript, Material UI (`@mui/material`) and Emotion on a production Node.js runtime inside Docker. The app image serves the UI and authenticated same-origin API; PostgreSQL runs in the same Compose project. Keep components, application services, calculations, rule data, and persistence adapters separate. Use the existing repository's test tools where possible.
 
 ### Required Material UI foundation
 
@@ -123,7 +125,7 @@ Use one shared typed `createTheme`, root `ThemeProvider` and `CssBaseline`. Cent
 
 As verified on 12 November 2026, [MUI lists v9 as its stable supported major](https://mui.com/material-ui/getting-started/support/). Recheck support/peer dependencies when the later build starts, choose a compatible supported stable release and lock resolved versions. Core/Community packages are MIT; [Pro/Premium components require commercial licensing](https://mui.com/x/introduction/licensing/). Default to free components. Do not introduce paid packages/templates or another component library without applicable user authorization.
 
-Validate MUI/Emotion SSR cache, streaming/style order and hydration in the actual Sites/Vinext starter before building all pages. The official Next.js integration guide provides patterns; a versioned adapter import does not prove compatibility with Vinext. Test direct reload, client navigation and production build. Keep browser timezone/date-only behavior correct and do not suppress general hydration defects. Record any real runtime blocker rather than silently changing the chosen architecture. This plan update adds no application dependencies or implemented UI.
+Validate MUI/Emotion SSR cache, streaming/style order and hydration in the actual Next.js/Node container before building all pages. Match the official router/cache adapter to the installed Next.js/MUI versions. Test direct reload, client navigation and production build. Keep browser timezone/date-only behavior correct and do not suppress general hydration defects. Record any real runtime blocker rather than silently changing the chosen architecture. This plan update adds no application dependencies or implemented UI.
 
 ### Diagram 1 — prototype and live-data architecture
 
@@ -133,13 +135,13 @@ flowchart TB
     APP --> CALC["Pure calculation engine"]
     RULES["Versioned Malta rules"] --> CALC
     APP --> REPO["Finance repository interface"]
-    REPO --> DEMO["Browser demo adapter"]
-    REPO -. "Live-data milestone" .-> API["Authenticated Sites API"]
+    REPO -. "Explicit demo mode" .-> DEMO["Browser demo adapter"]
+    REPO --> API["Authenticated Node API"]
     API --> RESOLVE["User-to-schema resolver"]
-    RESOLVE --> PG["External PostgreSQL"]
+    RESOLVE --> PG["PostgreSQL container"]
 ```
 
-Solid links show the first release. The dotted link introduces the later live-data path. Both adapters must return the same domain types, so replacing demo storage does not require rewriting forms or tax calculations.
+Solid links show the default database-backed Docker release. The dotted link is the optional explicitly selected browser demo mode. Both adapters return the same domain types; UI components must not implement database or tax logic.
 
 | Layer | Responsibility |
 | --- | --- |
@@ -149,11 +151,11 @@ Solid links show the first release. The dotted link introduces the later live-da
 | Rule repository | Effective-year tax bands, NI parameters, sources, eligibility notes, review status |
 | Finance repository | Profile, business records, year settings, ledger entries/accounts, form drafts and saved snapshots |
 | Form registry / mapper | Official templates, applicability rules, field definitions, transformations, rounding, source provenance and output validation |
-| Adapters | Browser demo persistence initially; authenticated PostgreSQL persistence later |
+| Adapters | Authenticated PostgreSQL persistence by default in Compose; explicitly selected browser demo adapter only |
 
 Persist demo data under a versioned workspace key. Validate stored data when loading, handle unavailable storage without losing the current session, and show whether saving succeeded. A confirmed reset restores fictional records only. Keep scenario changes separate from saved records.
 
-For the live adapter, follow Sites' current external database guidance. The Worker environment needs a supported HTTP-based PostgreSQL driver or database API. Do not assume a conventional TCP connection or treat a different database as PostgreSQL.
+Use a server-side PostgreSQL driver over the private Compose network, resolving `db` as the service hostname. Keep SQL credentials and schema resolution on the Node backend. Do not replace PostgreSQL with another database or make managed database/hosting/login services mandatory. Follow `docs/DOCKER_DEPLOYMENT.md`.
 
 ## 4. PostgreSQL data design
 
@@ -267,7 +269,7 @@ Deliver separate control-schema and user-schema migrations, a provisioning routi
 ```mermaid
 sequenceDiagram
     participant B as Browser
-    participant A as Sites API
+    participant A as Node API
     participant R as User registry
     participant P as PostgreSQL
     B->>A: Request with verified session
@@ -559,17 +561,17 @@ Store each rule's ID, version, effective year, source URL, checked date, review 
 
 | Step | Work package | Completion evidence |
 | --- | --- | --- |
-| 1 | Inspect repo and Sites workflow; confirm domain, profile/time contract and official sources; validate MUI/Emotion/theme/SSR integration | Scope/private access preserved; compatible locked UI dependencies, direct reload/navigation and production build verified |
+| 1 | Inspect repo and Docker/Compose contract; confirm domain, profile/time and official sources; validate MUI/Emotion/Next.js/Node integration | Scope/private access preserved; compatible locked UI dependencies, direct reload/navigation and production build verified |
 | 2 | Implement calculations, posting rules and fixtures | Independent numerical and balancing tests pass |
-| 3 | Implement repositories, schema upgrades, seed/reset and all eight routes using shared MUI components/theme | Edits survive reload; navigation, responsive UI and failure states work |
+| 3 | Implement authenticated API/PostgreSQL repositories, schema upgrades, owner bootstrap, seed/reset and all eight MUI routes | Edits survive reload/recreation; isolation, navigation and failure states work |
 | 4 | Build Balance Sheet, linked accounting P&L and tax-basis bridge | Ledger balances and report drill-downs reconcile |
 | 5 | Integrate downloaded templates/manifest, field mappings and automatic filling | Populated PDFs/drafts preview and export; missing/stale data handled |
 | 6 | Add scenarios, filters, Profile validation, UTC/browser display and exports | Basis, dates and source values stay consistent |
-| 7 | Deliver PostgreSQL migrations, isolation and adapter contract | Connection status is honest; migration artifacts reviewed |
+| 7 | Deliver one Compose file, production Dockerfile, migration/readiness gates, persistent volumes and backup/restore tooling | Actual PostgreSQL mode and private interfaces verified; restore evidence recorded |
 | 8 | Complete required suites, Code Reviewer review and human UAT evidence; run applicable release checks | All eleven categories accounted for; findings resolved; passed/failed/skipped/unrun and actual acceptance reported |
-| 9 | Build and deploy owner-only through Sites | Successful private URL and confirmed audience |
+| 9 | Build and run the private Docker/Compose stack | One startup command after setup; working local/private address and owner authentication verified |
 
-If PostgreSQL/identity configuration is supplied, implement the live adapter after step 7 and test database isolation before enabling it. Otherwise finish the usable demo and document that connection milestone.
+The default Compose acceptance path requires actual PostgreSQL and server identity. Missing configuration is an explicit blocker; do not mark the stack complete using browser storage. This current package remains a plan for a later build.
 
 ## 12. Test plan
 
@@ -652,8 +654,8 @@ Cash-planning profit remains €38,000; the €6,000 unpaid earned revenue expla
 | Navigation and layout | Every requested route; back/forward navigation; desktop and mobile; keyboard dialogs, focus, labels and readable chart alternatives |
 | Material UI integration | Shared theme/providers on all eight routes; MUI Drawer/Dialog focus and validation; readable responsive tables; direct reload/navigation retains CSS without general hydration warnings; optional color-scheme initialization; compatible locked dependencies and production build |
 | Export | CSV records and JSON calculation snapshot match on-screen totals, year, rule versions and scenario status; spreadsheet formula-like text is escaped |
-| Live backend, when enabled | User A cannot list/read/edit/delete/export user B's data; forged owner/schema input rejected; pooled requests do not leak schema state; failed transaction rolls back |
-| Hosting | Successful production build; confirmed owner-only Sites deployment; unauthorized visit denied where testable; no secrets in browser assets |
+| Default Compose backend | User A cannot list/read/edit/delete/export user B's data; forged owner/schema input rejected; pooled requests do not leak schema state; failed transaction rolls back |
+| Docker deployment | Successful image/build/config validation; one-file clean startup; loopback/private interface and owner login; DB/migration/app readiness; persistence/recreation and backup restore; no secrets in images/browser assets |
 
 Run browser interaction tests when the environment supports them. Otherwise report the unverified UI flows explicitly. Do not describe database isolation as tested when only the browser adapter was exercised.
 
@@ -666,16 +668,16 @@ Run browser interaction tests when the environment supports them. Otherwise repo
 - UTC and browser-timezone behavior follows the time contract and passes boundary tests.
 - Tax, NI and P&L remain distinct; prior-year NI input is independent of the current income year.
 - The app exposes sources, rule versions, assumptions and unsupported circumstances beside the relevant results.
-- The PostgreSQL schema-per-user design, migrations and repository contract are included with clear connection status.
+- The Compose stack uses actual PostgreSQL with separate user schemas, an authenticated API, migrations and tested isolation; optional demo mode is labeled.
 - The main interactions and numerical fixture pass, with a concise record of any checks that could not run.
 - All eleven test categories are created/maintained, applicable gates pass, real UAT evidence is recorded and blocking Code Reviewer findings are resolved.
 - The source is a Git repository with focused history, a maintained `CHANGELOG.md` and reproducible handoff instructions.
 - The deployment is private and owner-only. Never change the audience merely to make deployment succeed.
-- Handover includes the private URL, source location, run/build/test instructions, demo-storage limits, export instructions, and the remaining rule-validation items.
+- Handover includes the working local/private address, source, one-file Docker/Compose commands, setup/upgrade/backup/restore steps, actual test evidence and remaining rule-validation items.
 
 Suggested repository deliverables: application source; versioned rule data; calculation/posting/form tests; interaction tests; migrations and provisioning instructions; official templates and `forms_manifest.json`; per-form mappings; `README.md`; `docs/architecture.md`; `docs/assumptions.md`; and a short validation report.
 
-The application must describe itself as a planning prototype until its legal assumptions, live persistence, and authorization have been validated. A working private demo is the first milestone; an accountant-reviewed, production tax service is a later milestone.
+The application must describe itself as a planning prototype until its legal assumptions, persistence and authorization have been validated. A working private Docker prototype with fictional records is the first milestone; an accountant-reviewed production tax service is later work.
 
 
 ## 14. Project skills and automatic coordination
@@ -761,4 +763,41 @@ flowchart TB
     MAINTAIN --> REQUIRE
 ```
 
-For material changes, the change brief identifies the current stage, selected roles, affected suites and exit criteria. A small fix can use a short scoped cycle; a planning-only request stays within its authorized scope. Human UAT, qualified Malta tax-rule validation and deployment/public-access authorization are distinct evidence; no workflow or skill can invent them. The demo and later live-PostgreSQL milestones must each state which configuration has been validated.
+For material changes, the change brief identifies the current stage, selected roles, affected suites and exit criteria. A small fix can use a short scoped cycle; a planning-only request stays within its authorized scope. Human UAT, qualified Malta tax-rule validation and deployment/public-access authorization are distinct evidence; no workflow or skill can invent them. The default PostgreSQL Compose mode and any optional browser demo must each state which configuration was validated.
+
+## 17. Docker and one Compose file
+
+Docker and Docker Compose are the only deployment path. Deliver one root `compose.yaml` for the complete stack. After documented one-time local configuration and owner/secret setup, the normal startup command is:
+
+```bash
+docker compose up --build -d
+```
+
+Use Next.js/React/TypeScript and Material UI with a production Node.js runtime. Serve the UI and authenticated API from one app image; connect to PostgreSQL over the private Compose network. The expected local address is `http://localhost:3000`, bound to loopback by default. No managed hosting, database or third-party login account is required. The detailed implementation and acceptance contract is `docs/DOCKER_DEPLOYMENT.md`.
+
+| Service / resource | Required behavior |
+| --- | --- |
+| `app` | Production MUI UI, Node API, tax/NI/ledger/report services and PDF drafts; non-root runtime, readiness checks, owner authentication |
+| `db` | Actual PostgreSQL storage with separate user schemas; private network only, no host DB port |
+| `migrate` | One-shot migrations and idempotent initial owner/role/schema setup; wait for healthy DB and block app startup on failure |
+| Persistent volumes | Database records and mutable uploaded/draft files survive restart, recreation and ordinary down/up; original form assets remain immutable |
+| Backup/test profiles | Defined in the same file; protected consistent backups and tested recovery; isolated fictional-data test environments |
+| Configuration | Protected local secrets, placeholder templates, stable session secrets and a documented initial setup; UTC services/database, browser-local timestamp presentation |
+
+### Diagram 10 — private container stack and startup gate
+
+```mermaid
+flowchart TB
+    BROWSER["Local or private browser"] --> APP["app: Material UI and Node API"]
+    MIGRATE["migrate: schemas and owner"] --> DB["db: PostgreSQL"]
+    MIGRATE -. "Success gates startup" .-> APP
+    APP --> DB
+    DB --> PGDATA["Persistent database volume"]
+    APP --> DOCS["Persistent document volume"]
+```
+
+Use DB healthchecks with `service_healthy` and app dependency on successful migration via `service_completed_successfully`. Implement runtime retry/reconnection as well. Keep privileged migration credentials separate from the least-privilege app login. Never ship default credentials, expose secrets in images/logs or silently switch to browser storage on failure. Ordinary shutdown must retain volumes; destructive reset is an explicit separate action.
+
+Deliver a multi-stage Dockerfile, `.dockerignore`, configuration templates, local setup/owner-bootstrap steps, migration commands, healthchecks, backup/restore and upgrade/rollback instructions. Match PostgreSQL volume paths to the tested image version; pin compatible supported dependencies/images. A remote private deployment may use a tunnel/VPN or an optional private HTTPS gateway profile in this same file. Public exposure still requires explicit approval.
+
+Deployment acceptance must prove one-file clean build/startup after setup; all eight routes and PDF drafts using actual PostgreSQL; owner authentication and user isolation; migration/DB failure handling; persistent records/files through recreation; backup restoration; approved private interfaces; and applicable UI/SDLC test gates. These are future implementation requirements: this planning update does not build images, start containers or claim an app deployment.

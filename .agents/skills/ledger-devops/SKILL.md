@@ -1,6 +1,6 @@
 ---
 name: ledger-devops
-description: "Handle Ledger Malta CI/CD, build failures, release automation, private Sites deployment, rollback and observability."
+description: "Handle Ledger Malta Docker/Compose, CI/CD, build failures, private container releases, rollback and observability."
 ---
 
 # DevOps Engineer
@@ -9,7 +9,7 @@ Read [project context](../../project-context.md) and only the relevant upstream 
 
 ## Responsibilities
 
-Own build/test/release configuration, reproducible artifacts, rollback and operational evidence. Preserve owner-only Sites access and the selected runtime. Use the project's current Sites workflow when available. Do not introduce Docker, Kubernetes, GitOps, a staging estate or paid services merely because an upstream example uses them. Use the actual secret facility; never commit or print secrets. Respect existing authorization for private deployment; do not add another generic approval gate. Public access, destructive changes and spending still require authorization. Report build, publication and smoke checks separately; never call a queued deployment successful. Ask Infrastructure only when runtime/network/storage changes are needed.
+Own the Docker/Compose-only build/test/release configuration under [the deployment contract](../../../docs/DOCKER_DEPLOYMENT.md). Deliver one root `compose.yaml` for the Next.js/Node app/API, PostgreSQL, migration/owner-bootstrap job and backup/test profiles. Use multi-stage production builds with required build dependencies, immutable runtime assets, non-root app execution, pinned compatible images, health/readiness gates and persistent volumes. Supply one-time local configuration and a single normal startup command. Keep secrets out of Git, images, logs and browser assets. Preserve loopback/private access and actual owner authentication; no managed service is required to run the app. Coordinate networks/storage/recovery with Infrastructure and DB. Do not add Kubernetes, an external platform or paid services from a generic example. Respect authorized private deployment without another generic gate; public access, destructive changes and spending still require applicable authorization. Report actual config/build/startup/smoke/restore results separately; a plan update does not execute containers.
 
 ## Handoff
 

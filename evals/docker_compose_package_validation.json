@@ -1,0 +1,74 @@
+{
+  "checked_at_utc": "2026-11-12T14:14:37.095618Z",
+  "scope": "Docker/Compose-only requirements and planning package",
+  "skill_folders": 11,
+  "skill_validation": [
+    {
+      "skill": "ledger-backend",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-code-reviewer",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-db-engineer",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-devops",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-frontend",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-fullstack",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-infrastructure",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-material-ui",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-project-admin",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-qa",
+      "passed": true,
+      "message": "Skill is valid!"
+    },
+    {
+      "skill": "ledger-ux-ui",
+      "passed": true,
+      "message": "Skill is valid!"
+    }
+  ],
+  "routing_cases": 28,
+  "routing_passed": 28,
+  "imported_source_hash_records_verified": 94,
+  "official_pdf_hashes_verified": 11,
+  "project_owned_links_checked": 39,
+  "mermaid_diagrams": 10,
+  "numbered_plan_sections": 17,
+  "old_hosting_configuration_removed": true,
+  "deployment": "Docker and Docker Compose only",
+  "container_or_app_tests_executed": false,
+  "application_deployed": false,
+  "diff_whitespace": "passed"
+}

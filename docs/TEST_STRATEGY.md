@@ -16,7 +16,7 @@ Use `docs/SDLC.md` and plan section 16 to organize this work by Planning, Requir
 | Performance Testing | Large fictional record sets, filters/report calculation, ledger queries, PDF generation, API latency/concurrency and UI responsiveness | `tests/performance/`; reproducible workload/data size, runtime, budgets, baseline and results. Agree measurable budgets before claiming a pass; test an isolated permitted environment |
 | Security Testing | Threat model, authentication/authorization, cross-user list/read/edit/delete/export, schema injection/leakage, SQL parameters, XSS/CSRF as applicable, malicious imports/exports, secrets/PII, dependency and configuration checks | `tests/security/`; automated negative tests plus risk-based review. Live isolation requires real identity/DB evidence; test fixtures and logs must not expose real identifiers |
 | Usability Testing | Realistic task completion, clear cash/accounting/tax distinctions, Profile/residency questions, assumption/error text, form review, keyboard/screen-reader use and focus behavior | `tests/usability/`; task scripts, observed problems, severity and fixes; MUI components still need app-level accessibility review |
-| Compatibility Testing | Current supported Chrome/Firefox/Safari and mobile layouts; browser locale/timezone/DST, date-only round-trips, zoom, PDF rendering and target runtime/driver behavior | `tests/compatibility/`; explicit browser/OS/device/runtime/version matrix and results, including actual Sites/Vinext MUI/Emotion SSR/hydration/build checks |
+| Compatibility Testing | Current supported Chrome/Firefox/Safari and mobile layouts; browser locale/timezone/DST, date-only round-trips, zoom, PDF rendering and target runtime/driver behavior | `tests/compatibility/`; explicit browser/OS/device/runtime/version matrix and results, including actual Next.js/Node Docker MUI/Emotion SSR/hydration/build checks |
 
 ## Create, update and run policy
 
@@ -31,3 +31,7 @@ Keep CI jobs separated into fast per-change gates and appropriate broader/manual
 ## Evidence and completion
 
 Maintain a suite inventory with owners, commands, environments, fixtures, last result and known gaps. Record passed/failed/skipped/unrun separately and keep reports/artifacts reproducible. Do not mark live-DB isolation, a supported browser or form population passed from an unrelated demo test. Test changes belong in the same review as their feature/fix, and material behavior/test changes need a `CHANGELOG.md` entry.
+
+## Container deployment gates
+
+Create Docker/Compose integration and system checks for one-file startup, health/migration/owner gates, real PostgreSQL persistence, unpublished database ports, private app access, volume durability, missing-secret/migration/DB failures and consistent DB/document restore. Run E2E and applicable performance/security/compatibility checks against built images. Use isolated fictional-data Compose projects and volumes. The deployment contract is `docs/DOCKER_DEPLOYMENT.md`; browser storage cannot satisfy these gates.

@@ -20,7 +20,7 @@ Updated 12 November 2026. These are ten repository-local role skills plus a shar
 
 `skills_sources.lock.json` records exact revisions, source paths and SHA-256 hashes. Original upstream `SKILL.md` files are unchanged but renamed `references/upstream/GUIDE.md` so they are not discovered as duplicate active skills. Project wrappers adapt the generic guidance to the chosen runtime, financial domain, privacy and authorization constraints. Backend also includes the upstream Fullstack Guardian backend patterns. Upstream QA material mentions obra/superpowers; its MIT license is included under `third_party_licenses/`.
 
-For the official MUI sources, upstream `AGENTS.md` is retained as `FULL_GUIDE.md` and `SKILL.md` as `ENTRYPOINT_GUIDE.md`; the wrapper indexes the renamed paths. They remain reference material instead of becoming nested project instructions. Material UI is required for application UI, with free Core/Community components by default. See `docs/MATERIAL_UI.md` for component mapping, official support/installation links, licensing and actual Sites/Vinext integration checks. Imported guides target v9; recheck APIs when choosing another major.
+For the official MUI sources, upstream `AGENTS.md` is retained as `FULL_GUIDE.md` and `SKILL.md` as `ENTRYPOINT_GUIDE.md`; the wrapper indexes the renamed paths. They remain reference material instead of becoming nested project instructions. Material UI is required for application UI, with free Core/Community components by default. See `docs/MATERIAL_UI.md` for component mapping, official support/installation links, licensing and actual Next.js/Node container integration checks. Imported guides target v9; recheck APIs when choosing another major.
 
 ## Automatic entry point
 
@@ -54,8 +54,8 @@ A proportional QA pass can be manual for a copy-only change. Material calculatio
 ## Checks included
 
 - Eleven skill folders are covered by metadata/name validation.
-- Twenty-four independent routing scenarios cover automatic MUI selection, UI planning scope and unaffected API/DB/finance routes; run `PYTHONDONTWRITEBYTECODE=1 python3 evals/run_project_admin_routes.py`. Results are in `evals/project_admin_routes_results.json`.
-- Two earlier fresh-agent, plan-only scenarios exercised Admin's workflow before the MUI update; a further read-only scenario checks current MUI planning and role selection. See the `evals/` results and `docs/PACKAGE_VALIDATION.md` for actual outcomes.
+- Twenty-eight independent routing scenarios cover automatic MUI selection, UI planning scope and unaffected API/DB/finance routes; run `PYTHONDONTWRITEBYTECODE=1 python3 evals/run_project_admin_routes.py`. Results are in `evals/project_admin_routes_results.json`.
+- Earlier planning-only workflow/review evidence remains in Git history. Current Docker/Compose contract and routing evidence is recorded in `evals/` and `docs/PACKAGE_VALIDATION.md`.
 - An independent Code Reviewer pass found no blocking defect; its minor role-count finding was corrected. Its NI-rounding forward scenario selected Backend, Code Reviewer and QA without MUI.
 - Imported reference hashes and all eleven existing PDF hashes match their recorded values.
 - No application, production database, form filing or deployment was executed as part of adding these skills.
@@ -66,3 +66,7 @@ A proportional QA pass can be manual for a copy-only change. Material calculatio
 - [Project instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 
 Use existing repository instructions when merging this package: integrate the Admin entry point instead of overwriting unrelated rules. Additional nested instructions can refine a role's work. Recheck current host capabilities before claiming parallel-agent execution.
+
+## Deployment contract
+
+Docker and Docker Compose are the only deployment path. Admin routes Compose/topology work to DevOps and Infrastructure, with DB/Backend/Fullstack for actual persistence/auth/runtime impact, Reviewer for material source changes and QA for relevant evidence. Follow `docs/DOCKER_DEPLOYMENT.md`; the default stack uses actual PostgreSQL and local owner authentication.

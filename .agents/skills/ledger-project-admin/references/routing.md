@@ -17,6 +17,7 @@ Select Code Reviewer for material code/test/schema/security/build/infrastructure
 | Feature crossing UI and API/data | Fullstack coordinates Frontend + Backend + QA | DB, UX/UI, Infrastructure or DevOps only when affected |
 | CI/build/release/observability | DevOps + proportionate QA | Infrastructure for runtime/hosting/secret binding changes |
 | Hosting, database connectivity, storage or recovery topology | Infrastructure + DevOps + QA | DB for migration/recovery; Backend for driver/runtime changes |
+| Dockerfile or Compose startup/build/topology | DevOps + QA; Infrastructure for Compose services/networks/volumes | Code Reviewer for material source changes; DB/Backend/Fullstack when persistence/auth/runtime contracts change |
 | Tax-rule/eligibility change | Backend + QA; verify current official sources | DB for persisted rule format; Frontend/UX for eligibility UI; qualified validation if legal treatment is unresolved |
 | Copy-only or planning-only work | Project Admin; consult relevant role only if useful | No implicit app build, migration, release or heavy test suite |
 

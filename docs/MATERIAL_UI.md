@@ -27,9 +27,9 @@ Create one typed theme with `createTheme`, root `ThemeProvider` and `CssBaseline
 
 Use `sx` for local styles, `styled()` for repeated wrappers and theme `components` for global defaults. Override documented stable slots/state classes narrowly. Keep calculations in shared domain services. Date adapters must round-trip date-only values without UTC conversion; timestamp instants display in the browser timezone under the existing time contract.
 
-## Sites/Vinext integration gate
+## Next.js/Node Docker integration gate
 
-Keep the chosen Sites starter. Consult [SSR guidance](https://mui.com/material-ui/guides/server-rendering/) and [Next.js integration](https://mui.com/material-ui/integrations/nextjs/) for Emotion cache, streaming and provider patterns, but verify them in the actual Vinext/router environment. A versioned `@mui/material-nextjs` import is not automatically compatible because route APIs look similar. Scope caches correctly for SSR requests and check CSS collection/order, client boundaries and hydration. The integration spike must include direct reload, client navigation and a production build. Record a real blocker if the starter cannot support the approach; do not silently replatform or publish publicly.
+Use the required Next.js/Node production runtime in Docker. Consult [SSR guidance](https://mui.com/material-ui/guides/server-rendering/) and [Next.js integration](https://mui.com/material-ui/integrations/nextjs/) for Emotion cache, streaming and provider patterns, but verify them in the actual built app/router environment. Match `@mui/material-nextjs` imports to the installed supported Next.js/MUI major versions. Scope caches correctly for SSR requests and check CSS collection/order, client boundaries and hydration. The integration spike must include direct reload, client navigation and a production build. Record a real blocker if the starter cannot support the approach; do not silently replatform or publish publicly.
 
 ## Admin routing and acceptance
 

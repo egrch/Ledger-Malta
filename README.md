@@ -2,7 +2,9 @@
 
 This is the implementation handoff and official-form asset package for the planned private Malta sole-trader app. It is not a deployed application.
 
-Start with `Ledger_Malta_Codex_Plan.md`. It contains nine Mermaid diagrams, balance sheet/ledger requirements, detailed Profile fields, UTC/browser display, tax/NI assumptions, form applicability/population, Material UI requirements, test suites and SDLC stages.
+Deployment is **Docker and Docker Compose only**. The later build must deliver one `compose.yaml` for the Next.js/Material UI app and Node API, PostgreSQL, migrations/owner bootstrap and backup/test profiles. After one-time local configuration, `docker compose up --build -d` starts the full stack at a loopback/private address. See `docs/DOCKER_DEPLOYMENT.md`. This plan does not yet include a runnable app, Dockerfile or Compose stack.
+
+Start with `Ledger_Malta_Codex_Plan.md`. It contains ten Mermaid diagrams, balance sheet/ledger requirements, detailed Profile fields, UTC/browser display, tax/NI assumptions, form applicability/population, Material UI requirements, test suites and SDLC stages.
 
 ## Included
 
@@ -29,7 +31,7 @@ Run financial calculations and timestamp processing in UTC. Format timestamp ins
 
 The project includes `AGENTS.md`, ten role skills and the shared `ledger-material-ui` capability under `.agents/skills/` (eleven folders). Open this folder in Codex and describe the change you want; Project Admin selects the relevant roles and automatically loads MUI guidance for UI work. See `docs/SKILLS.md` for sources, license/revision details, routing and the sequential fallback when subagents are unavailable. Preserve these files when merging the handoff into an existing repository.
 
-Material UI (`@mui/material` with Emotion) is required for the later application UI, with one shared theme and free Core/Community components by default. `docs/MATERIAL_UI.md` maps components to all eight routes and defines styling, accessibility and Sites/Vinext runtime checks. This package update does not build or deploy the application.
+Material UI (`@mui/material` with Emotion) is required for the later application UI, with one shared theme and free Core/Community components by default. `docs/MATERIAL_UI.md` maps components to all eight routes and defines styling, accessibility and Next.js/Node container runtime checks. This package update does not build or deploy the application.
 
 ## Tests, reviews and Git
 

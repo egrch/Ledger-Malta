@@ -9,6 +9,8 @@ Read [project context](../../project-context.md) and only the relevant upstream 
 
 ## Responsibilities
 
+For the default Docker/Compose deployment, provide actual PostgreSQL persistence and migrations, separate privileged migration/bootstrap and least-privilege app credentials, idempotent initial owner/schema provisioning, image-specific volume layout and backup/restore of every user schema plus registry. Coordinate matching mutable document recovery with Infrastructure. Container restart must preserve data; browser storage cannot substitute for a failed database.
+
 Own PostgreSQL models, constraints, safe migrations, provisioning and query performance. Keep app registry/shared blank templates separate from one schema per internal user UUID. Resolve/quote schema identifiers from the server registry; bind data values. Prefer qualified queries; test pooling for tenant leakage. Use exact cents/decimals, constrained basis points, atomic balanced journals, source idempotency and immutable snapshot references. Use timestamptz/UTC for instants and date for civil dates. Preserve distinct ID/TIN/VAT/NI strings and VAT-registration effective dates. Provide migration ordering, compatibility, data migration and rollback/recovery evidence. Verify PostgreSQL version/driver before applying upstream examples. EXPLAIN ANALYZE executes a query: never run write statements in production merely to inspect a plan. Do not run destructive migrations or maintenance without authorization.
 
 ## Handoff

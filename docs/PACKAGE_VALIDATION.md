@@ -1,13 +1,13 @@
-# Package validation — 12 November 2026
+# Package validation — Docker/Compose-only plan
 
 - Eleven project skill folders pass metadata/name validation: ten roles plus shared Material UI. Checked project-owned Markdown links resolve.
-- All 24 independent routing cases pass, including MUI selection, planning-only scope, Code Reviewer selection and test-suite changes. Pure API/DB/finance routes do not select MUI unless UI changes.
-- Two earlier planning-only Admin scenarios are retained as historical evidence. A further read-only MUI/Profile/sidebar scenario loaded the shared capability and preserved scope; its helper over-selection led to the product-name/sidebar regression case and correction.
-- An independent Code Reviewer pass found no blocking source/tooling defect. Its minor role-count wording finding was corrected. A new NI-rounding routing scenario selected Admin, Backend, Code Reviewer and QA, omitting MUI. Review scope and limits are in `evals/code_review_results.json`.
-- All 94 recorded source/license hash checks and all eleven official PDF hashes match. No downloaded reference scripts were executed; originals remain unchanged reference assets.
-- The plan has sixteen numbered sections and nine Mermaid diagrams; code fences are balanced. The eleven requested test categories are mapped across seven SDLC stages with ownership and maintenance requirements.
-- `bash -n scripts/restore-git.sh` passes. Execution in a disposable two-commit Git fixture restored history, preserved working-file bytes and produced a clean status. A second invocation correctly refused an existing repository. The full-source history bundle is verified during final packaging.
-- Git whitespace checks pass. Source changes are committed/synchronized privately; `CHANGELOG.md` records material updates. Source persistence does not deploy the application.
-- Current access remains owner-only and no application deployment exists. No application, live database, actual form population, human UAT, browser UI test or tax submission was performed. MUI/Emotion/Sites compatibility and application test suites remain future implementation work.
+- All 28 routing cases pass, including Dockerfile/Compose changes, planning scope, MUI selection and Code Reviewer selection.
+- An independent read-only review found no blocking Docker architecture, privacy, migration or recovery defects. Its two minor findings were corrected: obsolete runtime-ignore entry removed; DB bootstrap/migration/app secret separation clarified.
+- Fresh planning and material-change scenarios selected the relevant DevOps/Infrastructure/QA roles, with Reviewer/DB/Backend for material migration/readiness work. See `evals/docker_compose_review_results.json` for actual scope and limits.
+- All 94 recorded imported source/license hash checks and all eleven official PDF hashes match. Original guides/licenses and form assets remain unchanged.
+- The plan has seventeen numbered sections and ten Mermaid diagrams; code fences are balanced. All eleven requested test categories remain mapped across the seven SDLC stages.
+- Platform-specific hosting configuration and obsolete project instructions are removed. Current deployment contracts require Docker and one Compose file only, a Next.js/MUI/Node app/API, actual PostgreSQL, migration/owner gates, durable volumes and backup/test profiles.
+- Git whitespace checks pass. The history handoff uses the existing restore script, previously executed against a disposable two-commit fixture; the current full-source bundle is verified during packaging and restores the current commit with a clean working tree.
+- This is a planning/assets/skills package. No Dockerfile, runnable Compose stack or application exists yet. No images were built, containers started, app/browser/live-DB tests run, human UAT recorded, forms populated or app deployed as part of this update.
 
-Detailed metadata/check evidence is in `evals/material_ui_package_validation.json`, routing results in `evals/project_admin_routes_results.json`, and the testing/lifecycle contracts in `docs/TEST_STRATEGY.md` and `docs/SDLC.md`.
+Current metadata/hash/count evidence is in `evals/docker_compose_package_validation.json`; advisory routing results are in `evals/project_admin_routes_results.json`. Earlier workflow/review results are historical evidence, not proof of the future container stack.

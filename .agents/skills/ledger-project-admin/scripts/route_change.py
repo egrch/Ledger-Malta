@@ -32,7 +32,8 @@ def recommend(request, kind='change', files=(), impacts=()):
         ('api', r'\b(store.*timestamp|utc timestamp|timestamptz|timestamp serialization)\b'),
         ('security', r'\b(authorization|authentication|tenant isolation|access control|data leak)\b'),
         ('infrastructure', r'\b(infrastructure|terraform|network|database connectivity|hosting configuration|storage binding|recovery topology)\b'),
-        ('devops', r'\b(ci/cd|pipeline|build failure|github actions|release automation|rollback|observability)\b'),
+        ('devops', r'\b(ci/cd|pipeline|build failure|github actions|release automation|rollback|observability|docker|dockerfile)\b'),
+        ('infrastructure', r'\bdocker(?:\s+|[-/])compose\b|\bcompose\.ya?ml\b|\bcontainer (?:network|topology|volumes)\b'),
         ('deployment', r'\b(deploy|deployment|publish|private release)\b'),
         ('review', r'\b(code review|review code|pull request|pr review|code quality)\b'),
         ('testing', r'\b(test suites?|unit test(?:s|ing)?|integration test(?:s|ing)?|regression test(?:s|ing)?|test failure|test strategy)\b'),
@@ -48,7 +49,11 @@ def recommend(request, kind='change', files=(), impacts=()):
         if '/api/' in '/'+p or p.startswith(('lib/calculations/', 'lib/services/')): domains.add('api')
         if p.endswith('.sql') or p.startswith(('db/', 'migrations/')): domains.add('schema')
         if p.startswith('.github/workflows/') or p.startswith('github/workflows/'): domains.add('devops')
-        if p.endswith('.tf') or p.startswith(('infra/', 'infrastructure/')) or p.endswith('openai/hosting.json'): domains.add('infrastructure')
+        if p.endswith('.tf') or p.startswith(('infra/', 'infrastructure/')): domains.add('infrastructure')
+        if p.rsplit('/', 1)[-1] in {'compose.yaml', 'compose.yml', 'docker-compose.yaml', 'docker-compose.yml'}:
+            domains.update({'infrastructure', 'devops'})
+        if p.rsplit('/', 1)[-1].startswith('dockerfile') or p.endswith('.dockerignore'):
+            domains.add('devops')
         if p.startswith('resources/forms/') or p.endswith('forms_manifest.json'): domains.add('forms')
     if domains & {'ux', 'mui'}: domains.add('ui')
     if domains & {'schema', 'persistence'}:
