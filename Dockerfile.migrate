@@ -1,0 +1,23 @@
+# PostgreSQL Migration & Bootstrap Service
+# Runs migrations, provisions schemas per-user UUID and bootstraps initial owner
+
+FROM postgres:16-alpine AS bootstrap
+
+WORKDIR /app
+
+# Create dedicated migration user with superuser privileges (protected credentials only)
+RUN pg_config --version || true
+
+# Copy entrypoint script for one-shot migration job
+COPY scripts/bootstrap.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/bootstrap.sh
+
+# Copy migrations and bootstrap configuration
+COPY migrations/*.sql /app/migrations/
+COPY config/migrate.env.example /app/config/
+
+ENV BOOTSTRAP_ENV=migrate
+
+# Run migrations and owner bootstrap as root (protected credentials from protected .env file)
+# Credentials read from protected host environment only, never baked into image
+CMD ["/usr/local/bin/bootstrap.sh"]

@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-13",
+  "opencode_version": "2.3.0",
+  "model": "ollama/ledger-qwen3.5:4b",
+  "registry": {
+    "agents": 10,
+    "local_skills": 11,
+    "permissions": "passed",
+    "context": 16384,
+    "output": 4096
+  },
+  "live_skill_smoke": {
+    "result": "passed",
+    "skills_loaded": [
+      "ledger-project-admin",
+      "ledger-backend"
+    ],
+    "session_id": "ses_e2b4a6411ffecbs8cET2DFPAUn"
+  },
+  "live_delegation": {
+    "result": "passed",
+    "child_agent": "ledger-backend",
+    "child_session_id": "ses_e2b4c301affejMsBqTflZsuMtu",
+    "child_skill_loaded": true,
+    "child_idle_outcome": "succeeded",
+    "parent_received_report": true
+  },
+  "gpu_observation": {
+    "processor": "100% GPU",
+    "context": 16384,
+    "reported_size": "3.6 GB"
+  },
+  "routing_regression": {
+    "passed": 28,
+    "failed": 0
+  },
+  "setup_script": "passed",
+  "independent_review": "approved; both minor suggestions resolved; no blockers",
+  "application_build": "not run; outside setup scope",
+  "git": "bundled history restored; changes uncommitted because no local author identity is configured",
+  "docker": "daemon reachable using sg docker; current agent login retains old group list"
+}

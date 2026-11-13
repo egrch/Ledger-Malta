@@ -1,0 +1,60 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/ledger-qwen3.5:4b",
+  "default_agent": "ledger-project-admin",
+  "share": "disabled",
+  "providers": {
+    "ollama": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:11434/v1",
+        "timeout": 300000
+      },
+      "models": {
+        "ledger-qwen3.5:4b": {
+          "name": "Ledger Qwen3.5 4B (16K local)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 16384,
+            "output": 4096
+          }
+        }
+      }
+    }
+  },
+  "permissions": [
+    {
+      "action": "skill",
+      "resource": "ledger-*",
+      "effect": "allow"
+    },
+    {
+      "action": "subagent",
+      "resource": "*",
+      "effect": "deny"
+    }
+  ],
+  "compaction": {
+    "auto": true
+  },
+  "commands": {
+    "ledger-status": {
+      "description": "Inspect the current plan and next milestone without building the app",
+      "agent": "ledger-project-admin",
+      "template": "Load ledger-project-admin. Inspect project status and relevant plan sections. Report what exists, what is missing, the next implementation milestone and its acceptance checks. Do not implement or deploy anything."
+    },
+    "ledger-review": {
+      "description": "Review current changes through Project Admin",
+      "agent": "ledger-project-admin",
+      "template": "Review current project changes: $ARGUMENTS. Load ledger-project-admin. Collect git status --short, git diff (including staged changes), and untracked file paths before launching ledger-code-reviewer. Pass that evidence and the changed-file list to the child because its shell is disabled. Report findings in severity order with file/line evidence. Do not modify files during this review."
+    }
+  }
+}

@@ -1,10 +1,16 @@
-# Ledger Malta — Codex project package
+# Ledger Malta — project package for OpenCode and Codex
 
 This is the implementation handoff and official-form asset package for the planned private Malta sole-trader app. It is not a deployed application.
 
 Deployment is **Docker and Docker Compose only**. The later build must deliver one `compose.yaml` for the Next.js/Material UI app and Node API, PostgreSQL, migrations/owner bootstrap and backup/test profiles. After one-time local configuration, `docker compose up --build -d` starts the full stack at a loopback/private address. See `docs/DOCKER_DEPLOYMENT.md`. This plan does not yet include a runnable app, Dockerfile or Compose stack.
 
 Start with `Ledger_Malta_Codex_Plan.md`. It contains ten Mermaid diagrams, balance sheet/ledger requirements, detailed Profile fields, UTC/browser display, tax/NI assumptions, form applicability/population, Material UI requirements, test suites and SDLC stages.
+
+## Start with OpenCode
+
+From this folder, run `bash scripts/setup-opencode.sh`, then `opencode`. Qwen3.5 4B must already be downloaded (`ollama pull qwen3.5:4b`). Setup reuses those weights in a local 16K profile and verifies OpenCode's agent/skill registries. Project Admin is the default primary agent, with nine specialist subagents and eleven shared/canonical skills. Start a new session so saved model/agent selections do not override the project defaults.
+
+Use `/ledger-status` to inspect the implementation handoff before requesting a build. Describe implementation requests in ordinary language; Admin selects the relevant specialists. See [the OpenCode guide](docs/OPENCODE.md) for commands, verification, model limitations and troubleshooting. This setup does not build the application.
 
 ## Included
 

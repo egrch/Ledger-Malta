@@ -31,3 +31,11 @@ Follow the seven SDLC stages and proportional exit criteria in `docs/SDLC.md`. P
 | Shared Material UI capability | `.agents/skills/ledger-material-ui/SKILL.md` |
 
 Project Admin decides the route using `.agents/skills/ledger-project-admin/references/routing.md`. It owns integration, completion evidence and the user-facing result. Do not load every upstream guide automatically.
+
+## OpenCode runtime
+
+OpenCode v2 uses `opencode.json` and `.opencode/agents/`. The default primary agent is `ledger-project-admin`; the other nine role IDs are native subagents. Their prompts load the canonical `.agents/skills/` instructions. `ledger-material-ui` remains a shared skill, not an extra agent. Existing `agents/openai.yaml` files are Codex metadata and do not configure OpenCode.
+
+Use the OpenCode `skill` tool with an exact Ledger skill ID (or read its `SKILL.md` directly if the tool is unavailable). Use the `subagent` tool for actual role delegation. Child agents apply their assigned specialist scope; they must not recursively restart Admin coordination. Prefer one child at a time on the local 6 GB GPU; use sequential role passes when delegation is unavailable. Do not claim parallel execution from loading several skills.
+
+Read `docs/OPENCODE.md` for setup, model limits, commands and checks. OpenCode tooling runs on the host; Docker/Compose remains mandatory for the application runtime/deployment. A tooling smoke test does not authorize building the application.

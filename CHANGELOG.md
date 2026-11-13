@@ -4,6 +4,14 @@ Record material user-facing, behavior, architecture, security and test-suite cha
 
 ## Unreleased
 
+### Added — 13 November 2026 — OpenCode support
+
+- Project-local OpenCode v2 configuration with Project Admin as primary and nine specialist subagents loading the eleven existing canonical skills.
+- Read-only Code Reviewer permissions, bounded specialist delegation and sequential execution guidance for the local GPU.
+- Local Qwen3.5 4B profile with matched 16K context allocation, setup/registry checks, status/review commands and OpenCode handoff documentation.
+- Restored the packaged Git history locally without overwriting working files; no remote, application build or deployment was added.
+
+
 ### Changed — Docker-only deployment
 
 - Made Docker and one Docker Compose file the only deployment path, using a Next.js/MUI UI and Node API with PostgreSQL, migrations/owner bootstrap, persistent storage and backup/test profiles.

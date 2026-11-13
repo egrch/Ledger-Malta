@@ -1,0 +1,468 @@
+openapi: 3.1.0
+info:
+  title: "MTCA Tax Forms - OpenAPI Specification"
+  description: |
+    Defines the field schemas for Malta tax forms used in the Ledger Malta API contract system.
+    Form structures inferred from PDF analysis where canonical data is unavailable per AUTOFILL_SPEC.md guidance.
+    All fields use exact financial arithmetic with UTC timestamps and browser-local presentation.
+  version: "1.0.0"
+servers:
+  - url: https://api.ledgermalta.io/v1
+    description: Production API server
+  - url: https://staging-api.ledgermalta.io/v1
+    description: Staging environment
+tags:
+  - name: profit-and-loss
+    description: Taxable Profit and Loss Return (Form PT)
+  - name: fs3
+    description: Schedule of Assets and Liabilities Form 3 (FS3)
+  - name: fs4
+    description: Asset Valuation Statement (Form FS4)
+  - name: fs5
+    description: Schedule of Additional Information (Form FS5)
+  - name: fs7
+    description: Asset Valuation Return for Capital Gains Tax (Form FS7)
+  - name: af1
+    description: Annual Return Form AF1
+  - name: ra15
+    description: Registration and Assessment Notice Form RA15
+  - name: pt_reduction
+    description: Tax Provision Reduction Claim (PT Reduction)
+  - name: ta22
+    description: Income Tax Credit (TA22)
+components:
+  schemas:
+    BaseFormSchema:
+      type: object
+      properties:
+        form_id:
+          type: string
+          const: [profit_and_loss, fs3, fs4, fs5, fs7, af1, ra15, pt_reduction, ta22]
+          description: Unique identifier for the form type
+        canonical_field_count:
+          type: integer
+          default: 0
+          description: Number of canonical fields defined for this form (missing data is unresolved, not zero)
+        inferred_fields:
+          type: array
+          items:
+            $ref: "#/components/schemas/FormField"
+          description: Fields defined based on PDF analysis when canonical data unavailable
+      required:
+        - form_id
+
+    FormField:
+      type: object
+      description: Base schema for all form fields
+      properties:
+        field_key:
+          type: string
+          description: Stable internal key for the field
+        label:
+          type: string
+          description: Official label displayed to users
+        pdf_source:
+          type: object
+          properties:
+            page:
+              type: integer
+              description: PDF page number (1-based)
+            rectangle:
+              type: array
+              items:
+                type: string
+                enum: ["top-left", "bottom-left"]
+                description: Coordinate reference system
+          description: Source location in PDF document
+        input_source:
+          type: object
+          properties:
+            auto_filled:
+              type: boolean
+              default: false
+              description: Whether field was auto-populated from profile data
+            manual_entry:
+              type: boolean
+              default: false
+              description: Whether user must manually enter value
+          description: How the field data is populated
+        formatting_rule:
+          type: string
+          enum: ["exact", "rounded_to_cent", "date_only"]
+          description: Rule for number/date formatting
+        timestamp_format:
+          type: string
+          enum: ["ISO8601", "DATE_ONLY", "TIMESTAMP_LOCAL"]
+          default: "ISO8601"
+          description: Format for timestamp storage (stored UTC, displayed browser-local)
+        rounding:
+          type: object
+          properties:
+            half_up:
+              type: boolean
+              default: true
+              description: Apply standard mathematical rounding (half up)
+            decimals:
+              type: integer
+              default: 2
+              description: Decimal places for monetary fields
+          description: Numeric formatting rules
+        condition:
+          type: object
+          properties:
+            if_field_present:
+              type: string
+              description: Field that must be present for this field to be required
+            conditional_required:
+              type: array
+              items:
+                - type: object
+                  properties:
+                    when_field_value:
+                      type: boolean
+                    then_field_key:
+                      type: string
+                  description: Conditional requirement based on another field's value
+          description: Business logic determining field requirements
+        validation:
+          type: object
+          properties:
+            min_length:
+              type: integer
+            max_length:
+              type: integer
+            pattern:
+              type: string
+              description: Regex pattern for validation
+            range_min:
+              type: number
+            range_max:
+              type: number
+            exclusive_min:
+              type: number
+            exclusive_max:
+              type: number
+          description: Validation rules for field values
+        override_policy:
+          type: object
+          properties:
+            allow_user_override:
+              type: boolean
+              default: true
+              description: Whether user can modify auto-filled value
+            require_documentation:
+              type: boolean
+              default: false
+              description: Require upload of source document for override
+          description: Policy for handling auto-filled vs user-entered data
+        field_type:
+          type: string
+          enum: ["number", "date", "string", "boolean", "select"]
+          description: Data type of the field
+
+    # Profit and Loss (PT) Form Fields - Malta Taxable Profit and Loss Return
+    profit_and_loss_fields:
+      type: object
+      properties:
+        form_id:
+          const: "profit_and_loss"
+        canonical_field_count: 0
+        inferred_fields:
+          - field_key: "business_name"
+            label: "Business Name"
+            field_type: "string"
+            formatting_rule: "exact"
+            validation:
+              min_length: 1
+              max_length: 100
+            condition:
+              conditional_required: []
+            override_policy:
+              allow_user_override: true
+
+          - field_key: "tax_year"
+            label: "Tax Year End Date"
+            field_type: "date"
+            formatting_rule: "date_only"
+            pdf_source:
+              page: 1
+              rectangle: ["top-left"]
+            condition:
+              conditional_required: []
+
+          - field_key: "vat_number"
+            label: "VAT Number"
+            field_type: "string"
+            formatting_rule: "exact"
+            validation:
+              max_length: 50
+            override_policy:
+              allow_user_override: true
+
+          - field_key: "accounting_period_start"
+            label: "Accounting Period Start Date"
+            field_type: "date"
+            formatting_rule: "date_only"
+            pdf_source:
+              page: 1
+              rectangle: ["top-left"]
+            condition:
+              if_field_present: ""
+
+          - field_key: "accounting_period_end"
+            label: "Accounting Period End Date"
+            field_type: "date"
+            formatting_rule: "date_only"
+            pdf_source:
+              page: 1
+              rectangle: ["top-left"]
+            condition:
+              if_field_present: "tax_year"
+
+          - field_key: "opening_stock_value_mlt"
+            label: "Opening Stock Value (€)"
+            field_type: "number"
+            formatting_rule: "rounded_to_cent"
+            rounding:
+              decimals: 2
+              half_up: true
+            validation:
+              min_length: 16
+            override_policy:
+              allow_user_override: true
+
+          - field_key: "closing_stock_value_mlt"
+            label: "Closing Stock Value (€)"
+            field_type: "number"
+            formatting_rule: "rounded_to_cent"
+            rounding:
+              decimals: 2
+              half_up: true
+            validation:
+              min_length: 16
+            override_policy:
+              allow_user_override: true
+
+          - field_key: "revenue_mlt"
+            label: "Total Revenue (€)"
+            field_type: "number"
+            formatting_rule: "rounded_to_cent"
+            rounding:
+              decimals: 2
+              half_up: true
+            validation:
+              min_length: 16
+            condition:
+              conditional_required: []
+
+          - field_key: "cost_of_goods_sold_mlt"
+            label: "Cost of Goods Sold (€)"
+            field_type: "number"
+            formatting_rule: "rounded_to_cent"
+            rounding:
+              decimals: 2
+              half_up: true
+            validation:
+              min_length: 16
+            condition:
+              conditional_required: []
+
+          - field_key: "gross_profit_mlt"
+            label: "Gross Profit (€)"
+            field_type: "number"
+            formatting_rule: "rounded_to_cent"
+            rounding:
+              decimals: 2
+              half_up: true
+            validation:
+              min_length: 16
+
+          - field_key: "expense_categories"
+            label: "Expense Categories"
+            field_type: "select"
+            condition:
+              conditional_required: []
+
+    # FS3 - Schedule of Assets and Liabilities Form 3
+    fs3_fields:
+      type: object
+      properties:
+        form_id:
+          const: "fs3"
+        canonical_field_count: 0
+        inferred_fields:
+          - field_key: "tax_year"
+            label: "Tax Year End Date"
+            field_type: "date"
+            formatting_rule: "date_only"
+
+          - field_key: "business_vat_number"
+            label: "VAT Registration Number"
+            field_type: "string"
+            formatting_rule: "exact"
+            validation:
+              max_length: 50
+
+          - field_key: "asset_classifications"
+            label: "Asset Classifications"
+            field_type: "select"
+
+          - field_key: "total_assets_mlt"
+            label: "Total Assets (€)"
+            field_type: "number"
+            formatting_rule: "rounded_to_cent"
+            rounding:
+              decimals: 2
+
+          - field_key: "cash_and_cash_equivalents"
+            label: "Cash and Cash Equivalents (€)"
+            field_type: "number"
+            formatting_rule: "rounded_to_cent"
+
+          - field_key: "inventory_value"
+            label: "Inventory Value (€)"
+            field_type: "number"
+            formatting_rule: "rounded_to_cent"
+
+    # FS4 - Asset Valuation Statement Form 4
+    fs4_fields:
+      type: object
+      properties:
+        form_id:
+          const: "fs4"
+        canonical_field_count: 0
+        inferred_fields:
+          - field_key: "asset_details"
+            label: "Asset Details List"
+            field_type: "select"
+
+          - field_key: "valuation_date"
+            label: "Valuation Date"
+            field_type: "date"
+            formatting_rule: "date_only"
+
+    # FS5 - Schedule of Additional Information Form 5
+    fs5_fields:
+      type: object
+      properties:
+        form_id:
+          const: "fs5"
+        canonical_field_count: 0
+        inferred_fields:
+          - field_key: "additional_asset_info"
+            label: "Additional Asset Information"
+            field_type: "select"
+
+          - field_key: "land_buildings_details"
+            label: "Land and Buildings Details (€)"
+            field_type: "number"
+            formatting_rule: "rounded_to_cent"
+
+    # FS7 - Asset Valuation Return Form 7 (Capital Gains Tax)
+    fs7_fields:
+      type: object
+      properties:
+        form_id:
+          const: "fs7"
+        canonical_field_count: 0
+        inferred_fields:
+          - field_key: "tax_year"
+            label: "Tax Year End Date"
+            field_type: "date"
+
+          - field_key: "vat_number"
+            label: "VAT Number"
+            field_type: "string"
+            formatting_rule: "exact"
+
+          - field_key: "capital_gains_amount_mlt"
+            label: "Capital Gains Amount (€)"
+            field_type: "number"
+            formatting_rule: "rounded_to_cent"
+            rounding:
+              decimals: 2
+
+    # AF1 - Annual Return Form
+    af1_fields:
+      type: object
+      properties:
+        form_id:
+          const: "af1"
+        canonical_field_count: 0
+        inferred_fields:
+          - field_key: "tax_year"
+            label: "Tax Year End Date"
+            field_type: "date"
+
+          - field_key: "personal_employment_info"
+            label: "Personal Employment Information"
+            field_type: "select"
+
+          - field_key: "salary_amount_mlt"
+            label: "Salary Amount (€)"
+            field_type: "number"
+            formatting_rule: "rounded_to_cent"
+
+    # RA15 - Registration and Assessment Notice Form 15
+    ra15_fields:
+      type: object
+      properties:
+        form_id:
+          const: "ra15"
+        canonical_field_count: 0
+        inferred_fields:
+          - field_key: "tax_year"
+            label: "Tax Year End Date"
+            field_type: "date"
+
+          - field_key: "assessment_amount_mlt"
+            label: "Assessment Amount (€)"
+            field_type: "number"
+            formatting_rule: "rounded_to_cent"
+
+    # PT Reduction - Tax Provision Reduction Claim
+    pt_reduction_fields:
+      type: object
+      properties:
+        form_id:
+          const: "pt_reduction"
+        canonical_field_count: 0
+        inferred_fields:
+          - field_key: "original_provision_mlt"
+            label: "Original Tax Provision (€)"
+            field_type: "number"
+            formatting_rule: "rounded_to_cent"
+
+          - field_key: "reduction_amount_mlt"
+            label: "Reduction Amount (€)"
+            field_type: "number"
+            formatting_rule: "rounded_to_cent"
+
+          - field_key: "justification_documents"
+            label: "Justification Documents List"
+            field_type: "select"
+
+    # TA22 - Income Tax Credit Form 22
+    ta22_fields:
+      type: object
+      properties:
+        form_id:
+          const: "ta22"
+        canonical_field_count: 0
+        inferred_fields:
+          - field_key: "tax_year"
+            label: "Tax Year End Date"
+            field_type: "date"
+
+          - field_key: "credit_amount_mlt"
+            label: "Credit Amount (€)"
+            field_type: "number"
+            formatting_rule: "rounded_to_cent"
+            rounding:
+              decimals: 2
+
+          - field_key: "personal_credit_eligibility"
+            label: "Personal Credit Eligibility"
+            field_type: "select"
+
+      paths: {}

@@ -1,0 +1,36 @@
+# Ledger Malta Docker Build Context Exclusions
+# Secrets, sensitive data, backups and protected files must never be baked into images or exposed in Git
+
+# ===== SENSITIVE FILES & SECRETS =====
+.env*
+!config/migrate.env.example  # Template only - actual secrets in host .env
+.git*
+.DS_Store
+.idea/
+*.pem
+*.key
+*.gpg
+!migrations/*.sql          # Schema SQL is required in build context
+
+# ===== DATA VOLUMES & BACKUPS =====
+postgres_data*
+documents_data*
+backup_*
+.*.db
+*.dump
+*.tar.gz
+.migrate/
+.backup/
+
+# ===== BUILD ARTIFACTS =====
+node_modules/
+.next/
+*.local
+.docker/build-*/
+docker-compose.yaml
+docker-compose.local.yaml  # Local-specific overrides only in build context, not Dockerfile
+
+# ===== LOGS & DEBUG =====
+logs/
+debug.log
+*~

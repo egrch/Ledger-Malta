@@ -22,6 +22,12 @@ Updated 12 November 2026. These are ten repository-local role skills plus a shar
 
 For the official MUI sources, upstream `AGENTS.md` is retained as `FULL_GUIDE.md` and `SKILL.md` as `ENTRYPOINT_GUIDE.md`; the wrapper indexes the renamed paths. They remain reference material instead of becoming nested project instructions. Material UI is required for application UI, with free Core/Community components by default. See `docs/MATERIAL_UI.md` for component mapping, official support/installation links, licensing and actual Next.js/Node container integration checks. Imported guides target v9; recheck APIs when choosing another major.
 
+## OpenCode compatibility
+
+OpenCode v2 discovers the existing `.agents/skills/<id>/SKILL.md` files directly. Do not duplicate the skills under `.opencode/skills`, which would create two sources to maintain. The ten `.opencode/agents/ledger-*.md` files are native agent profiles that load these canonical skills; the shared MUI capability remains a skill. `opencode.json` selects Project Admin as primary and the local model for new sessions.
+
+The `agents/openai.yaml` implicit-invocation policies and `$skill-name` syntax below describe Codex. OpenCode does not use that YAML: it advertises the described skills, loads them with its `skill` tool, and supports explicit `@ledger-project-admin` skill mentions. Its native agent permission rules control delegation. See [OPENCODE.md](OPENCODE.md) for the verified workflow and inherited model behavior.
+
 ## Automatic entry point
 
 Open the **Ledger_Malta project folder** in Codex. Keep the root `AGENTS.md`, `.agents/project-context.md` and `.agents/skills/` when copying into another repository. Respect the host's normal project-trust settings.
