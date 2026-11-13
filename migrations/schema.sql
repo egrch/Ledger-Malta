@@ -71,21 +71,21 @@ CREATE OR REPLACE FUNCTION create_user_schema(
 RETURNS void AS $$
 BEGIN
   -- Drop existing schema if exists (idempotent)
-  IF EXISTS (SELECT FROM pg_namespace WHERE nspname = 'user_' || pg_catalog.oid::text || '_' || p_user_id::text) THEN
-    DROP SCHEMA user_||p_user_id::text _ CASCADE;
+  IF EXISTS (SELECT FROM pg_namespace WHERE nspname = quote_identifier('user_', pg_catalog.oid::text, '_' || p_user_id::text)) THEN
+    DROP SCHEMA IF EXISTS quote_identifier('user_', pg_catalog.oid::text, '_' || p_user_id::text) CASCADE;
   END IF;
 
   -- Create isolated schema per user UUID with executable permissions
-  CREATE SCHEMA user_||p_user_id::text AUTHORIZATION postgres;
+  CREATE SCHEMA IF NOT EXISTS quote_identifier('user_', p_user_id::text) AUTHORIZATION postgres;
   
   -- Grant all privileges to the user in their own schema (including SELECT)
-  GRANT ALL ON SCHEMA user_||p_user_id::text TO p_user_id;
+  GRANT ALL ON SCHEMA quote_identifier('user_', p_user_id::text) TO p_user_id;
   
   -- Grant read-only SELECT privilege to admin role for managing other users' schemas
-  GRANT SELECT ON SCHEMA user_||p_user_id::text TO admin;
+  GRANT SELECT ON SCHEMA quote_identifier('user_', p_user_id::text) TO admin;
   
   -- Grant privileges to migrate_user for bootstrap operations
-  GRANT ALL ON SCHEMA user_||p_user_id::text TO migrate_user;
+  GRANT ALL ON SCHEMA quote_identifier('user_', p_user_id::text) TO migrate_user;
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
