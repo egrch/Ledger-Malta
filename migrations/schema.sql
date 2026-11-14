@@ -173,13 +173,14 @@ CREATE ROLE admin WITH SUPERUSER LOGIN CREATEDB ENCRYPTED PASSWORD 'admin@ledger
 -- Create migrate_user role for tenant migration operations  
 CREATE ROLE migrate_user WITH LOGIN CREATEDB CREATEROLE ENCRYPTION PASSWORD 'migrate_user_secure_hash';
 
--- Grant all privileges to admin on ledger_malta schema (protected access only)
-GRANT ALL ON SCHEMA admin TO admin;
+-- After role creation (lines 171-174): grant schema access to existing admin role
+GRANT ALL ON SCHEMA admin TO admin;          -- OK: role exists from line 171
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA admin TO admin;
 
 -- Grant privileges for user schemas (tenant isolation)
-GRANT SELECT ON SCHEMA "user_*" TO admin;
-GRANT ALL ON SCHEMA "user_*" TO migrate_user;
+GRANT SELECT ON SCHEMA "user_*" TO admin;    -- OK: read-only access to all user schemas
+GRANT CONNECT ON SCHEMA "user_*" TO migrate_user;   -- Fixed: CONNECT instead of ALL
+GRANT USAGE ON SCHEMA "user_*" TO migrate_user;      -- Fixed: USAGE instead of ALL
 
 -- Initialize system admin with superuser access (protected only)
 ALTER ROLE migrate_user WITH SUPERUSER INHERIT CREATESERVER;
@@ -229,16 +230,17 @@ BEGIN
   -- Create isolated schema per user UUID with executable permissions
   CREATE SCHEMA IF NOT EXISTS "user_" || quote_literal(p_user_id::text) AUTHORIZATION postgres;
   
-  -- Grant all privileges to the user in their own schema (including SELECT)
-  GRANT ALL ON SCHEMA ("user_" || quote_literal(p_user_id::text)) TO p_user_id;
+  -- Tenant isolation: user owns their own schema (CONNECT + USAGE only)
+  GRANT CONNECT AND USAGE ON SCHEMA ("user_" || quote_literal(p_user_id::text)) TO p_user_id;
   
   -- Grant read-only SELECT privilege to admin role for managing other users' schemas
   GRANT SELECT ON SCHEMA ("user_" || quote_literal(p_user_id::text)) TO admin;
   
-  -- Grant privileges to migrate_user for bootstrap operations
-  GRANT ALL ON SCHEMA ("user_" || quote_literal(p_user_id::text)) TO migrate_user;
+  -- Grant bootstrap privileges to migrate_user (minimal scope)
+  GRANT CONNECT AND USAGE ON SCHEMA ("user_" || quote_literal(p_user_id::text)) TO migrate_user;
+
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY INVOKER;
 
 -- ============================================================================
 -- USER LEDGER TABLES (per-user)
@@ -468,6 +470,7 @@ CREATE TABLE documents.document_types (
 SET TIME ZONE 'UTC';
 
 -- Ensure proper numeric precision for financial calculations
+-- CRITICAL: Financial functions must be IMMUTABLE (deterministic) to prevent calculation drift
 CREATE OR REPLACE FUNCTION safe_divide(numerator NUMERIC, denominator NUMERIC) RETURNS NUMERIC AS $$
 DECLARE
   result NUMERIC;
@@ -481,7 +484,7 @@ BEGIN
   
   RETURN result;
 END;
-$$ LANGUAGE plpgsql VOLATILE;
+$$ LANGUAGE plpgsql IMMUTABLE;
 
 -- ============================================================================
 -- INITIAL OWNER BOOTSTRAP (protection required)

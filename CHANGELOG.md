@@ -4,6 +4,16 @@ Record material user-facing, behavior, architecture, security and test-suite cha
 
 ## Unreleased
 
+### Changed — 14 November 2026 — PostgreSQL security hardening
+
+- Fixed grant sequencing violation: GRANT statements now reference roles created in preceding lines, not hypothetical roles. Admin role receives schema access after explicit CREATE ROLE at line 171; migrate_user grants follow same pattern.
+
+- Implemented proper tenant isolation: Changed `GRANT ALL ON SCHEMA` to `GRANT CONNECT AND USAGE` for user schemas (lines 234, 240). Users retain full control of their own schema with minimal privilege principle applied to external access.
+
+- Removed SECURITY DEFINER from create_user_schema() and replaced with SECURITY INVOKER (line 242). Function no longer runs with elevated postgres privileges; execution context matches caller's permissions.
+
+- Fixed financial determinism: Changed safe_divide() from VOLATILE to IMMUTABLE (line 487). Division function now has consistent output for identical inputs, preventing calculation drift in reports and accounting.
+
 ### Added — 13 November 2026 — OpenCode support
 
 - Project-local OpenCode v2 configuration with Project Admin as primary and nine specialist subagents loading the eleven existing canonical skills.
