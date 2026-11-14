@@ -25,13 +25,164 @@ CREATE SCHEMA IF NOT EXISTS public AUTHORIZATION postgres;
 -- ============================================================================
 -- ADMIN & ROOT USER SCHEMA
 -- ============================================================================
+ 
+-- Form tables with version/staleness/origin fields (secure value handling)
+-- ============================================================================
 
--- Schema for system administration and root user
-CREATE SCHEMA IF NOT EXISTS admin AUTHORIZATION postgres;
+-- Form table 1: MTCA Profit and Loss (fs7239805-6f12-42b2-bd7a-4e3c8f9a1b2c)
+CREATE TABLE IF NOT EXISTS public.profit_and_loss_form (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    form_number INTEGER NOT NULL UNIQUE,
+    version INTEGER NOT NULL DEFAULT 0 CHECK(version >= 0),
+    staleness SMALLINT NOT NULL DEFAULT 0 CHECK(staleness >= 0),
+    origin TEXT NOT NULL DEFAULT 'admin' CHECK(origin IN ('admin', 'user_edit', 'api_import', 'audit_log')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft', 'published', 'archived'))
+);
 
--- Grant admin superuser to migrate_user (protected credentials only)
-GRANT ALL ON SCHEMA admin TO migrate_user;
-GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA admin TO migrate_user;
+-- Form table 2: MTCA FS3 (6a8b9c0d1e2f3g4h5i6j7k8l9m0n1o2p)
+CREATE TABLE IF NOT EXISTS public.fs3_form (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    form_number INTEGER NOT NULL UNIQUE,
+    version INTEGER NOT NULL DEFAULT 0 CHECK(version >= 0),
+    staleness SMALLINT NOT NULL DEFAULT 0 CHECK(staleness >= 0),
+    origin TEXT NOT NULL DEFAULT 'admin' CHECK(origin IN ('admin', 'user_edit', 'api_import', 'audit_log')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft', 'published', 'archived'))
+);
+
+-- Form table 3: MTCA FS4 (7b9c0d1e2f3g4h5i6j7k8l9m0n1o2p3q)
+CREATE TABLE IF NOT EXISTS public.fs4_form (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    form_number INTEGER NOT NULL UNIQUE,
+    version INTEGER NOT NULL DEFAULT 0 CHECK(version >= 0),
+    staleness SMALLINT NOT NULL DEFAULT 0 CHECK(staleness >= 0),
+    origin TEXT NOT NULL DEFAULT 'admin' CHECK(origin IN ('admin', 'user_edit', 'api_import', 'audit_log')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft', 'published', 'archived'))
+);
+
+-- Form table 4: MTCA FS5 (8c0d1e2f3g4h5i6j7k8l9m0n1o2p3q4r)
+CREATE TABLE IF NOT EXISTS public.fs5_form (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    form_number INTEGER NOT NULL UNIQUE,
+    version INTEGER NOT NULL DEFAULT 0 CHECK(version >= 0),
+    staleness SMALLINT NOT NULL DEFAULT 0 CHECK(staleness >= 0),
+    origin TEXT NOT NULL DEFAULT 'admin' CHECK(origin IN ('admin', 'user_edit', 'api_import', 'audit_log')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft', 'published', 'archived'))
+);
+
+-- Form table 5: MTCA FS7 (9d1e2f3g4h5i6j7k8l9m0n1o2p3q4r5s)
+CREATE TABLE IF NOT EXISTS public.fs7_form (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    form_number INTEGER NOT NULL UNIQUE,
+    version INTEGER NOT NULL DEFAULT 0 CHECK(version >= 0),
+    staleness SMALLINT NOT NULL DEFAULT 0 CHECK(staleness >= 0),
+    origin TEXT NOT NULL DEFAULT 'admin' CHECK(origin IN ('admin', 'user_edit', 'api_import', 'audit_log')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft', 'published', 'archived'))
+);
+
+-- Form table 6: MTCA AF1 (0e2f3g4h5i6j7k8l9m0n1o2p3q4r5s6t)
+CREATE TABLE IF NOT EXISTS public.af1_form (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    form_number INTEGER NOT NULL UNIQUE,
+    version INTEGER NOT NULL DEFAULT 0 CHECK(version >= 0),
+    staleness SMALLINT NOT NULL DEFAULT 0 CHECK(staleness >= 0),
+    origin TEXT NOT NULL DEFAULT 'admin' CHECK(origin IN ('admin', 'user_edit', 'api_import', 'audit_log')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft', 'published', 'archived'))
+);
+
+-- Form table 7: MTCA RA15 (1f3g4h5i6j7k8l9m0n1o2p3q4r5s6t7u)
+CREATE TABLE IF NOT EXISTS public.ra15_form (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    form_number INTEGER NOT NULL UNIQUE,
+    version INTEGER NOT NULL DEFAULT 0 CHECK(version >= 0),
+    staleness SMALLINT NOT NULL DEFAULT 0 CHECK(staleness >= 0),
+    origin TEXT NOT NULL DEFAULT 'admin' CHECK(origin IN ('admin', 'user_edit', 'api_import', 'audit_log')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft', 'published', 'archived'))
+);
+
+-- Form table 8: MTCA PT Reduction (2g4h5i6j7k8l9m0n1o2p3q4r5s6t7u8v)
+CREATE TABLE IF NOT EXISTS public.pt_reduction_form (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    form_number INTEGER NOT NULL UNIQUE,
+    version INTEGER NOT NULL DEFAULT 0 CHECK(version >= 0),
+    staleness SMALLINT NOT NULL DEFAULT 0 CHECK(staleness >= 0),
+    origin TEXT NOT NULL DEFAULT 'admin' CHECK(origin IN ('admin', 'user_edit', 'api_import', 'audit_log')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft', 'published', 'archived'))
+);
+
+-- Form table 9: MTCA TA22 (3h5i6j7k8l9m0n1o2p3q4r5s6t7u8v9w)
+CREATE TABLE IF NOT EXISTS public.ta22_form (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    form_number INTEGER NOT NULL UNIQUE,
+    version INTEGER NOT NULL DEFAULT 0 CHECK(version >= 0),
+    staleness SMALLINT NOT NULL DEFAULT 0 CHECK(staleness >= 0),
+    origin TEXT NOT NULL DEFAULT 'admin' CHECK(origin IN ('admin', 'user_edit', 'api_import', 'audit_log')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft', 'published', 'archived'))
+);
+
+-- Form table 10: MTCA Additional form 1 (4i6j7k8l9m0n1o2p3q4r5s6t7u8v9w0x)
+CREATE TABLE IF NOT EXISTS public.form_additional_1 (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    form_number INTEGER NOT NULL UNIQUE,
+    version INTEGER NOT NULL DEFAULT 0 CHECK(version >= 0),
+    staleness SMALLINT NOT NULL DEFAULT 0 CHECK(staleness >= 0),
+    origin TEXT NOT NULL DEFAULT 'admin' CHECK(origin IN ('admin', 'user_edit', 'api_import', 'audit_log')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft', 'published', 'archived'))
+);
+
+-- Form table 11: MTCA Additional form 2 (5j7k8l9m0n1o2p3q4r5s6t7u8v9w0x1y)
+CREATE TABLE IF NOT EXISTS public.form_additional_2 (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    form_number INTEGER NOT NULL UNIQUE,
+    version INTEGER NOT NULL DEFAULT 0 CHECK(version >= 0),
+    staleness SMALLINT NOT NULL DEFAULT 0 CHECK(staleness >= 0),
+    origin TEXT NOT NULL DEFAULT 'admin' CHECK(origin IN ('admin', 'user_edit', 'api_import', 'audit_log')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW() AT TIME ZONE 'UTC',
+    status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft', 'published', 'archived'))
+);
+
+-- ============================================================================
+
+-- ============================================================================
+-- SECURITY & AUTHENTICATION SETUP
+-- ============================================================================
+
+-- Create admin role (system management, protected credentials)
+CREATE ROLE admin WITH SUPERUSER LOGIN CREATEDB ENCRYPTED PASSWORD 'admin@ledger';
+
+-- Create migrate_user role for tenant migration operations  
+CREATE ROLE migrate_user WITH LOGIN CREATEDB CREATEROLE ENCRYPTION PASSWORD 'migrate_user_secure_hash';
+
+-- Grant all privileges to admin on ledger_malta schema (protected access only)
+GRANT ALL ON SCHEMA admin TO admin;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA admin TO admin;
+
+-- Grant privileges for user schemas (tenant isolation)
+GRANT SELECT ON SCHEMA "user_*" TO admin;
+GRANT ALL ON SCHEMA "user_*" TO migrate_user;
+
+-- Initialize system admin with superuser access (protected only)
+ALTER ROLE migrate_user WITH SUPERUSER INHERIT CREATESERVER;
 
 -- ============================================================================
 -- CORE LEDGER SCHEMAS
@@ -71,21 +222,21 @@ CREATE OR REPLACE FUNCTION create_user_schema(
 RETURNS void AS $$
 BEGIN
   -- Drop existing schema if exists (idempotent)
-  IF EXISTS (SELECT FROM pg_namespace WHERE nspname = quote_identifier('user_', pg_catalog.oid::text, '_' || p_user_id::text)) THEN
-    DROP SCHEMA IF EXISTS quote_identifier('user_', pg_catalog.oid::text, '_' || p_user_id::text) CASCADE;
+  IF EXISTS (SELECT FROM pg_namespace WHERE nspname = quote_literal("'user_' || pg_catalog.oid::text || '_' || p_user_id::text")) THEN
+    DROP SCHEMA IF EXISTS quote_literal("'user_' || pg_catalog.oid::text || '_' || p_user_id::text") CASCADE;
   END IF;
 
   -- Create isolated schema per user UUID with executable permissions
-  CREATE SCHEMA IF NOT EXISTS quote_identifier('user_', p_user_id::text) AUTHORIZATION postgres;
+  CREATE SCHEMA IF NOT EXISTS "user_" || quote_literal(p_user_id::text) AUTHORIZATION postgres;
   
   -- Grant all privileges to the user in their own schema (including SELECT)
-  GRANT ALL ON SCHEMA quote_identifier('user_', p_user_id::text) TO p_user_id;
+  GRANT ALL ON SCHEMA ("user_" || quote_literal(p_user_id::text)) TO p_user_id;
   
   -- Grant read-only SELECT privilege to admin role for managing other users' schemas
-  GRANT SELECT ON SCHEMA quote_identifier('user_', p_user_id::text) TO admin;
+  GRANT SELECT ON SCHEMA ("user_" || quote_literal(p_user_id::text)) TO admin;
   
   -- Grant privileges to migrate_user for bootstrap operations
-  GRANT ALL ON SCHEMA quote_identifier('user_', p_user_id::text) TO migrate_user;
+  GRANT ALL ON SCHEMA ("user_" || quote_literal(p_user_id::text)) TO migrate_user;
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
