@@ -41,3 +41,9 @@ Record material user-facing, behavior, architecture, security and test-suite cha
 
 - Documented dashboard, records, balance sheet, detailed Profile, UTC/browser display and PostgreSQL schema-per-user architecture.
 - Included official form PDFs, download provenance and form-population requirements for later implementation.
+
+## 9 November 2026 — Role creation and tenant isolation
+
+- Added explicit CREATE ROLE statements for admin and migrate_user roles before grant assignments in migrations/schema.sql.
+- Implemented tenant isolation grants: admin role receives SELECT on user_* schemas while migrate_user receives ALL privileges for its isolated schema space.
+- Preserved role hierarchy with ALTER ROLE migrate_user WITH SUPERUSER INHERIT CREATESERVER enabling protected server creation.
