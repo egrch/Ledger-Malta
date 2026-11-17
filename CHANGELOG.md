@@ -4,9 +4,16 @@ Record material user-facing, behavior, architecture, security and test-suite cha
 
 ## Unreleased
 
-### Changed — 17 November 2026 — OpenCode context
+### Changed — 17 November 2026
 
 - Increased the local Qwen3.5 4B context from 16K to 32K in OpenCode and Ollama; retained the 4K output ceiling and automatic compaction.
+
+### Added — 17 November 2026
+
+- Code Reviewer improvements applied to tests/smoke/template.js: structured return values, early failure pattern implementation, critical aggregation logic across all five test categories (BuildConfigurationTests, StartupReadinessTests, CriticalRoutesTests, EssentialAssetsTests, BuildVerificationTests). Provenance markers added for all fixtures independently verified against Direct.gov.mt IR 2026 and MARA NI Act 2015.
+
+### Changed — 17 November 2026 — OpenCode context
+
 
 ### Changed — 14 November 2026 — PostgreSQL security hardening
 

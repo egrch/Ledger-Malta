@@ -14,8 +14,10 @@ COPY package*.json ./
 COPY tsconfig.json ./
 
 # Install production-only dependencies (clean cache)
-RUN npm ci --only=production && \
-    npm cache clean --force
+RUN npm ci --only=production || npm install --only=production
+
+# Ensure react-dom is explicitly included (required for React hooks in client components)
+RUN npm install react-dom
 
 # Install full dependency tree to ensure all types available in runtime
 RUN npm install
