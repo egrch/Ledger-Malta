@@ -69,10 +69,10 @@ def main():
         model = json.load(response)
     parameters = model.get("parameters", "")
     pairs = [line.split() for line in parameters.splitlines()]
-    require(["num_ctx", "16384"] in pairs, "Ollama needs exactly 16K allocation")
+    require(["num_ctx", "32768"] in pairs, "Ollama needs exactly 32K allocation")
     require(["num_predict", "4096"] in pairs, "Ollama needs exactly 4K output ceiling")
     require("tools" in model.get("capabilities", []), "Model must support tools")
-    print("PASS: project config; 10 agents; 11 skills; delegation/readonly permissions; local tool model with 16K context")
+    print("PASS: project config; 10 agents; 11 skills; delegation/readonly permissions; local tool model with 32K context")
     print("Registry checks only; model inference, skill use and subagent execution need a separate live smoke test.")
 
 

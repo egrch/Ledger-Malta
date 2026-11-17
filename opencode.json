@@ -12,7 +12,7 @@
       },
       "models": {
         "ledger-qwen3.5:4b": {
-          "name": "Ledger Qwen3.5 4B (16K local)",
+          "name": "Ledger Qwen3.5 4B (32K local)",
           "capabilities": {
             "tools": true,
             "input": [
@@ -23,7 +23,7 @@
             ]
           },
           "limit": {
-            "context": 16384,
+            "context": 32768,
             "output": 4096
           }
         }

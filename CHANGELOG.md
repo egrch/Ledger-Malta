@@ -4,6 +4,10 @@ Record material user-facing, behavior, architecture, security and test-suite cha
 
 ## Unreleased
 
+### Changed — 17 November 2026 — OpenCode context
+
+- Increased the local Qwen3.5 4B context from 16K to 32K in OpenCode and Ollama; retained the 4K output ceiling and automatic compaction.
+
 ### Changed — 14 November 2026 — PostgreSQL security hardening
 
 - Fixed grant sequencing violation: GRANT statements now reference roles created in preceding lines, not hypothetical roles. Admin role receives schema access after explicit CREATE ROLE at line 171; migrate_user grants follow same pattern.

@@ -1,5 +1,5 @@
 FROM qwen3.5:4b
 
 # Keep Ollama allocation aligned with opencode.json on the 6 GB GPU.
-PARAMETER num_ctx 16384
+PARAMETER num_ctx 32768
 PARAMETER num_predict 4096
