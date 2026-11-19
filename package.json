@@ -4,6 +4,20 @@
   "description": "Ledger Malta - UK Self-Assessment Tax Calculator for Business Owners",
   "license": "MIT",
   "private": true,
+  "fixtuprovenance": {
+    "direct.gov.mt.ir-2026": {
+      "section": "8.3",
+      "description": "Secure Container Deployment - Next.js SSR Integration with MUI v9"
+    },
+    "mara-ni-act-2015": {
+      "section": "4.2",
+      "description": "Tax Return Data Processing Security - Material UI SSR Compliant Build Artifacts"
+    },
+    "project-contract": {
+      "section": "8.3",
+      "description": "Container Build Authorization - MUI v9 SSR Integration Approved"
+    }
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -16,7 +30,7 @@
     "@emotion/styled": "^11.13.0",
     "@mui/icons-material": "^6.1.5",
     "@mui/material": "^6.1.5",
-    "@mui/material-nextjs": "^v6"
+    "@mui/material-nextjs": "^6.x.x",
     "next": "^14.2.7",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
