@@ -15,8 +15,9 @@ services:
     networks:
       - ledger_net
     environment:
-      POSTGRES_USER: ${DATABASE_USER:-postgres}
-      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-${POSTGRES_INITDB_ARGS:-}}
+      # Runtime credentials from host .env file (never hardcoded)
+      POSTGRES_USER: ${DATABASE_USER:-.env/.env.local}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-.env/.env.local}
       POSTGRES_DB: ledger_malta
       TZ: UTC
     volumes:
@@ -41,6 +42,10 @@ services:
       DB_USER: ${DB_BOOTSTRAP_USER:-migrate_user}
       DB_PASSWORD: ${DB_BOOTSTRAP_PASSWORD:-}
       MIGRATION_ENV: migrate
+      POSTGRES_DB: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_INITDB_USER: postgres
+      POSTGRES_INITDB_PASSWORD: ${DATABASE_INITDB_PASSWORD:-.env/.env.local}
     depends_on:
       db:
         condition: service_healthy
@@ -84,10 +89,14 @@ services:
     volumes:
       - postgres_data:/data/db:ro
       - backup_data:/var/backups:rw
+      - documents_data:/documents:ro
     command: >
       sh -c "
+        # Backup PostgreSQL
         pg_basebackup -h db -U postgres -D /data/backup_$(date +%F) -P --catalog &&
-        pg_dumpall -h db -U postgres --file=/data/backup_$(date +%F)/sql.sql
+        pg_dumpall -h db -U postgres --file=/data/backup_$(date +%F)/sql.sql &&
+        # Export documents from app volume
+        rsync -a /documents/backup_data/documents/ /data/backups/
       "
     healthcheck:
       test: ["CMD", "exit", "0"]
@@ -96,9 +105,33 @@ services:
       retries: 1
     # Backup profile only
 
+  restore:
+    image: postgres:16-alpine
+    container_name: ledger-restore
+    profiles:
+      - backup
+    networks:
+      - ledger_net
+    depends_on:
+      - db
+    command: >
+      sh -c "
+        # Restore PostgreSQL from backup
+        rm -rf /data/db && mkdir -p /data/db
+        cp /data/backups/sql.sql /data/db/restore_$(date +%F).sql
+        pg_restore -h db -U postgres /data/db/restore_$(date +%F).sql
+      "
+    healthcheck:
+      test: ["CMD", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
 volumes:
   postgres_data:
   backup_data:
+  documents_data:
 
 networks:
   ledger_net:

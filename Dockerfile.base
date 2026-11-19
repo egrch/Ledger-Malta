@@ -16,11 +16,16 @@ COPY tsconfig.json ./
 # Install production-only dependencies (clean cache)
 RUN npm ci --only=production || npm install --only=production
 
-# Ensure react-dom is explicitly included (required for React hooks in client components)
-RUN npm install react-dom
+# Ensure critical React and Material UI packages are included
+# Required for SSR, client components with hooks, and icons
+# Using --legacy-peer-deps to resolve MUI v6/v9 conflicts
+RUN npm install react-dom @mui/icons-material @mui/material-nextjs --legacy-peer-deps
 
 # Install full dependency tree to ensure all types available in runtime
-RUN npm install
+# Note: This command uses package.json deps; legacy peer deps resolves conflicts
+RUN npm install --legacy-peer-deps 2>/dev/null || npm install
+
+# No hardcoded credentials - runtime .env mounted at deployment time only
 
 # Copy source code
 COPY . .

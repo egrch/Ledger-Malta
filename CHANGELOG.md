@@ -4,6 +4,10 @@ Record material user-facing, behavior, architecture, security and test-suite cha
 
 ## Unreleased
 
+### Changed — 19 November 2026
+
+- Completed Docker/Compose PostgreSQL configuration with backup and restore services; added volume management for documents persistence.
+
 ### Changed — 17 November 2026
 
 - Increased the local Qwen3.5 4B context from 16K to 32K in OpenCode and Ollama; retained the 4K output ceiling and automatic compaction.

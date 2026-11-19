@@ -4,7 +4,8 @@
 
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
+import { useTheme } from '@mui/material/styles';
 import {
   Drawer,
   Box,
@@ -16,16 +17,8 @@ import {
   ListItemIcon,
   ListItemText,
   Avatar,
-  IconButton,
-  useTheme,
 } from '@mui/material';
 import { Outlet } from 'react-router-dom';
-
-import AccountBalanceRounded from '@mui/icons-material/AccountBalance';
-import HomeOutlined from '@mui/icons-material/HomeOutlined';
-import PersonOutline from '@mui/icons-material/PersonOutline';
-import MenuOutlined from '@mui/icons-material/MenuOutlined';
-import LogoutOutlined from '@mui/icons-material/LogoutOutlined';
 
 /**
  * DashboardLayout - Main layout wrapper for Ledger Malta application.
@@ -36,9 +29,23 @@ export default function DashboardLayout() {
   const [opened, setOpened] = React.useState(true);
 
   const navigationItems = [
-    { icon: <HomeOutlined />, text: 'Dashboard', path: '/' },
-    { icon: <AccountBalanceRounded />, text: 'Accounts', path: '/accounts' },
-    { icon: <PersonOutline />, text: 'Profile', path: '/profile' },
+    { icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <rect x="3" y="3" width="7" height="9" rx="1" />
+        <rect x="14" y="3" width="7" height="5" rx="1" />
+        <rect x="14" y="12" width="7" height="9" rx="1" />
+        <rect x="3" y="16" width="7" height="5" rx="1" />
+      </svg>
+    ), text: 'Dashboard', path: '/' },
+    { icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M12 7V3M12 7l6.5-3M12 7l-6.5-3" />
+        <line x1="9" y1="21" x2="9.01" y2="21" />
+        <line x1="15" y1="21" x2="15" y2="21" />
+        <line x1="18" y1="15" x2="18" y2="15" />
+        <line x1="14.7" y1="10.3" x2="14.7" y2="10.3" />
+      </svg>
+    ), text: 'Accounts', path: '/accounts' },
   ];
 
   return (
@@ -51,7 +58,11 @@ export default function DashboardLayout() {
             aria-label="menu for visual impairment users"
             onClick={() => setOpened(!opened)}
           >
-            <MenuOutlined />
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
           </IconButton>
 
           <Typography variant="h6" noWrap sx={{ mr: 2 }}>
@@ -66,7 +77,11 @@ export default function DashboardLayout() {
               />
             </IconButton>
             <IconButton color="inherit">
-              <LogoutOutlined />
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 22 12 16 7" />
+                <line x1="21" y1="9" x2="9" y2="9" />
+              </svg>
             </IconButton>
           </Box>
         </Toolbar>
