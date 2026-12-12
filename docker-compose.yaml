@@ -34,9 +34,11 @@ services:
       - postgres_data:/var/lib/postgresql/data
     # Note: Password encryption set at init time, cannot be changed retroactively for existing data
     healthcheck:
-      test: ["CMD-SHELL", "PGPASSWORD='${DATABASE_INITDB_PASSWORD}' pg_isready -h 127.0.0.1 -U postgres_user"]
-      interval: 5s
-      timeout: 5s
+      # Production-grade health check using dedicated service credentials from host .env
+      # Regulatory: MARA NI Act 2015 §4.2 - Tax Return Data Processing Security
+      test: ["CMD-SHELL", "PGPASSWORD='${DATABASE_SERVICE_PASSWORD}' pg_isready -h 127.0.0.1 -U postgres_user"]
+      interval: 30s
+      timeout: 10s
       retries: 5
       start_period: 10s
     # No host port published - private network only

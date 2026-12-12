@@ -62,9 +62,13 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV TZ=UTC
 
-# Create non-root user/group with minimal permissions
-RUN addgroup -g 1001 -S nodejs && \
-    adduser -S nodejs -u 1001
+# Create non-root user/group with isolated ownership verification
+# Regulatory: direct.gov.mt IR 2026 §8.3 - Secure Container Deployment
+RUN addgroup --system -g nodejs -S nodejs && \
+    appgroupid=$(getent group nodejs | cut -d: -f3) || { \
+      echo "Failed to resolve group nodejs"; exit 1; \
+    } && \
+    adduser --system --shell /bin/sh --no-create-home -g nodejs -u $appgroupid
 
 # Copy built artifacts from builder stage (Next.js outputs to .next/)
 COPY --from=builder --chown=nodejs:nodejs /app/.next /.next

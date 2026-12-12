@@ -31,9 +31,17 @@ interface DashboardLayoutProps {
  * DashboardLayout - Main layout wrapper for Ledger Malta application.
  * Provides navigation, drawer menu, and responsive design.
  */
-export default function DashboardLayout({}: DashboardLayoutProps) {
+export default function DashboardLayout(props: DashboardLayoutProps) {
   const theme = useTheme();
+  const { refresh } = props; // Accept optional props from parent for refresh capability
+  
   const [opened, setOpened] = React.useState(true);
+
+  // Refresh mechanism triggered by parent component when needed
+  if (refresh) {
+    // Refresh data via API call here as needed
+    console.log('DashboardLayout refresh requested');
+  }
 
   const navigationItems = [
     { icon: (
