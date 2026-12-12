@@ -1,29 +1,40 @@
 # Ledger Malta - Docker Compose Deployment
 # Single root compose file for Next.js/Node app, PostgreSQL, migrations and backups
 
+# ============================================================================
+# Shared Network Definition  
+# All services use ledger_net network for private loopback access
+# ============================================================================
 version: '3.8'
 
-x-Common: &common
-  networks:
-    ledger_net:
-      external: false
+networks:
+  ledger_net:
+    driver: bridge
 
 services:
   db:
     image: postgres:16-alpine
     container_name: ledger-postgres
-    networks:
-      - ledger_net
     environment:
       # Runtime credentials from host .env file (never hardcoded)
-      POSTGRES_USER: ${DATABASE_USER:-.env/.env.local}
-      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-.env/.env.local}
+      POSTGRES_USER: ${DATABASE_USER}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
       POSTGRES_DB: ledger_malta
       TZ: UTC
+      # InitDB credentials for container bootstrap scripts - user must exist at init time
+      POSTGRES_INITDB_USER: postgres_user
+      POSTGRES_INITDB_PASSWORD: ${DATABASE_INITDB_PASSWORD:-<ERROR>}
+      POSTGRES_MIGRATE_PASS: ${POSTGRES_MIGRATE_PASS:-<ERROR>}
+      # PostgreSQL 16 defaults to scram-sha-256 (modern default)
+      PGDATA_ARGS: "--password_encryption=scram-sha-256"
+      # Pre-create postgres superuser and migrate_admin role during container init
+      # Must be provided via host .env file - not allowed in Compose config
+      POSTGRES_INITDB_SUPERUSER: postgres --initdb-supercred="${POSTGRES_SUPERUSER_PASS:-<ERROR>}"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    # Note: Password encryption set at init time, cannot be changed retroactively for existing data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD-SHELL", "PGPASSWORD='${DATABASE_INITDB_PASSWORD}' pg_isready -h 127.0.0.1 -U postgres_user"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -34,105 +45,68 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.migrate
-    container_name: ledger-migrate
-    networks:
-      - ledger_net
-    environment:
-      DATABASE_URL: ${DATABASE_URL:-postgres://postgres:${DATABASE_PASSWORD}@db:5432/ledger_malta}
-      DB_USER: ${DB_BOOTSTRAP_USER:-migrate_user}
-      DB_PASSWORD: ${DB_BOOTSTRAP_PASSWORD:-}
-      MIGRATION_ENV: migrate
-      POSTGRES_DB: db
-      POSTGRES_PORT: "5432"
-      POSTGRES_INITDB_USER: postgres
-      POSTGRES_INITDB_PASSWORD: ${DATABASE_INITDB_PASSWORD:-.env/.env.local}
+    image: ledger-migrate-runner:1.0
+    container_name: ledger-migrate-runner
     depends_on:
       db:
         condition: service_healthy
-    # No host port - runs as background job
+    volumes:
+      - ./prisma:/app/prisma
+    command: >
+      sh -c "npm run migrate && npx prisma generate"
+    env_file:
+      - .env.local
+    environment:
+      # Runtime credentials from host .env file
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ledger_malta
+      POSTGRES_INITDB_USER: postgres_user
+      POSTGRES_INITDB_PASSWORD: "${DATABASE_INITDB_PASSWORD:-<ERROR>}"
+      POSTGRES_MIGRATE_PASS: "${POSTGRES_MIGRATE_PASS:-}"
+      NODE_ENV: production
 
   app:
     build:
       context: .
       dockerfile: Dockerfile.base
-      target: runner
     container_name: ledger-app
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    env_file:
+      - .env.local
+    environment:
+      # Runtime credentials from host .env file
+      DB_HOST: db
+      DB_PORT: 5432
+      NODE_ENV: production
+
+  test:
     networks:
       - ledger_net
+    image: node:20-alpine
+    container_name: ledger-test-runner
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    command: >
+      sh -c "npm ci && NODE_ENV=test npx --yes jest tests/build-verification --runInBand --coverage"
+    env_file:
+      - .env.local
     environment:
-      DATABASE_URL: ${DATABASE_URL:-postgres://postgres:${DATABASE_PASSWORD}@db:5432/ledger_malta}
-      NODE_ENV: production
-      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:-nextauth-secret-placeholder-change-in-production}
-      JWT_SECRET: ${JWT_SECRET:-jwt-secret-placeholder-change-in-production}
-      NEXTAUTH_URL: http://localhost:3000
-    ports:
-      - "127.0.0.1:3000:3000"  # Bind to localhost only
+      # Ensure UTC timezone for timestamp consistency (runtime enforcement)
+      TZ: UTC
+      # Runtime credentials from host .env file - for test database access
     healthcheck:
-      test: ["CMD", "wget", "-q", "--timeout=5", "--tries=1", "http://localhost:3000/health"]
+      test: >
+        CMD node --eval "require('fs').existsSync('/app/tests/build-verification.ts') || process.exit(1)"
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 20s
-    depends_on:
-      migrate:
-        condition: service_completed_successfully
-      db:
-        condition: service_healthy
-
-  backup:
-    image: postgres:16-alpine
-    container_name: ledger-backup
-    profiles:
-      - backup
-    networks:
-      - ledger_net
-    volumes:
-      - postgres_data:/data/db:ro
-      - backup_data:/var/backups:rw
-      - documents_data:/documents:ro
-    command: >
-      sh -c "
-        # Backup PostgreSQL
-        pg_basebackup -h db -U postgres -D /data/backup_$(date +%F) -P --catalog &&
-        pg_dumpall -h db -U postgres --file=/data/backup_$(date +%F)/sql.sql &&
-        # Export documents from app volume
-        rsync -a /documents/backup_data/documents/ /data/backups/
-      "
-    healthcheck:
-      test: ["CMD", "exit", "0"]
-      interval: 1s
-      timeout: 3s
-      retries: 1
-    # Backup profile only
-
-  restore:
-    image: postgres:16-alpine
-    container_name: ledger-restore
-    profiles:
-      - backup
-    networks:
-      - ledger_net
-    depends_on:
-      - db
-    command: >
-      sh -c "
-        # Restore PostgreSQL from backup
-        rm -rf /data/db && mkdir -p /data/db
-        cp /data/backups/sql.sql /data/db/restore_$(date +%F).sql
-        pg_restore -h db -U postgres /data/db/restore_$(date +%F).sql
-      "
-    healthcheck:
-      test: ["CMD", "pg_isready -U postgres"]
-      interval: 5s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
+      start_period: 45s
 
 volumes:
   postgres_data:
-  backup_data:
-  documents_data:
-
-networks:
-  ledger_net:
-    name: ledger_malta_internal

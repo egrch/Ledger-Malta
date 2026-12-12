@@ -38,7 +38,7 @@ export default function PnL() {
   }
 
   return (
-    <DashboardLayout refresh={refresh}>
+    <DashboardLayout>
       <Box sx={{ p: 4 }}>
         <Typography variant="h4" gutterBottom>
           Profit & Loss Statement

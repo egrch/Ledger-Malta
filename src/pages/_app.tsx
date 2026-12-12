@@ -3,21 +3,25 @@
 import React, { useEffect } from 'react';
 import type { AppProps } from 'next/app';
 import { ThemeProvider, CssBaseline } from '@mui/material';
-import { appWithTheme } from '../theme';
+import { AppProvider } from '../app/context/AppContext';
+import theme from '../theme';
 
 function MyApp({ Component, pageProps }: AppProps) {
   useEffect(() => {
-    // Store timestamp in UTC when first accessed
+    // Client-only: Store timestamp in UTC when first accessed
+    if (typeof window === 'undefined') return;
     const lastModified = new Date(new Date().toUTCString());
     localStorage.setItem('lm_lastModified', lastModified.toISOString());
   }, []);
 
   return (
-    <ThemeProvider {...appWithTheme}>
+    <ThemeProvider theme={theme}>
       <CssBaseline />
-      <Component {...pageProps} />
+      <AppProvider>
+        <Component {...pageProps} />
+      </AppProvider>
     </ThemeProvider>
   );
 }
 
-export default appWithTheme(MyApp);
+export default MyApp;

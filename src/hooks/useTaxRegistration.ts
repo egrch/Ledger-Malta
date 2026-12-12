@@ -31,12 +31,12 @@ export function useTaxRegistration(nino?: string, tfn?: string) {
       return
     }
 
-    const ninoPattern = /^[0-9]{5,}[A-Z]{1}$|^?[0-9]{8,}$/ // Typical NINO patterns
+    const ninoPattern = /^[0-9]{5,}[A-Z]{1}$|^[0-9]{8}$/ // Typical NINO patterns - 5+ digits + letter or 8 digits
     setState(prev => ({ ...prev, ninoValid: ninoPattern.test(nino) }))
 
     // NINO-based VAT check (HMRC registers VAT with TIN reference)
     const vatWithNino = `INVO*${nino.toUpperCase()}***`
-    setState(prev => ({ ...prev, vatRegistered: vatWithNino }))
+    setState(prev => ({ ...prev, vatRegistered: true }))
 
   }, [nino])
 

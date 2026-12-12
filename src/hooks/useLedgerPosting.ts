@@ -112,8 +112,8 @@ export function useLedgerPosting() {
       const storedEntries: PostingEntry[] | null = JSON.parse(
         localStorage.getItem(STORAGE_KEY) || '[]'
       )
-      const existingPeriod = state.periods.find(p => p.year === year && p.month === month)
-
+      const existingPeriod = state.periods.find(p => p.year === year && p.month === month) || null
+      
       setState(prev => ({
         ...prev,
         currentPeriod: storedEntries && storedEntries.length > 0 ? existingPeriod : {
@@ -166,21 +166,29 @@ export function useLedgerPosting() {
     // Determine posting timestamp (current UTC time)
     const postedAt = new Date().toISOString()
 
+    const baseEntry = { ...entryData, localDate }
     const newEntry: PostingEntry = {
       id,
-      date: localDate,  // Display in browser-local timezone
-      ...entryData,
+      date: localDate,  // Display in browser-local timezone (overrides entryData.date)
+      localDate,  // Explicitly include localDate for type compliance
+      description: baseEntry.description,
+      category: baseEntry.category,
+      amount: baseEntry.amount,
+      isDebit: baseEntry.isDebit,
       periodId: currentPeriod.year.toString() + (currentPeriod.month ? '-' + currentPeriod.month : ''),
-      postedAt,
+      postedAt: new Date(postedAt),  // Convert string to Date
     }
+
+    // Capture current state before calling setState
+    const currentEntries = [...state.entries]
 
     setState(prev => ({
       ...prev,
       entries: [newEntry, ...prev.entries],
     }))
 
-    // Persist to localStorage
-    const updatedEntries = [...prev.entries, newEntry]
+    // Persist to localStorage using captured entries (not prev from setState callback)
+    const updatedEntries = [...currentEntries, newEntry]
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedEntries))
     localStorage.setItem(PERIOD_KEY, currentPeriod.year.toString() + (currentPeriod.month ? '-' + currentPeriod.month : ''))
 
@@ -230,7 +238,7 @@ export function useLedgerPosting() {
     )
     
     const totalDebits = filteredEntries.reduce((sum, e) => sum + (e.isDebit ? Math.abs(e.amount) : 0), 0)
-    const totalCredits = filteredEntries.reduce((sum, e) => sum + (e.isCredit ? Math.abs(e.amount) : 0), 0)
+    const totalCredits = filteredEntries.reduce((sum, e) => sum + (e.isDebit ? 0 : Math.abs(e.amount)), 0)
 
     return { totalDebits, totalCredits }
   }, [state.entries])

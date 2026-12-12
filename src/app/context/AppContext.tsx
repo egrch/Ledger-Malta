@@ -83,10 +83,16 @@ interface AppContextValue {
   addFinancialValue: (key: string, amount: number) => void;
   subtractFinancialValue: (key: string, amount: number) => void;
   
+  // Transaction state
+  transactions: TransactionData[];
+  setTransaction: (transaction: TransactionData) => void;
+  removeTransaction: (index: number) => void;
+  
   // Owner authentication
   isAuthenticated: boolean;
   refreshAuth: () => Promise<void>;
   owner?: string | null;
+  error?: string | null;
 }
 
 const AppContext = createContext<AppContextValue | undefined>(undefined);
@@ -124,10 +130,16 @@ function roundValue(value: number): number {
  */
 function initTimestamps(): Timestamp[] {
   try {
+    // Client-only check - localStorage not available during SSR
+    if (typeof window === 'undefined') return DEFAULT_STATE.timestamps;
     const stored = localStorage.getItem(STORAGE_KEYS.TIMESTAMPS);
     if (stored) {
-      const parsed = JSON.parse(stored);
-      return Array.isArray(parsed) ? parsed : DEFAULT_STATE.timestamps;
+      // Parse and convert Date objects to Timestamp interface
+      const parsed: any = JSON.parse(stored);
+      if (Array.isArray(parsed)) {
+        return parsed.map((ts: any) => ({ date: (ts as Date), isUTCStored: true }));
+      }
+      return DEFAULT_STATE.timestamps;
     }
   } catch (e) {
     console.error('Failed to load timestamps from storage:', e);
@@ -140,6 +152,8 @@ function initTimestamps(): Timestamp[] {
  */
 function initFinancials(): Record<string, FinancialState> {
   try {
+    // Client-only check - localStorage not available during SSR
+    if (typeof window === 'undefined') return DEFAULT_STATE.financials;
     const stored = localStorage.getItem(STORAGE_KEYS.FINANCIALS);
     if (stored) {
       const parsed = JSON.parse(stored);
@@ -156,6 +170,8 @@ function initFinancials(): Record<string, FinancialState> {
  */
 function initOwnerAuth(): OwnerAuth | null {
   try {
+    // Client-only check - localStorage not available during SSR
+    if (typeof window === 'undefined') return null;
     const stored = localStorage.getItem(STORAGE_KEYS.OWNER_AUTH);
     if (stored) {
       const parsed = JSON.parse(stored);
@@ -172,15 +188,48 @@ function initOwnerAuth(): OwnerAuth | null {
  */
 function initLastModified(): Timestamp {
   try {
+    // Client-only check - localStorage not available during SSR
+    if (typeof window === 'undefined') return { date: new Date(new Date().toUTCString()), isUTCStored: true } as Timestamp;
     const stored = localStorage.getItem(STORAGE_KEYS.LAST_MODIFIED);
     if (stored) {
-      return JSON.parse(stored);
+      // Parse and handle ISOString format (what localStorage stores for Dates)
+      let parsed: any;
+      try {
+        parsed = JSON.parse(stored);
+      } catch (e) {
+        console.error('Failed to parse last modified from storage:', e);
+        return { date: new Date(new Date().toUTCString()), isUTCStored: true } as Timestamp;
+      }
+      
+      // localStorage stores Date as ISOString, which when parsed is a string
+      // or can also be stored as epoch number in some implementations
+      if (typeof parsed === 'string') {
+        // ISOString format like "2026-11-20T09:19:32.994Z"
+        return { date: new Date(parsed), isUTCStored: true };
+      } else if (typeof parsed === 'number') {
+        // Epoch number format (alternative storage format)
+        return { date: new Date(parsed as number), isUTCStored: true };
+      } else if (typeof parsed === 'object' && 'date' in parsed) {
+        // Object with date property - handle both string and number cases
+        const dateValue = parsed.date;
+        if (typeof dateValue === 'string') {
+          // ISOString stored as object.value string
+          return { date: new Date(dateValue), isUTCStored: true };
+        } else if (typeof dateValue === 'number') {
+          // Epoch number stored as object.value number
+          return { date: new Date(dateValue as number), isUTCStored: true };
+        } else if (dateValue instanceof Date) {
+          // Date object cast to Timestamp interface
+          return { date: dateValue as Date, isUTCStored: true };
+        }
+      }
     }
   } catch (e) {
     console.error('Failed to load last modified from storage:', e);
   }
   
-  const nowUTC = new Date(new Date().toUTCString());
+  // Parse stored timestamp - convert Date object to Timestamp interface
+  let nowUTC = new Date(new Date().toUTCString());
   return { date: nowUTC, isUTCStored: true };
 }
 
@@ -188,6 +237,8 @@ function initLastModified(): Timestamp {
  * Update last modified timestamp.
  */
 function updateLastModified(timestamp: Timestamp): void {
+  // Client-only - localStorage not available during SSR
+  if (typeof window === 'undefined') return;
   localStorage.setItem(STORAGE_KEYS.LAST_MODIFIED, JSON.stringify(timestamp));
 }
 
@@ -337,8 +388,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           }));
         },
         
+        transactions,
+        setTransaction,
+        removeTransaction,
+        
         isAuthenticated: ownerAuth?.isAuthenticated || false,
         refreshAuth,
+        error: ownerAuth?.error || null,
         owner: ownerAuth?.owner,
       }}
     >
@@ -382,7 +438,7 @@ export function useTimestamp() {
  * Hook for checking owner authentication status.
  */
 export function useOwnerAuth() {
-  const { isAuthenticated, refreshAuth, owner } = useApp();
+  const { isAuthenticated, refreshAuth, owner, error } = useApp();
   
-  return { isAuthenticated, refreshAuth, owner };
+  return { isAuthenticated, refreshAuth, owner, error };
 }

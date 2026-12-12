@@ -1,0 +1,297 @@
+// Ledger Malta Prisma Schema v5.x
+// Maps PostgreSQL schema with per-user isolation for migrations
+// UTC storage + browser-local display per SDLC requirements
+// All @map() decorators preserved for PostgreSQL column mapping
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// CORE LEDGER TABLES - PER-USER SCHEMA ISOLATION (user_* pattern)
+// ============================================================================
+
+model UserAccounts {
+  id         String   @id() // UUID primary key for PostgreSQL
+  accountId  String   @default("gen_random_uuid()")
+  userId     String   @unique // Reference to reports.users.id for user isolation
+  name       String
+  type       Int      // 0 = Master, 1 = Personal
+  isActive   Boolean   @default(true)
+  createdAt  DateTime @default(DateTime.now()) @map("TIMESTAMPTZ")
+  lastActivity  DateTime? @map("TIMESTAMPTZ")
+  accounts     Account[]
+
+  @@map("user_accounts")
+}
+
+model UserAccount {
+  id         String   @id() // Plural form for relationship type compatibility with Prisma v5.x
+  @@map("user_account") // Same table as UserAccounts
+}
+
+model Account {
+  id          String   @id()
+  accountId   String   @default("gen_random_uuid()")
+  name        String
+  userId      String   @unique // Reference to reports.users.id for user isolation
+  accountType Int      // 0 = Master, 1 = Personal
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(DateTime.now()) @map("TIMESTAMPTZ")
+  updatedAt   DateTime? @map("TIMESTAMPTZ") @default(DateTime.now())
+  lastActivity DateTime?
+  userAccounts UserAccount[]
+  transactions Transaction[]
+
+  @@map("accounts")
+}
+
+model Transaction {
+  id         String   @id() // Plural form for relationship type compatibility with Prisma v5.x
+  @@map("transaction") // Same table as Transactions
+}
+
+model LedgerEntries {
+  id            String    @id()
+  entryId       String    @default("gen_random_uuid()")
+  ledgerName    String
+  userId        String    @unique // Reference to reports.users.id for user isolation
+  activeLedger  Boolean   @default(true)
+  createdAt     DateTime  @default(DateTime.now()) @map("TIMESTAMPTZ")
+  updatedAt     DateTime? @map("TIMESTAMPTZ") @default(DateTime.now())
+  lastActivity  DateTime? @map("TIMESTAMPTZ")
+  userLedgers   UserLedger[]
+
+  @@map("ledger_entries")
+}
+
+model LedgerEntry {
+  id          String   @id() // Plural form for relationship type compatibility with Prisma v5.x
+  @@map("ledger_entry") // Same table as LedgerEntries
+}
+
+model UserLedger {
+  id           String    @id()
+  entryId      String    @default("gen_random_uuid()")
+  ledgerName   String
+  userId       String    @unique // Reference to reports.users.id for user isolation
+  isActive     Boolean   @default(true)
+  createdAt    DateTime @default(DateTime.now()) @map("TIMESTAMPTZ")
+  updatedAt    DateTime? @map("TIMESTAMPTZ") @default(DateTime.now())
+  lastActivity DateTime?
+  entries      LedgerEntry[]
+
+  @@map("user_ledgers")
+}
+
+model LedgerEntry {
+  id          String   @id()
+  entryId     String   @default("gen_random_uuid()")
+  name        String
+  userId      String   @unique // Reference to reports.users.id for user isolation
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(DateTime.now()) @map("TIMESTAMPTZ")
+  updatedAt   DateTime? @map("TIMESTAMPTZ") @default(DateTime.now())
+  lastActivity DateTime?
+  userEntries  UserEntry[]
+
+  @@map("ledger_entries")
+}
+
+model UserEntry {
+  id           String   @id()
+  entryId      String   @default("gen_random_uuid()")
+  ledgerName   String
+  userId       String   @unique // Reference to reports.users.id for user isolation
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(DateTime.now()) @map("TIMESTAMPTZ")
+  updatedAt    DateTime? @map("TIMESTAMPTZ") @default(DateTime.now())
+  lastActivity DateTime?
+  entries      LedgerEntry[]
+
+  @@map("user_entries")
+}
+
+model Users {
+  id             String            @id()
+  username       String
+  passwordHash   String
+  email          String?
+  isActive       Boolean           @default(true)
+  createdAt      DateTime @default(DateTime.now()) @map("TIMESTAMPTZ")
+  updatedAt      DateTime?         @map("TIMESTAMPTZ") @default(DateTime.now())
+  lastLogin      DateTime?
+  userAccessGrants   UserAccessGrant[]
+
+  @@map("users")
+}
+
+model AccessPermission {
+  id           String              @id()
+  permissionId String              @default("gen_random_uuid()")
+  name         String
+  description  String?
+  createdAt    DateTime @default(DateTime.now()) @map("TIMESTAMPTZ")
+  userAccounts UserAccount[]
+
+  @@map("access_permissions")
+}
+
+model PermissionGroup {
+  id             String   @id()
+  groupId        String   @default("gen_random_uuid()")
+  name           String
+  description    String?
+  actions        Action[]
+  createdAt      DateTime @default(DateTime.now()) @map("TIMESTAMPTZ")
+
+  @@map("permission_groups")
+}
+
+model Action {
+  id          String   @id()
+  actionId    String   @default("gen_random_uuid()")
+  name        String
+  description String?
+  createdAt   DateTime @default(DateTime.now()) @map("TIMESTAMPTZ")
+
+  @@map("actions")
+}
+
+model SchemaOwnership {
+  id           String              @id()
+  ownerId      String              @default("gen_random_uuid()")
+  userId       String   @unique // Reference to reports.users.id for user isolation
+  schemaName   String
+  createdAt    DateTime @default(DateTime.now()) @map("TIMESTAMPTZ")
+  updatedAt    DateTime?           @map("TIMESTAMPTZ") @default(DateTime.now())
+
+  @@map("schema_ownership")
+}
+
+model UserAccessGrants {
+  id             String              @id()
+  userId         String   @unique // Reference to reports.users.id for user isolation
+  userName       String   @unique // Reference to users.username for uniqueness
+  schemaName     String
+  permissions    AccessPermission[]
+  createdAt      DateTime            @default(DateTime.now()) @map("TIMESTAMPTZ")
+  updatedAt      DateTime?           @map("TIMESTAMPTZ") @default(DateTime.now())
+
+  @@map("user_access_grants")
+}
+
+model UserAccessGrant {
+  id              String   @id() // Plural form for relationship type compatibility with Prisma v5.x
+  @@map("user_access_grant") // Same table as UserAccessGrants
+}
+
+model Transactions {
+  id              String   @id()
+  transactionId   String   @default("gen_random_uuid()")
+  accountName     String
+  userId          String   @unique // Reference to reports.users.id for user isolation
+  type            Int      // 0 = Debit, 1 = Credit
+  amount          Decimal  @map("NUMERIC(18,6)")
+  balance         Decimal  @map("NUMERIC(18,6)") @default("0.000000")
+  dateOnly        String   @map("DATE") // Date-only for accounting periods
+  description     String?
+  createdAt       DateTime @default(DateTime.now()) @map("TIMESTAMPTZ")
+  updatedAt       DateTime? @map("TIMESTAMPTZ") @default(DateTime.now())
+
+  @@map("transactions")
+}
+
+model Transaction {
+  id             String   @id() // Plural form for relationship type compatibility with Prisma v5.x
+  @@map("transaction") // Same table as Transactions
+}
+
+model Reports {
+  id        String   @id()
+  reportId  String   @default("gen_random_uuid()")
+  name      String
+  type      Int      // 0 = Trial Balance, 1 = Profit & Loss, etc.
+  isActive  Boolean  @default(true)
+  userId    String   @unique // Reference to reports.users.id for user isolation
+  createdAt DateTime @map("TIMESTAMPTZ") @default(DateTime.now())
+  updatedAt DateTime? @map("TIMESTAMPTZ") @default(DateTime.now())
+  report   Report[]
+
+  @@map("reports")
+}
+
+model Report {
+  id             String   @id()
+  reportId       String   @default("gen_random_uuid()")
+  reportName     String
+  reportType     Int      // 0 = Trial Balance, 1 = Profit & Loss, etc.
+  userId         String   @unique // Reference to reports.users.id for user isolation
+  isActive       Boolean  @default(true)
+  dateRange      DateOnly? // Start and End dates for the report period
+  createdAt      DateTime @map("TIMESTAMPTZ") @default(DateTime.now())
+  updatedAt      DateTime? @map("TIMESTAMPTZ") @default(DateTime.now())
+  ledgerEntries  LedgerEntry[]
+
+  @@map("reports")
+}
+
+model ReportType {
+  id          String   @id()
+  reportTypeId String   @default("gen_random_uuid()")
+  name        String
+  description String?
+  createdAt   DateTime @default(DateTime.now()) @map("TIMESTAMPTZ")
+
+  @@map("report_types")
+}
+
+model DateRange {
+  id           String   @id()
+  reportId     String   @default("gen_random_uuid()")
+  startDate    String   @map("DATE") // Start date for the report period
+  endDate      String   @map("DATE") // End date for the report period
+  createdAt    DateTime @default(DateTime.now()) @map("TIMESTAMPTZ")
+
+  @@map("date_ranges")
+}
+
+// ============================================================================
+// SYSTEM & ADMIN TABLES - GLOBAL (no user isolation)
+// ============================================================================
+
+model SystemUsers {
+  id             String   @id()
+  username       String
+  email          String?
+  passwordHash   String
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @map("TIMESTAMPTZ") @default(DateTime.now())
+  lastLogin      DateTime?
+
+  @@map("system_users")
+}
+
+model SystemRoles {
+  id            String   @id()
+  roleId        String   @default("gen_random_uuid()")
+  name          String
+  description   String?
+  createdAt     DateTime @default(DateTime.now()) @map("TIMESTAMPTZ")
+
+  @@map("system_roles")
+}
+
+model SystemRoleUser {
+  id           String   @id()
+  roleId       String   @default("gen_random_uuid()")
+  userId       String   @default("gen_random_uuid()")
+  createdAt    DateTime @default(DateTime.now()) @map("TIMESTAMPTZ")
+
+  @@map("system_role_users")
+}

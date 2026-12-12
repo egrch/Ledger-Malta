@@ -70,10 +70,10 @@ export function TaxCalculator({ income, weeklyIncome }: TaxCalculatorProps) {
       // National Insurance calculations
       if (income && income >= 0) {
         const niResult = calculateNationalInsurance(income as number)
-        setCalculationState({ ...calculationState, niContribution: niResult.amount })
+        setCalculationState({ ...calculationState, niContribution: niResult })
         setCalculationState(prev => ({
           ...prev,
-          message: `NI calculated for £${(niResult.amount).toFixed(2)} at ${niResult.rate}% rate`
+          message: `NI calculated for £${niResult.toFixed(2)}`
         }))
       } else {
         setCalculationState(prev => ({ ...prev, message: 'Enter a valid income amount' }))
@@ -81,11 +81,11 @@ export function TaxCalculator({ income, weeklyIncome }: TaxCalculatorProps) {
 
       // VAT calculation (standard 20% on taxable supply)
       if (income && income >= 0) {
-        const vatResult = calculateVat(income as number, 0.2)
+        const vatResult = calculateVat(income as number)
         setCalculationState(prev => ({
           ...prev,
-          vatAmount: vatResult.total,
-          message: `${prev.message} | VAT calculated for £${vatResult.amount.toFixed(2)} at ${vatResult.rate}% rate`
+          vatAmount: vatResult,
+          message: `${prev.message} | VAT calculated for £${vatResult.toFixed(2)}`
         }))
       }
 
@@ -102,7 +102,7 @@ export function TaxCalculator({ income, weeklyIncome }: TaxCalculatorProps) {
     setCalculationState({ niContribution: 0, vatAmount: 0, status: 'info', message: '' })
   }
 
-  const getStatusColor = (status: CalculationStatus): string => {
+  const getStatusColor = (status: CalculationStatus): 'success' | 'warning' | 'error' | 'info' => {
     switch (status) {
       case 'success':
         return 'success'
@@ -131,17 +131,23 @@ export function TaxCalculator({ income, weeklyIncome }: TaxCalculatorProps) {
   const handleInputChange = (field: keyof TaxCalculatorProps, value: string) => {
     let parsedValue: number | undefined
     if (field === 'income') {
-      parsedValue = parseFloat(value) || 0
+      const val = parseFloat(value)
+      if (!isNaN(val) && !Number.isNaN(Number.isFinite(val))) {
+        parsedValue = Number(val) as number
+      }
     } else if (field === 'weeklyIncome') {
       const numValue = parseFloat(value)
       const weekCount = parseInt(value, 10)
-      parsedValue = numValue * weekCount
+      const calculated = numValue * weekCount
+      if (!isNaN(calculated)) {
+        parsedValue = calculated as number
+      }
     }
 
     setCalculationState(prev => ({ ...prev, status: 'warning', message: `Calculating for ${field === 'income' ? value : 'Weekly income: ' + value}...` }))
     
-    if (!isNaN(parsedValue)) {
-      performCalculations(parsedValue, parsedValue / 52)
+    if (parsedValue !== undefined && !Number.isNaN(parsedValue)) {
+      performCalculations(parsedValue as number, parsedValue / 52)
     } else {
       setCalculationState(prev => ({ ...prev, status: 'info', message: 'Enter a valid amount' }))
     }
@@ -224,7 +230,7 @@ export function TaxCalculator({ income, weeklyIncome }: TaxCalculatorProps) {
                 </Typography>
               </Box>
               <Box sx={{ mt: 1, fontSize: '0.875rem', color: 'textSecondary' }}>
-                Based on £{income} taxable income at {calculateNationalInsurance(income as number).rate}% rate
+                Based on £{income} taxable income at £{calculateNationalInsurance(income as number).toFixed(2)} NI contribution
               </Box>
             </Grid>
 

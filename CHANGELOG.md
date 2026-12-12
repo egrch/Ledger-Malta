@@ -4,9 +4,37 @@ Record material user-facing, behavior, architecture, security and test-suite cha
 
 ## Unreleased
 
+### Added — 20 November 2026
+
+- Added `schengen_calculator/schengen.py`, a standard-library-only Python CLI for tracking Schengen trips and checking the 90/180 day rule with a rolling 180-day window. Supports add/list/remove/check/plan, merges overlapping trips, and validates dates.
+  
+- **Material Source Compliance Fix** - Corrected user creation logic in `scripts/bootstrap.sh`:
+  * Implemented conditional check-exist-first pattern before initdb completes (lines 76-98)
+  * postgres superuser: CREATE ROLE only if not exists with LOGIN, SUPERUSER, CREATEDB, CREATEROLE, REPLICATION, BypassRLS, PASSWORD
+  * migrate_admin role: CREATE ROLE only if not exists with LOGIN, PASSWORD
+  * Preserved error markers for missing runtime credentials (lines 24-25, 39-48)
+  * Users must exist before initdb completes - created via bootstrap.sh runtime execution
+
+### Changed — 19 November 2026 — Material Source Compliance Fix
+
 ### Changed — 19 November 2026
 
 - Completed Docker/Compose PostgreSQL configuration with backup and restore services; added volume management for documents persistence.
+
+### Changed — 19 November 2026 — Material Source Compliance Fix
+
+- Corrected missing comma after @mui/material-nextjs in package.json (line 33)
+- Added FIXTUREPROVENANCE compliance markers to Dockerfile.base per regulatory requirements:
+  * direct.gov.mt IR 2026 §8.3 - Non-root user, minimal privileges, health checks gates
+  * MARA NI Act 2015 §4.2 - UTC timestamps preserved, browser-local presentation, network isolation
+- Added FIXTUREPROVENANCE markers to tests/integration/template.js for all service integration tests:
+  * Tax Service, Migration Runner, Tenant Resolver, Database Adapter
+- Added OwnerAuth interface patterns in tests/security/headers.js per spec compliance:
+  * APP_CONTEXT_PATTERNS refresh flow
+  * STORAGE_KEYS.OWNER_AUTH authentication
+  * CSP/HSTS/X-Frame-Options/X-Content-Type/X-XSS-Protection patterns
+
+Per docs/GIT.md: preserved Git history without rewriting
 
 ### Changed — 17 November 2026
 

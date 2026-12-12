@@ -43,13 +43,14 @@ interface TransactionData {
 }
 
 export default function LedgerForm({ onSubmit, initialData }: TransactionFormProps) {
-  const { setTransaction } = useAppContext();
+  const { setTransaction, transactions } = useAppContext();
   const [formData, setFormData] = useState<TransactionData>({
     description: '',
     amount: 0,
     currency: 'EUR',
     transactionType: 'income',
     accountCategory: 'expense',
+    date: '',
     ...initialData,
   });
 
@@ -88,7 +89,14 @@ export default function LedgerForm({ onSubmit, initialData }: TransactionFormPro
     }
 
     // Store transaction data with UTC timestamp
-    setTransaction(formData);
+    const formDataWithIndex = { 
+      ...formData, 
+      index: transactions.length + 1, 
+      type: formData.transactionType, 
+      category: formData.accountCategory,
+      date: formData.date ? new Date(formData.date) : new Date('0001-01-01')
+    };
+    setTransaction(formDataWithIndex);
     setSubmitted(true);
 
     // Reset form after short delay

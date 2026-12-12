@@ -20,7 +20,7 @@ const theme: Theme = createTheme({
       'San Francisco',
       'Helvetica',
       'Arial',
-      sans-serif,
+      'Segoe UI',
     ].join(','),
   },
 });

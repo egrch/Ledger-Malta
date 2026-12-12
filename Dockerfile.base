@@ -66,14 +66,13 @@ ENV TZ=UTC
 RUN addgroup -g 1001 -S nodejs && \
     adduser -S nodejs -u 1001
 
-# Copy built artifacts from builder stage
-COPY --from=builder --chown=nodejs:nodejs /app/dist ./dist
+# Copy built artifacts from builder stage (Next.js outputs to .next/)
+COPY --from=builder --chown=nodejs:nodejs /app/.next /.next
 COPY --from=builder --chown=nodejs:nodejs /app/package.json ./package.json
 COPY --from=builder --chown=nodejs:nodejs /app/tsconfig.json ./tsconfig.json
 
-# Set proper permissions on dist directory (immutable)
-RUN chmod +r --reflink=auto /app/dist && \
-    chown -R nodejs:nodejs /app/dist
+# No file permission changes needed for Node.js SSR server
+# Runner uses .next/ artifacts already copied from builder stage
 
 USER nodejs
 

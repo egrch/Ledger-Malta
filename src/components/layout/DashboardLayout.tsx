@@ -17,14 +17,21 @@ import {
   ListItemIcon,
   ListItemText,
   Avatar,
+  IconButton,
 } from '@mui/material';
 import { Outlet } from 'react-router-dom';
+
+// Props for DashboardLayout to accept optional props from parent
+interface DashboardLayoutProps {
+  refresh?: boolean;
+  children?: React.ReactNode;
+}
 
 /**
  * DashboardLayout - Main layout wrapper for Ledger Malta application.
  * Provides navigation, drawer menu, and responsive design.
  */
-export default function DashboardLayout() {
+export default function DashboardLayout({}: DashboardLayoutProps) {
   const theme = useTheme();
   const [opened, setOpened] = React.useState(true);
 

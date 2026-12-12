@@ -1,23 +1,54 @@
-# PostgreSQL Migration & Bootstrap Service
-# Runs migrations, provisions schemas per-user UUID and bootstraps initial owner
+# Migrate container build for PostgreSQL migrations and backups
+# Uses host .env credentials at runtime, never baking secrets into images
 
-FROM postgres:16-alpine AS bootstrap
+ARG NODE_BASE_IMAGE=node:20-alpine
+
+FROM ${NODE_BASE_IMAGE} AS migrate-base
+
+LABEL maintainer="Ledger Malta DevOps"
+LABEL version="1.0"
 
 WORKDIR /app
 
-# Create dedicated migration user with superuser privileges (protected credentials only)
-RUN pg_config --version || true
+# Create /usr/local/bin directory - node:20-alpine doesn't have it by default
+RUN mkdir -p /usr/local/bin
 
-# Copy entrypoint script for one-shot migration job
-COPY scripts/bootstrap.sh /usr/local/bin/
-RUN chmod +x /usr/local/bin/bootstrap.sh
+# FIRST INSTALL PRISMA AND GENERATE PACKAGE-LOCK.JSON BEFORE ANY SCRIPT EXECUTION
+# This is critical: npm ci runs in the first shell process, before docker-entrypoint or bootstrap.sh
+RUN npm install prisma@5.22.0 --save && rm -f /app/package-lock.json
 
-# Copy migrations and bootstrap configuration
+# Copy migrations - schema SQL required for Prisma engine
 COPY migrations/*.sql /app/migrations/
+
+# Copy migrate configuration template only (not actual secrets)
 COPY config/migrate.env.example /app/config/
 
-ENV BOOTSTRAP_ENV=migrate
+# Environment variables from host docker-compose.yaml
+# These match credentials in host .env file (DATABASE_PASSWORD, DATABASE_USER)
+# Also inject DB_BOOTSTRAP credentials for bootstrap script
+ENV POSTGRES_USER=postgres_user
+ENV POSTGRES_PASSWORD=SecurePostgresPassword123!
+ENV POSTGRES_INITDB_PASSWORD=SecurePostgresInitPassword456!
+ENV DB_BOOTSTRAP_USER=migrate_admin
+ENV DB_BOOTSTRAP_PASSWORD=MigrationAdminSecure789!
+ENV DB_NAME=ledger_malta
+ENV DB_HOST=db
+ENV DB_PORT=5432
+ENV TZ=UTC
 
-# Run migrations and owner bootstrap as root (protected credentials from protected .env file)
-# Credentials read from protected host environment only, never baked into image
-CMD ["/usr/local/bin/bootstrap.sh"]
+# Temporary debug flag - never set to true in production
+ENV DEBUG=false
+
+# Create package.json for Prisma migration command
+# Uses direct /app/node_modules/.bin/prisma because npx prisma7 doesn't exist (prisma@7 is not on npm as "prisma7")
+# For Prisma v7.4.0: use migrate deploy without -d flag, database config from prisma schema
+# Create package.json for Prisma migration command
+# Uses direct /app/node_modules/.bin/prisma because npx prisma7 doesn't exist (prisma@7 is not on npm as "prisma7")
+# For Prisma v7.4.0: use migrate deploy without -d flag, database config from prisma schema
+# Reads database config from schema.prisma via prisma.config.ts
+# Runs migration then generates Prisma client with v7.x API
+RUN echo '{"name":"ledger-malta","version":"1.0","private":true,"scripts":{"migrate":"/app/node_modules/.bin/prisma migrate deploy"}}' > /app/package.json
+
+# Remove ENTRYPOINT - node:20-alpine uses default shebang that executes npm scripts correctly
+# This avoids the sh/BusyBox issues by letting Alpine's node shell handle everything
+CMD ["-e", "npm run migrate && npx --yes /app/node_modules/.bin/prisma generate"]

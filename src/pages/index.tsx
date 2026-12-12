@@ -38,7 +38,7 @@ export default function Home() {
   }
 
   return (
-    <DashboardLayout refresh={refresh}>
+    <DashboardLayout>
       <Typography variant="h5" align="center" sx={{ pb: 3 }}>
         Welcome, Owner
       </Typography>

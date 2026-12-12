@@ -52,6 +52,23 @@ export interface ValidationResult<T> {
   errorMessage?: string
 }
 
+// Posting entry type (defined locally since not imported from elsewhere)
+export interface PostingEntry {
+  id?: string
+  type: 'income' | 'expense' | 'asset' | 'liability' | 'equity'
+  date: Date
+  reference: string
+  description: string
+  amount: number
+  currency: string
+  category?: string
+}
+
+// Field errors for validation
+export interface FieldErrors {
+  [key: string]: FormValidationError
+}
+
 // Component props
 export interface TaxCalculatorProps {
   onCalculateVat: (result: VatCalculationResult) => void

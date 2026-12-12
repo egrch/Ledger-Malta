@@ -1,0 +1,19 @@
+# Debug Dockerfile for Prisma v7 migration container
+# Tests if bootstrap.sh is accessible without ENTRYPOINT conflict
+
+FROM node:20-alpine AS migrate-base
+
+LABEL maintainer="Ledger Malta DevOps"
+LABEL version="1.0"
+
+WORKDIR /app
+
+# Create /usr/local/bin directory - node:20-alpine doesn't have it by default
+RUN mkdir -p /usr/local/bin
+
+# Copy bootstrap script from host for credential injection and setup
+COPY scripts/bootstrap.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/bootstrap.sh
+
+# Check that the file exists
+RUN ls -la /usr/local/bin/bootstrap.sh

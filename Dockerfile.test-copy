@@ -1,0 +1,11 @@
+# Test Dockerfile to verify file copy works without issues
+
+FROM node:20-alpine AS test-copy
+
+WORKDIR /app
+
+# Copy bootstrap script 
+COPY scripts/bootstrap.sh /test-path/
+
+# Verify it exists after copy
+RUN ls -la /test-path/bootstrap.sh && cat /test-path/bootstrap.sh | head -10
