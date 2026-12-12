@@ -30,10 +30,7 @@ model UserAccounts {
   @@map("user_accounts")
 }
 
-model UserAccount {
-  id         String   @id() // Plural form for relationship type compatibility with Prisma v5.x
-  @@map("user_account") // Same table as UserAccounts
-}
+
 
 model Account {
   id          String   @id()
@@ -45,16 +42,11 @@ model Account {
   createdAt   DateTime @default(DateTime.now()) @map("TIMESTAMPTZ")
   updatedAt   DateTime? @map("TIMESTAMPTZ") @default(DateTime.now())
   lastActivity DateTime?
-  userAccounts UserAccount[]
-  transactions Transaction[]
+  userAccounts UserAccounts[]
 
   @@map("accounts")
 }
 
-model Transaction {
-  id         String   @id() // Plural form for relationship type compatibility with Prisma v5.x
-  @@map("transaction") // Same table as Transactions
-}
 
 model LedgerEntries {
   id            String    @id()
@@ -226,20 +218,6 @@ model Reports {
   @@map("reports")
 }
 
-model Report {
-  id             String   @id()
-  reportId       String   @default("gen_random_uuid()")
-  reportName     String
-  reportType     Int      // 0 = Trial Balance, 1 = Profit & Loss, etc.
-  userId         String   @unique // Reference to reports.users.id for user isolation
-  isActive       Boolean  @default(true)
-  dateRange      DateOnly? // Start and End dates for the report period
-  createdAt      DateTime @map("TIMESTAMPTZ") @default(DateTime.now())
-  updatedAt      DateTime? @map("TIMESTAMPTZ") @default(DateTime.now())
-  ledgerEntries  LedgerEntry[]
-
-  @@map("reports")
-}
 
 model ReportType {
   id          String   @id()
